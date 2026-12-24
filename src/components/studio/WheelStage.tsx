@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { useI18n } from '../../i18n'
 import { downloadWheelPicture } from '../../lib/picture'
 import { findByName, readSaved, saveWheel, writeSaved } from '../../lib/saved'
+import { toast } from '../ui/toast'
 import type { Entry } from '../../lib/wheel'
 import Wheel from '../Wheel'
 
@@ -27,7 +28,7 @@ interface Props {
 /** The wheel itself with its title, result line and the buttons under it. */
 export default function WheelStage({ title, onTitle, entries, colors, fills, textScale, buttonText, rotation, spinning, onSpin, pointer, inline, saveText }: Props) {
   const { t } = useI18n()
-  const [savedNote, setSavedNote] = useState('')
+  const navigate = useNavigate()
   const [fullscreen, setFullscreen] = useState(false)
   const stage = useRef<HTMLElement>(null)
   const idle = !spinning && entries.length > 0
@@ -50,15 +51,16 @@ export default function WheelStage({ title, onTitle, entries, colors, fills, tex
     const name = (title.trim() || prompt(t.saved.namePrompt)?.trim()) ?? ''
     if (!name) return
     const list = readSaved()
-    if (findByName(list, name) && !confirm(t.saved.confirmReplace(name))) return
+    const replaced = findByName(list, name)
     writeSaved(saveWheel(list, name, text))
-    setSavedNote(t.saved.done(name))
+    if (replaced) toast.add({ title: t.toast.replaced(name), type: 'success', timeout: 8000, actionProps: { children: t.remove.undo, onClick: () => writeSaved(list) } })
+    else toast.add({ title: t.saved.done(name), type: 'success', timeout: 8000, actionProps: { children: t.saved.title, onClick: () => navigate('/my-wheels') } })
   }
 
   return (
     <section ref={stage} className={`card flex flex-col items-center gap-5 ${fullscreen ? 'justify-center overflow-auto rounded-none bg-cream dark:bg-night' : ''}`}>
       <input className="w-full max-w-xl rounded-2xl bg-transparent px-3 py-1 text-center font-display text-lg font-bold text-ellipsis outline-none sm:text-2xl dark:text-cream placeholder:opacity-40 focus:bg-ink/5 dark:focus:bg-cream/10"
-        value={title} maxLength={80} onChange={(e) => { onTitle(e.target.value); setSavedNote('') }} placeholder={t.studio.titlePlaceholder} aria-label={t.studio.titlePlaceholder} />
+        value={title} maxLength={80} onChange={(e) => onTitle(e.target.value)} placeholder={t.studio.titlePlaceholder} aria-label={t.studio.titlePlaceholder} />
       <div className={`relative w-full ${fullscreen ? 'max-w-[72vmin]' : 'max-w-xl'}`}>
         <div className="aspect-square overflow-hidden rounded-full">
           <Wheel scale={textScale} label={t.studio.wheelLabel(entries.length)} entries={entries} colors={colors} fills={fills} rotation={rotation} />
@@ -78,7 +80,6 @@ export default function WheelStage({ title, onTitle, entries, colors, fills, tex
         <button className="btn" disabled={!idle} onClick={picture}>{t.studio.picture}</button>
         {saveText !== undefined && <button className="btn" disabled={!idle} onClick={() => save(saveText)}>{t.saved.save}</button>}
       </div>
-      {savedNote && <p role="status" className="text-base font-semibold">{savedNote} <Link to="/my-wheels" className="underline">{t.saved.title}</Link></p>}
     </section>
   )
 }

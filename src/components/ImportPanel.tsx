@@ -4,6 +4,7 @@ import Spinner from './Spinner'
 import { useI18n } from '../i18n'
 import { DataError, fetchSheet, readFile, type NamedTable } from '../lib/files'
 import { useStored } from '../lib/store'
+import { toast } from './ui/toast'
 import { guessColumns, tableToLines, type Columns } from '../lib/table'
 
 interface Connection extends Columns { url: string }
@@ -23,15 +24,13 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
   const [url, setUrl] = useState('')
   const [preview, setPreview] = useState<Preview | null>(null)
   const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null)
 
   const run = async (task: () => Promise<void>) => {
     setBusy(true)
-    setMessage(null)
     try {
       await task()
     } catch (error) {
-      setMessage({ text: t.data.errors[error instanceof DataError ? error.code : 'badFile'], error: true })
+      toast.add({ title: t.data.errors[error instanceof DataError ? error.code : 'badFile'], type: 'error' })
     } finally {
       setBusy(false)
     }
@@ -44,7 +43,7 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
     const lines = tableToLines((await fetchSheet(connection.url)).rows, connection)
     if (!lines.length) throw new DataError('empty')
     onImport(lines, false)
-    setMessage({ text: t.data.imported(lines.length) })
+    toast.add({ title: t.data.imported(lines.length), type: 'success' })
   })
 
   const confirm = (lines: string[], append: boolean) => {
@@ -54,7 +53,7 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
     if (preview.url && !append) setConnection({ url: preview.url, ...preview.columns })
     setPreview(null)
     setUrl('')
-    setMessage({ text: t.data.imported(lines.length) })
+    toast.add({ title: t.data.imported(lines.length), type: 'success' })
   }
 
   const off = disabled || busy
@@ -88,8 +87,6 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
           </div>
         </div>
       )}
-
-      {message && <p role="status" className={message.error ? 'font-semibold text-tangerine' : 'opacity-80'}>{message.text}</p>}
 
       {preview && <ImportDialog preview={preview} onChange={setPreview} onCancel={() => setPreview(null)} onConfirm={confirm} />}
     </div>

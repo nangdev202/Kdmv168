@@ -4,6 +4,7 @@ import { useI18n } from '../i18n'
 import { SAVED_KEY, findByName, saveWheel, type SavedWheel } from '../lib/saved'
 import { useStored } from '../lib/store'
 import { parseEntries } from '../lib/wheel'
+import { toast } from '../components/ui/toast'
 import NotFound from './NotFound'
 import Page from './Page'
 
@@ -14,16 +15,21 @@ export function MyWheels() {
   const rename = (wheel: SavedWheel) => {
     const name = prompt(t.saved.namePrompt, wheel.name)?.trim()
     if (!name || name === wheel.name) return
-    if (findByName(list, name)) return alert(t.saved.nameTaken)
+    if (findByName(list, name)) return toast.add({ title: t.saved.nameTaken, type: 'error' })
     setList(list.map((w) => (w.id === wheel.id ? { ...w, name } : w)))
+    toast.add({ title: t.toast.renamed(name), type: 'success' })
   }
   const duplicate = (wheel: SavedWheel) => {
     let name = `${wheel.name} 2`
     for (let n = 3; findByName(list, name); n++) name = `${wheel.name} ${n}`
     setList(saveWheel(list, name, wheel.text))
+    toast.add({ title: t.saved.done(name), type: 'success' })
   }
   const remove = (wheel: SavedWheel) => {
-    if (confirm(t.saved.confirmDelete(wheel.name))) setList(list.filter((w) => w.id !== wheel.id))
+    const at = list.indexOf(wheel)
+    setList(list.filter((w) => w.id !== wheel.id))
+    // Put it back where it was, keeping anything changed since.
+    toast.add({ title: t.toast.removed(wheel.name), type: 'success', timeout: 8000, actionProps: { children: t.remove.undo, onClick: () => setList((all) => [...all.slice(0, at), wheel, ...all.slice(at)]) } })
   }
 
   return (

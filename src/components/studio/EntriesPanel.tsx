@@ -1,5 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useI18n } from '../../i18n'
+import { toast } from '../ui/toast'
 import { shuffle } from '../../lib/wheel'
 
 interface Props {
@@ -16,15 +17,13 @@ interface Props {
 
 export default function EntriesPanel({ id, text, count, disabled, onEdit, onReset, shareUrl, children }: Props) {
   const { t, lang } = useI18n()
-  const [copied, setCopied] = useState(false)
   const lines = () => text.split('\n').filter((l) => l.trim())
 
   const share = async () => {
     const url = shareUrl()
     try {
       await navigator.clipboard.writeText(url)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 1500)
+      toast.add({ id: 'copied', title: t.toast.linkCopied, type: 'success' })
     } catch {
       prompt(t.studio.copyPrompt, url)
     }
@@ -43,7 +42,7 @@ export default function EntriesPanel({ id, text, count, disabled, onEdit, onRese
         <button className="btn" disabled={disabled} onClick={() => onEdit(lines().sort((a, b) => a.localeCompare(b, lang, { numeric: true })).join('\n'))}>{t.studio.sort}</button>
         {onReset && <button className="btn" disabled={disabled} onClick={onReset}>{t.studio.reset}</button>}
         <button className="btn" disabled={disabled} onClick={() => onEdit('')}>{t.studio.clear}</button>
-        <button className="btn" onClick={share}>{copied ? t.studio.copied : t.studio.share}</button>
+        <button className="btn" onClick={share}>{t.studio.share}</button>
       </div>
       {children}
     </div>

@@ -3,6 +3,7 @@ import { useI18n } from '../i18n'
 import { sfx, vibrate } from '../lib/fx'
 import { clock } from '../lib/generate'
 import { useStored } from '../lib/store'
+import { toast } from '../components/ui/toast'
 import Page from './Page'
 
 type Mode = 'countdown' | 'stopwatch'
@@ -35,8 +36,9 @@ export default function Timer() {
     setStartedAt(null)
     setBefore(total)
     sfx.win()
+    toast.add({ id: 'timer', title: t.timer.done, type: 'info' })
     vibrate([200, 100, 200])
-  }, [finished, running, total])
+  }, [finished, running, total, t])
 
   const reset = () => {
     setStartedAt(null)
@@ -69,7 +71,6 @@ export default function Timer() {
           {/* Rounding up keeps 00:00 for the moment time is really up. */}
           {mode === 'countdown' ? clock(Math.ceil(shown / 1000) * 1000) : clock(shown, true)}
         </p>
-        {finished && <p role="status" className="text-2xl font-bold">{t.timer.done}</p>}
 
         {mode === 'countdown' && (
           <>

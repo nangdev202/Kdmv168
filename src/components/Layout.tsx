@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useI18n } from '../i18n'
 import { useStored } from '../lib/store'
 import Header from './Header'
+import { Toaster } from './ui/toast'
 
 export default function Layout() {
   const { t } = useI18n()
@@ -28,6 +29,7 @@ export default function Layout() {
           </nav>
         </div>
       </footer>
+      <Toaster />
     </div>
   )
 }

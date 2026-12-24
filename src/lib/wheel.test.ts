@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dateRange, drawWinners, numberRange, parseEntries, pickIndex, removeEntries, slices, splitTeams, spinTarget, targetRotation, truncate } from './wheel'
+import { dateRange, numberRange, parseEntries, pickIndex, removeEntries, slices, splitTeams, spinTarget, targetRotation, truncate, ticketPool } from './wheel'
 
 const entries = parseEntries('a\nb *3\n\n  c  ')
 
@@ -37,10 +37,11 @@ describe('wheel', () => {
       expect((forward - back) % 360).toBeCloseTo(0)
     }
   })
-  it('draws each person at most once', () => {
-    const winners = drawWinners(['a', 'a', 'a', 'b', 'c'], 5)
-    expect([...winners].sort()).toEqual(['a', 'b', 'c'])
-    expect(drawWinners(['a', 'b', 'c'], 2)).toHaveLength(2)
+  it('keeps winners out of the pool unless repeats are allowed', () => {
+    const tickets = ['a', 'b', 'a', 'c']
+    expect(ticketPool(tickets, ['a'], false)).toEqual([{ label: 'b', weight: 1 }, { label: 'c', weight: 1 }])
+    expect(ticketPool(tickets, ['a'], true)[0]).toEqual({ label: 'a', weight: 2 })
+    expect(ticketPool(tickets, ['a', 'b', 'c'], false)).toEqual([])
   })
   it('builds ranges and teams', () => {
     expect(numberRange(1, 2, 0.5)).toEqual(['1', '1.5', '2'])

@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
+import { toast } from './ui/toast'
 
 interface Props {
   labels: string[]
@@ -11,17 +12,26 @@ interface Props {
 export default function RemoveList({ labels, disabled, onRemove }: Props) {
   const { t } = useI18n()
   const [ticked, setTicked] = useState(new Set<number>())
-  const [last, setLast] = useState<{ count: number; after: string; undo: () => void } | null>(null)
+  // Undo is only safe while the list is still as the removal left it.
+  const undo = useRef<{ id: string; after: string | null } | null>(null)
   const snapshot = JSON.stringify(labels)
 
-  // Ticks are positions, so any change to the list clears them.
-  useEffect(() => setTicked(new Set()), [snapshot])
-
-  // Undo is only safe while the list is still as the removal left it.
-  const canUndo = last !== null && (last.after === '' || last.after === snapshot)
   useEffect(() => {
-    if (last?.after === '') setLast({ ...last, after: snapshot })
-  }, [last, snapshot])
+    // Ticks are positions, so any change to the list clears them.
+    setTicked(new Set())
+    const pending = undo.current
+    if (!pending) return
+    if (pending.after === null) pending.after = snapshot
+    else if (pending.after !== snapshot) toast.close(pending.id)
+  }, [snapshot])
+  useEffect(() => { if (disabled && undo.current) toast.close(undo.current.id) }, [disabled])
+  useEffect(() => () => { if (undo.current) toast.close(undo.current.id) }, [])
+
+  const remove = () => {
+    const restore = onRemove(ticked)
+    const id = toast.add({ title: t.remove.done(ticked.size), type: 'success', timeout: 8000, actionProps: { children: t.remove.undo, onClick: restore } })
+    undo.current = { id, after: null }
+  }
 
   const toggle = (i: number) => {
     const next = new Set(ticked)
@@ -51,17 +61,11 @@ export default function RemoveList({ labels, disabled, onRemove }: Props) {
             ))}
           </ul>
           <button type="button" className="btn btn-primary" disabled={disabled || !ticked.size}
-            onClick={() => setLast({ count: ticked.size, after: '', undo: onRemove(ticked) })}>
+            onClick={remove}>
             {t.remove.button(ticked.size)}
           </button>
         </div>
       </details>
-      {canUndo && (
-        <p role="status" className="flex items-center justify-between gap-2">
-          {t.remove.done(last.count)}
-          <button type="button" className="btn" disabled={disabled} onClick={() => { last.undo(); setLast(null) }}>{t.remove.undo}</button>
-        </p>
-      )}
     </div>
   )
 }

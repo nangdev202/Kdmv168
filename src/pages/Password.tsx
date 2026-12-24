@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useI18n } from '../i18n'
 import { CHARACTER_SETS, password, type CharacterSet } from '../lib/generate'
 import { useStored } from '../lib/store'
+import { toast } from '../components/ui/toast'
 import Page from './Page'
 
 const ALL = Object.keys(CHARACTER_SETS) as CharacterSet[]
@@ -12,16 +13,14 @@ export default function Password() {
   const [sets, setSets] = useStored<CharacterSet[]>('wp:password:sets', ALL)
   // Deliberately not stored: a password should not stay behind in the browser.
   const [value, setValue] = useState(() => password(length, sets))
-  const [copied, setCopied] = useState(false)
 
   const make = (nextLength = length, nextSets = sets) => {
     setValue(password(nextLength, nextSets))
-    setCopied(false)
   }
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(value)
-      setCopied(true)
+      toast.add({ id: 'copied', title: t.toast.passwordCopied, type: 'success' })
     } catch {
       prompt(t.data.copy, value)
     }
@@ -46,7 +45,7 @@ export default function Password() {
         </div>
         <div className="flex flex-wrap justify-center gap-2">
           <button className="btn btn-primary" disabled={!sets.length} onClick={() => make()}>{t.password.generate}</button>
-          <button className="btn" disabled={!value} onClick={copy}>{copied ? t.studio.copied : t.password.copy}</button>
+          <button className="btn" disabled={!value} onClick={copy}>{t.password.copy}</button>
         </div>
       </div>
     </Page>

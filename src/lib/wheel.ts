@@ -76,14 +76,12 @@ export function shuffle<T>(items: T[]): T[] {
   return out
 }
 
-/** Each line is a ticket, so a repeated name has better odds but still wins only once. */
-export function drawWinners(tickets: string[], count: number): string[] {
-  const winners: string[] = []
-  for (const name of shuffle(tickets)) {
-    if (winners.length === count) break
-    if (!winners.includes(name)) winners.push(name)
-  }
-  return winners
+/** The names still in a draw. Each line is a ticket, so a name listed twice has double the weight. */
+export function ticketPool(tickets: string[], winners: string[], repeat: boolean): Entry[] {
+  const counts = new Map<string, number>()
+  for (const name of tickets) counts.set(name, (counts.get(name) ?? 0) + 1)
+  if (!repeat) winners.forEach((name) => counts.delete(name))
+  return [...counts].map(([label, weight]) => ({ label, weight }))
 }
 
 export function splitTeams<T>(items: T[], count: number): T[][] {
