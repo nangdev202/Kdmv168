@@ -1,0 +1,50 @@
+import '@fontsource-variable/bricolage-grotesque'
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/kantumruy-pro'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import Layout from './components/Layout'
+import { I18nProvider } from './i18n'
+import './index.css'
+import Order from './pages/Order'
+import { MyWheel, MyWheels } from './pages/Saved'
+import Coin from './pages/Coin'
+import Dice from './pages/Dice'
+import Teams from './pages/Teams'
+import { About, Faq, HowTo, Privacy, Terms } from './pages/Info'
+import NotFound from './pages/NotFound'
+import { Colors, Dates, Home, Letters, Numbers, Template, Templates, YesNo } from './pages/Wheels'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <I18nProvider>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="yes-no" element={<YesNo />} />
+          <Route path="numbers" element={<Numbers />} />
+          <Route path="letters" element={<Letters />} />
+          <Route path="dates" element={<Dates />} />
+          <Route path="colors" element={<Colors />} />
+          <Route path="teams" element={<Teams />} />
+          <Route path="coin" element={<Coin />} />
+          <Route path="dice" element={<Dice />} />
+          <Route path="order" element={<Order />} />
+          <Route path="my-wheels" element={<MyWheels />} />
+          <Route path="my-wheels/:id" element={<MyWheel />} />
+          <Route path="templates" element={<Templates />} />
+          <Route path="templates/:id" element={<Template />} />
+          <Route path="how-to-use" element={<HowTo />} />
+          <Route path="faq" element={<Faq />} />
+          <Route path="about" element={<About />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="terms" element={<Terms />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+    </I18nProvider>
+  </StrictMode>,
+)

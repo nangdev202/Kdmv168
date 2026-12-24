@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Kantumruy Pro Variable", sans-serif;
+  --font-sans: "DM Sans Variable", "Kantumruy Pro Variable", system-ui, sans-serif;
+  --color-ink: #2b1b4d;
+  --color-cream: #fff7ec;
+  --color-tangerine: #ff6b4a;
+  --color-sun: #ffc43d;
+  --color-lagoon: #22b8a7;
+  --color-night: #140d26;
+}
+
+body { @apply bg-cream text-ink font-sans antialiased dark:bg-night dark:text-cream; }
+h1, h2, h3 { @apply font-display tracking-tight; }
+
+/* Khmer stacks marks above and below, so it needs taller lines and no tight tracking. */
+html:lang(km) {
+  --font-display: "Kantumruy Pro Variable", sans-serif;
+  --font-sans: "Kantumruy Pro Variable", system-ui, sans-serif;
+}
+html:lang(km) body { line-height: 1.8; }
+html:lang(km) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.6; }
+
+@layer components {
+  .card { @apply rounded-3xl border-2 border-ink/10 bg-white p-5 dark:border-cream/10 dark:bg-white/5; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-ink/15 px-4 py-2 text-sm font-semibold transition hover:border-tangerine disabled:cursor-not-allowed disabled:opacity-40 dark:border-cream/20; }
+  .btn-primary { @apply border-tangerine bg-tangerine text-white hover:brightness-110; }
+  .field { @apply w-full rounded-2xl border-2 border-ink/10 bg-cream/60 px-3 py-2 outline-none focus:border-lagoon dark:border-cream/15 dark:bg-night; }
+}
+
+.confetti { position: absolute; top: -20px; width: 10px; height: 16px; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+
+.animate-flip { animation: flip .6s ease-out; }
+@keyframes flip { from { transform: rotateX(1080deg) scale(.6); } }
+
+.menu-pop { animation: menu-in .16s ease-out; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .menu-pop { animation: none; } }
+
+.stars { width: 18px; height: 18px; clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 98%, 50% 77%, 19% 98%, 29% 61%, 0 38%, 37% 35%); }
+.balloons { top: auto; bottom: -80px; width: 34px; height: 44px; border-radius: 50%; animation-name: rise; }
+@keyframes rise { to { transform: translateY(-120vh) rotate(12deg); } }
+.result-pop { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .result-pop { animation: none; } }

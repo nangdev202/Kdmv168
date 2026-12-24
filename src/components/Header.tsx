@@ -1,0 +1,179 @@
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useI18n, type Lang } from '../i18n'
+import { useFx } from '../lib/fx'
+import { TEMPLATE_IDS } from '../lib/presets'
+import { TOOLS } from '../tools'
+import Icon, { type IconName } from './Icon'
+import Logo from './Logo'
+import SoundSettings from './SoundSettings'
+
+interface Item { to: string; label: string; hint?: string; icon: IconName }
+interface Group { id: string; label: string; items: Item[]; wide?: boolean }
+
+const TINTS = ['bg-tangerine/15 text-tangerine', 'bg-sun/25 text-amber-700 dark:text-sun', 'bg-lagoon/15 text-teal-700 dark:text-lagoon']
+const LANGUAGES: [Lang, string][] = [['en', 'English'], ['km', 'ខ្មែរ']]
+const PANEL = 'menu-pop absolute top-full z-40 mt-2 rounded-3xl border-2 border-ink/10 bg-white p-2 shadow-2xl dark:border-cream/10 dark:bg-[#231a3a]'
+
+function useGroups(): Group[] {
+  const { t } = useI18n()
+  const tools = TOOLS.map(({ path, key }) => ({ to: path, label: t.tools[key].name, hint: t.tools[key].blurb, icon: key }))
+  return [
+    { id: 'wheels', label: t.nav.wheels, wide: true, items: [...tools.slice(0, 6), { to: '/my-wheels', label: t.saved.title, hint: t.saved.blurb, icon: 'bookmark' }] },
+    { id: 'tools', label: t.nav.more, items: tools.slice(6) },
+    {
+      id: 'templates', label: t.nav.templates,
+      items: [
+        ...TEMPLATE_IDS.map((id) => ({ to: `/templates/${id}`, label: t.templates.list[id].name, icon: 'wheel' as const })),
+        { to: '/templates', label: t.nav.allTemplates, icon: 'templates' },
+      ],
+    },
+    {
+      id: 'help', label: t.nav.help,
+      items: (['howTo', 'faq', 'about'] as const).map((key) => ({ to: key === 'howTo' ? '/how-to-use' : `/${key}`, label: t.nav[key], icon: 'info' as const })),
+    },
+  ]
+}
+
+function MenuLink({ item, index }: { item: Item; index: number }) {
+  return (
+    <NavLink to={item.to} end className={({ isActive }) =>
+      `flex items-center gap-3 rounded-2xl p-2 transition hover:bg-ink/5 dark:hover:bg-cream/10 ${isActive ? 'bg-ink/10 dark:bg-cream/15' : ''}`}>
+      <span className={`grid size-9 place-items-center rounded-xl ${TINTS[index % TINTS.length]}`}><Icon name={item.icon} /></span>
+      <span className="min-w-0">
+        <span className="block text-sm font-bold">{item.label}</span>
+        {item.hint && <span className="line-clamp-2 block text-xs opacity-60">{item.hint}</span>}
+      </span>
+    </NavLink>
+  )
+}
+
+export default function Header({ dark, onToggleDark }: { dark: boolean; onToggleDark: () => void }) {
+  const { t, lang, setLang } = useI18n()
+  const groups = useGroups()
+  const { pathname } = useLocation()
+  const fx = useFx()
+  const [open, setOpen] = useState<string | null>(null)
+  const ref = useRef<HTMLElement>(null)
+  const trigger = useRef<HTMLButtonElement | null>(null)
+
+  useEffect(() => setOpen(null), [pathname])
+  useEffect(() => {
+    if (!open) return
+    const outside = (e: PointerEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(null) }
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(null)
+      trigger.current?.focus()
+    }
+    addEventListener('pointerdown', outside)
+    addEventListener('keydown', escape)
+    return () => {
+      removeEventListener('pointerdown', outside)
+      removeEventListener('keydown', escape)
+    }
+  }, [open])
+
+  const toggle = (id: string, button: HTMLButtonElement) => {
+    trigger.current = button
+    setOpen(open === id ? null : id)
+  }
+
+  /** Close when focus leaves a dropdown by keyboard. */
+  const dropdown = (children: ReactNode, className = 'relative') => (
+    <div className={className} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(null) }}>{children}</div>
+  )
+
+  const isActive = (group: Group) =>
+    group.items.some((item) => item.to === pathname) || (group.id === 'templates' && pathname.startsWith('/templates'))
+
+  return (
+    <header ref={ref} className="sticky top-0 z-30 border-b-2 border-ink/5 bg-cream/90 backdrop-blur dark:border-cream/5 dark:bg-night/90">
+      <div className="mx-auto flex max-w-6xl items-center gap-1.5 px-3 py-3 sm:gap-2 sm:px-4">
+        <Link to="/" className="mr-auto flex items-center lg:mr-4" onClick={() => setOpen(null)}>
+          <Logo className="h-8 w-auto sm:h-9" />
+        </Link>
+
+        <nav className="mr-auto hidden gap-1 lg:flex">
+          {groups.map((group) => (
+            <div key={group.id}>
+              {dropdown(
+                <>
+                  <button aria-expanded={open === group.id} onClick={(e) => toggle(group.id, e.currentTarget)}
+                    className={`flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                      open === group.id || isActive(group) ? 'bg-ink text-cream dark:bg-cream dark:text-ink' : 'hover:bg-ink/10 dark:hover:bg-cream/10'}`}>
+                    {group.label}
+                    <Icon name="chevron" className={`size-4 transition ${open === group.id ? 'rotate-180' : ''}`} />
+                  </button>
+                  {open === group.id && (
+                    <div className={`${PANEL} left-0 ${group.wide ? 'grid w-[34rem] grid-cols-2' : 'w-72'}`} onClick={() => setOpen(null)}>
+                      {group.items.map((item, i) => <MenuLink key={item.to} item={item} index={i} />)}
+                    </div>
+                  )}
+                </>,
+              )}
+            </div>
+          ))}
+        </nav>
+
+        {dropdown(
+          <>
+            <button className="btn px-2.5" aria-label={t.sound.sound} title={t.sound.sound} aria-expanded={open === 'sound'} onClick={(e) => toggle('sound', e.currentTarget)}>
+              <Icon name={fx.on && fx.volume > 0 ? 'speaker' : 'mute'} />
+            </button>
+            {open === 'sound' && (
+              <div className={`${PANEL} inset-x-3 max-h-[calc(100dvh-5rem)] overflow-y-auto sm:left-auto sm:right-0 sm:w-72`}>
+                <SoundSettings />
+              </div>
+            )}
+          </>,
+          'sm:relative',
+        )}
+
+        {dropdown(
+          <>
+            <button className="btn gap-1.5" aria-label={t.nav.language} aria-expanded={open === 'lang'} onClick={(e) => toggle('lang', e.currentTarget)}>
+              <Icon name="globe" className="size-4" />
+              <span className="hidden sm:inline">{LANGUAGES.find(([code]) => code === lang)![1]}</span>
+              <Icon name="chevron" className="hidden size-4 sm:block" />
+            </button>
+            {open === 'lang' && (
+              <div className={`${PANEL} right-0 w-44`}>
+                {LANGUAGES.map(([code, name]) => (
+                  <button key={code} lang={code} aria-pressed={lang === code} onClick={() => { setLang(code); setOpen(null) }}
+                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-3 py-2 text-sm font-bold hover:bg-ink/5 dark:hover:bg-cream/10">
+                    {name}
+                    {lang === code && <Icon name="check" className="size-4 text-tangerine" />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>,
+        )}
+
+        <button className="btn px-2.5" aria-label={dark ? t.nav.light : t.nav.dark} title={dark ? t.nav.light : t.nav.dark} onClick={onToggleDark}>
+          <Icon name={dark ? 'sun' : 'moon'} />
+        </button>
+        <button className="btn px-2.5 lg:hidden" aria-label={t.nav.menu} aria-expanded={open === 'mobile'} onClick={(e) => toggle('mobile', e.currentTarget)}>
+          <Icon name={open === 'mobile' ? 'close' : 'menu'} />
+        </button>
+      </div>
+
+      {open === 'mobile' && (
+        <nav className="menu-pop max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t-2 border-ink/5 px-4 py-3 lg:hidden dark:border-cream/5" onClick={(e) => { if ((e.target as Element).closest('a')) setOpen(null) }}>
+          {groups.map((group) => (
+            <details key={group.id} open={isActive(group) || group.id === 'wheels'} className="group border-b-2 border-ink/5 last:border-0 dark:border-cream/5">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-display text-lg font-bold">
+                {group.label}
+                <Icon name="chevron" className="size-5 transition group-open:rotate-180" />
+              </summary>
+              <div className="grid gap-1 pb-3 sm:grid-cols-2">
+                {group.items.map((item, i) => <MenuLink key={item.to} item={item} index={i} />)}
+              </div>
+            </details>
+          ))}
+        </nav>
+      )}
+    </header>
+  )
+}

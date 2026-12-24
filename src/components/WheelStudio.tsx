@@ -1,0 +1,170 @@
+import { useEffect, useMemo, useState } from 'react'
+import { useSpin } from '../hooks/useSpin'
+import { useI18n } from '../i18n'
+import { sfx } from '../lib/fx'
+import { DEFAULT_OPTIONS, TEXT_SCALE, type SpinOptions } from '../lib/options'
+import { PALETTES, useStored } from '../lib/store'
+import { parseEntries, removeEntries, type Entry } from '../lib/wheel'
+import ExportButtons from './ExportButtons'
+import ImportPanel from './ImportPanel'
+import RemoveList from './RemoveList'
+import ResultDialog from './ResultDialog'
+import EntriesPanel from './studio/EntriesPanel'
+import HistoryPanel from './studio/HistoryPanel'
+import SettingsPanel, { type Mode } from './studio/SettingsPanel'
+import WheelStage from './studio/WheelStage'
+
+interface Props {
+  /** Storage key, so each tool keeps its own wheel. */
+  id: string
+  defaults: string[]
+  fills?: Record<string, string>
+  /** When set, the list comes from the page's own controls and isn't typed. */
+  generated?: boolean
+  /** A wheel from “My wheels”: its text lives there and edits are saved back. */
+  saved?: { text: string; onText: (text: string) => void }
+}
+
+/** Holds one wheel's state and connects the panels around it. */
+export default function WheelStudio({ id, defaults, fills, generated, saved }: Props) {
+  const { t } = useI18n()
+  // Read once: the address is cleared after the shared wheel is applied.
+  const shared = useMemo(() => new URLSearchParams(location.search), [])
+  // null means "not edited", so the default entries follow the chosen language.
+  const [stored, setStored] = useStored<string | null>(`wp:${id}:text`, null)
+  const [title, setTitle] = useStored(`wp:${id}:title`, '')
+  const [mode, setMode] = useStored<Mode>(`wp:${id}:mode`, 'normal')
+  const [palette, setPalette] = useStored('wp:palette', 'Fiesta')
+  const [custom, setCustom] = useStored('wp:custom', PALETTES.Fiesta)
+  const [seconds, setSeconds] = useStored('wp:seconds', 5)
+  const [storedOptions, setOptions] = useStored<SpinOptions>('wp:options', DEFAULT_OPTIONS)
+  const options = { ...DEFAULT_OPTIONS, ...storedOptions }
+  const [history, setHistory] = useState<string[]>([])
+  const [removed, setRemoved] = useState<string[]>([])
+  const [winner, setWinner] = useState<Entry | null>(null)
+  const [inline, setInline] = useState('')
+
+  useEffect(() => {
+    const items = shared.get('items')
+    if (!items || generated || saved) return
+    setStored(items)
+    setTitle(shared.get('title') ?? '')
+    window.history.replaceState(window.history.state, '', location.pathname)
+  }, [shared, generated, setStored, setTitle])
+
+  const generatedText = defaults.join('\n')
+  useEffect(() => setRemoved([]), [generatedText])
+
+  const text = saved ? saved.text : generated ? generatedText : (stored ?? generatedText)
+  const entries = useMemo(() => {
+    const all = parseEntries(text)
+    for (const label of removed) {
+      const i = all.findIndex((e) => e.label === label)
+      if (i !== -1) all.splice(i, 1)
+    }
+    return all
+  }, [text, removed])
+  const colors = palette === 'Custom' ? custom : (PALETTES[palette] ?? PALETTES.Fiesta)
+
+  const drop = (label: string) => {
+    setRemoved((r) => [...r, label])
+    sfx.pop()
+  }
+
+  const { rotation, spinning, spin, pointer } = useSpin({
+    entries,
+    seconds,
+    backwards: options.direction === 'ccw',
+    onStart: () => {
+      setWinner(null)
+      setInline('')
+    },
+    onResult: ({ label, weight }) => {
+      setHistory((h) => [label, ...h])
+      if (options.popup) return setWinner({ label, weight })
+      setInline(label)
+      if (mode === 'elimination') setRemoved((r) => [...r, label])
+    },
+  })
+
+  const closeResult = () => {
+    if (mode === 'elimination' && winner) drop(winner.label)
+    setWinner(null)
+  }
+
+  const write = (next: string) => {
+    if (saved) saved.onText(next)
+    else setStored(next === generatedText ? null : next)
+  }
+  const edit = (next: string) => {
+    write(next)
+    setRemoved([])
+  }
+  const importLines = (incoming: string[], append: boolean) =>
+    edit([...(append ? text.split('\n').filter((l) => l.trim()) : []), ...incoming].join('\n'))
+
+  // A typed list loses the ticked lines. A generated one can't be edited, so they're hidden.
+  const removable = generated ? entries : parseEntries(text)
+  const removeTicked = (ticked: Set<number>) => {
+    if (generated) {
+      const before = removed
+      setRemoved([...before, ...removable.filter((_, i) => ticked.has(i)).map((e) => e.label)])
+      return () => setRemoved(before)
+    }
+    const before = text
+    write(removeEntries(text, ticked))
+    return () => write(before)
+  }
+  const removeList = <RemoveList labels={removable.map((e) => e.label)} disabled={spinning} onRemove={removeTicked} />
+
+  const shareUrl = () => {
+    const query = `?items=${encodeURIComponent(text)}${title ? `&title=${encodeURIComponent(title)}` : ''}`
+    // A saved wheel's page only exists in this browser, so its link opens the main wheel.
+    return `${location.origin}${saved ? '/' : location.pathname}${query}`
+  }
+
+  const tables = [
+    { name: t.data.entriesSheet, rows: [[t.data.entryHeader, t.data.weightHeader], ...parseEntries(text).map((e) => [e.label, String(e.weight)])] },
+    ...(history.length
+      ? [{ name: t.data.resultsSheet, rows: [['#', t.data.entryHeader], ...[...history].reverse().map((label, i) => [String(i + 1), label])] }]
+      : []),
+  ]
+
+  return (
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <WheelStage title={title} onTitle={setTitle} entries={entries} colors={colors} fills={fills}
+        textScale={TEXT_SCALE[options.textSize]} buttonText={options.buttonText} rotation={rotation} spinning={spinning}
+        onSpin={spin} pointer={pointer} inline={inline} saveText={saved ? undefined : text} />
+
+      <aside className="flex flex-col gap-4">
+        {generated ? (
+          <div className="card">{removeList}</div>
+        ) : (
+          <EntriesPanel id={id} text={text} count={entries.length} disabled={spinning} onEdit={edit}
+            onReset={saved ? undefined : () => edit(generatedText)} shareUrl={shareUrl}>
+            {removeList}
+          </EntriesPanel>
+        )}
+
+        <div className="card grid gap-3 text-sm">
+          <h3 className="font-bold">{generated ? t.data.exportTitle : t.data.title}</h3>
+          {!generated && <ImportPanel id={id} disabled={spinning} onImport={importLines} />}
+          <ExportButtons fileName={`kdmv-${id.replace(':', '-')}`} tables={tables} />
+        </div>
+
+        <SettingsPanel disabled={spinning}
+          mode={mode} onMode={(next) => { setMode(next); setRemoved([]) }}
+          palette={palette} onPalette={setPalette} custom={custom} onCustom={setCustom}
+          seconds={seconds} onSeconds={setSeconds} options={options} onOptions={setOptions}
+          removed={removed.length} onRestore={() => setRemoved([])} />
+
+        <HistoryPanel history={history} tally={mode === 'tally'} onClear={() => setHistory([])} />
+      </aside>
+
+      {winner && (
+        <ResultDialog title={title} label={winner.label} eliminating={mode === 'elimination'} autoClose={options.autoClose}
+          onClose={closeResult} onRemove={mode === 'elimination' ? undefined : () => drop(winner.label)} />
+      )}
+    </div>
+  )
+}

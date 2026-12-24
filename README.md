@@ -1,0 +1,30 @@
+# Kdmv
+
+Spin-the-wheel and chance tools in English and Khmer. Vite, React, TypeScript, Tailwind CSS.
+
+    npm install
+    npm run dev      # local server
+    npm test         # unit tests
+    npm run build    # type-check and build to dist/
+
+## Features
+
+- Wheels for custom entries, yes/no, numbers, letters, dates and colours, plus templates
+- Team splitter, random order, coin flip and dice
+- Saved wheels, share links and picture download
+- Excel/CSV import and export, and syncing from a link-shared Google Sheet
+- Sounds, celebrations, themes and light/dark mode
+
+## Layout
+
+    src/components          shared UI; `studio/` holds the parts of the wheel screen
+    src/hooks/useSpin.ts    the spin animation
+    src/pages               one file per route or group of related routes
+    src/lib                 logic without UI: wheel maths, files, sound, storage
+    src/i18n                `en.ts` defines the message shape, `km.ts` must match it
+
+Data stays in the browser's local storage. Keys start with `wp:`.
+
+## Deploying
+
+`vercel.json` sends every path to `index.html` so that page addresses work after a reload.

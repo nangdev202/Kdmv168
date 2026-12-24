@@ -1,0 +1,37 @@
+import { useState } from 'react'
+import ExportButtons from '../components/ExportButtons'
+import NameListPanel, { useNames } from '../components/NameListPanel'
+import { useI18n } from '../i18n'
+import { sfx } from '../lib/fx'
+import { shuffle } from '../lib/wheel'
+import Page from './Page'
+
+export default function Order() {
+  const { t } = useI18n()
+  const source = useNames('order')
+  const [order, setOrder] = useState<string[]>([])
+  const tables = [{ name: t.tools.order.name, rows: [['#', t.data.nameHeader], ...order.map((name, i) => [String(i + 1), name])] }]
+
+  return (
+    <Page {...t.tools.order}>
+      <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
+        <NameListPanel source={source} onListChange={() => setOrder([])}>
+          <button className="btn btn-primary" disabled={source.list.length < 2} onClick={() => { sfx.shuffle(); setOrder(shuffle(source.list)) }}>{t.order.shuffle}</button>
+        </NameListPanel>
+        {order.length > 0 && (
+          <div className="card flex flex-col gap-4">
+            <ol aria-live="polite" className="grid gap-2">
+              {order.map((name, i) => (
+                <li key={i} className="flex items-center gap-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sun font-bold text-ink">{i + 1}</span>
+                  <span className="min-w-0 break-words font-semibold">{name}</span>
+                </li>
+              ))}
+            </ol>
+            <ExportButtons fileName="kdmv-order" tables={tables} />
+          </div>
+        )}
+      </div>
+    </Page>
+  )
+}

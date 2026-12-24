@@ -1,0 +1,14 @@
+import type { Messages } from './i18n/en'
+
+export const TOOLS: { path: string; key: keyof Messages['tools'] }[] = [
+  { path: '/', key: 'wheel' },
+  { path: '/yes-no', key: 'yesno' },
+  { path: '/numbers', key: 'numbers' },
+  { path: '/letters', key: 'letters' },
+  { path: '/dates', key: 'dates' },
+  { path: '/colors', key: 'colors' },
+  { path: '/teams', key: 'teams' },
+  { path: '/coin', key: 'coin' },
+  { path: '/dice', key: 'dice' },
+  { path: '/order', key: 'order' },
+]
