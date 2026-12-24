@@ -10,11 +10,17 @@ import './index.css'
 import Order from './pages/Order'
 import { MyWheel, MyWheels } from './pages/Saved'
 import Coin from './pages/Coin'
+import Draw from './pages/Draw'
 import Dice from './pages/Dice'
 import Teams from './pages/Teams'
 import { About, Faq, HowTo, Privacy, Terms } from './pages/Info'
 import NotFound from './pages/NotFound'
 import { Colors, Dates, Home, Letters, Numbers, Template, Templates, YesNo } from './pages/Wheels'
+
+// Only the built app is cached, so development always shows the latest code.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -34,6 +40,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="order" element={<Order />} />
           <Route path="my-wheels" element={<MyWheels />} />
           <Route path="my-wheels/:id" element={<MyWheel />} />
+          <Route path="draw" element={<Draw />} />
           <Route path="templates" element={<Templates />} />
           <Route path="templates/:id" element={<Template />} />
           <Route path="how-to-use" element={<HowTo />} />

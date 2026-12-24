@@ -76,6 +76,16 @@ export function shuffle<T>(items: T[]): T[] {
   return out
 }
 
+/** Each line is a ticket, so a repeated name has better odds but still wins only once. */
+export function drawWinners(tickets: string[], count: number): string[] {
+  const winners: string[] = []
+  for (const name of shuffle(tickets)) {
+    if (winners.length === count) break
+    if (!winners.includes(name)) winners.push(name)
+  }
+  return winners
+}
+
 export function splitTeams<T>(items: T[], count: number): T[][] {
   const teams: T[][] = Array.from({ length: Math.min(Math.max(1, count), items.length) }, () => [])
   shuffle(items).forEach((item, i) => teams[i % teams.length].push(item))

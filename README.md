@@ -10,7 +10,8 @@ Spin-the-wheel and chance tools in English and Khmer. Vite, React, TypeScript, T
 ## Features
 
 - Wheels for custom entries, yes/no, numbers, letters, dates and colours, plus templates
-- Team splitter, random order, coin flip and dice
+- Team splitter, random order, prize draw, coin flip and dice
+- Works offline after the first visit (built app only) and can be installed
 - Saved wheels, share links and picture download
 - Excel/CSV import and export, and syncing from a link-shared Google Sheet
 - Sounds, celebrations, themes and light/dark mode

@@ -11,6 +11,7 @@ export const en = {
     colors: { name: 'Colours', title: 'Colour wheel', blurb: 'Land on a random colour.' },
     teams: { name: 'Teams', title: 'Team splitter', blurb: 'Shuffle a list of names into balanced groups.' },
     coin: { name: 'Coin', title: 'Coin flip', blurb: 'Heads or tails, fair and square.' },
+    draw: { name: 'Draw', title: 'Prize draw', blurb: 'Pick several winners, one prize at a time.' },
     order: { name: 'Order', title: 'Random order', blurb: 'Line names up in a random order.' },
     dice: { name: 'Dice', title: 'Dice roller', blurb: 'Roll up to six dice at once.' },
   },
@@ -48,6 +49,11 @@ export const en = {
   options: {
     title: 'More options', direction: 'Spin direction', cw: 'Clockwise', ccw: 'Counter-clockwise', textSize: 'Label size', small: 'Small', medium: 'Medium', large: 'Large',
     buttonText: 'Button text', popup: 'Show result popup', autoClose: 'Close popup automatically', never: 'Never', seconds: (n: number) => `After ${n} seconds`, reset: 'Reset options',
+  },
+  draw: {
+    prizes: (n: number) => `Prizes (${n})`, defaults: ['1st prize', '2nd prize', '3rd prize'], hint: 'One prize per line. Nobody wins twice; a name listed twice gets two chances.',
+    short: (n: number) => `Only ${n} different names, so some prizes won’t be drawn.`, button: 'Draw winners', prize: 'Prize', winner: 'Winner',
+    confirm: 'Replace the last draw with a new one?', confirmClear: 'Clear these results?',
   },
   palettes: { Fiesta: 'Fiesta', Sorbet: 'Sorbet', Forest: 'Forest', Mono: 'Mono', Custom: 'My colours' } as Record<string, string>,
   order: { shuffle: 'Make an order' },
@@ -89,6 +95,7 @@ export const en = {
     ['4. Share', 'Share link copies an address that opens the wheel with your entries already filled in.'],
   ] as Sections,
   faq: [
+    ['Does it work offline?', 'Yes. After your first visit the app opens without a connection. Fetching a Google Sheet still needs the internet.'],
     ['Is the result really random?', 'The winner is drawn with your browser’s cryptographic random generator before the wheel starts turning. The animation then stops on that result.'],
     ['Where are my entries saved?', 'In this browser’s local storage. Clearing site data removes them.'],
     ['Does it cost anything?', 'No. Every tool here is free and needs no account.'],

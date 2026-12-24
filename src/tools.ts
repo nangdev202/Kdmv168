@@ -11,4 +11,5 @@ export const TOOLS: { path: string; key: keyof Messages['tools'] }[] = [
   { path: '/coin', key: 'coin' },
   { path: '/dice', key: 'dice' },
   { path: '/order', key: 'order' },
+  { path: '/draw', key: 'draw' },
 ]
