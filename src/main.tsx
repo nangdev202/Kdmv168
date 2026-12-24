@@ -17,6 +17,8 @@ import Coin from './pages/Coin'
 import Draw from './pages/Draw'
 import Dice from './pages/Dice'
 import Teams from './pages/Teams'
+import Bracket from './pages/Bracket'
+import Seating from './pages/Seating'
 import { About, Faq, HowTo, Privacy, Terms } from './pages/Info'
 import NotFound from './pages/NotFound'
 import { Colors, Dates, Home, Letters, Numbers, Template, Templates, YesNo } from './pages/Wheels'
@@ -46,6 +48,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="my-wheels/:id" element={<MyWheel />} />
           <Route path="draw" element={<Draw />} />
           <Route path="timer" element={<Timer />} />
+          <Route path="bracket" element={<Bracket />} />
+          <Route path="seating" element={<Seating />} />
           <Route path="score" element={<Scoreboard />} />
           <Route path="random" element={<RandomNumbers />} />
           <Route path="password" element={<Password />} />

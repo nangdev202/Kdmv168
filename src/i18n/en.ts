@@ -16,6 +16,8 @@ export const en = {
     score: { name: 'Scoreboard', title: 'Scoreboard', blurb: 'Keep points for teams or players.' },
     random: { name: 'Random numbers', title: 'Random number generator', blurb: 'Draw one number or many, with or without repeats.' },
     password: { name: 'Password', title: 'Password generator', blurb: 'Make a strong password on your device.' },
+    bracket: { name: 'Bracket', title: 'Tournament bracket', blurb: 'Draw a knockout tournament and tap the winners.' },
+    seating: { name: 'Seating', title: 'Seating chart', blurb: 'Seat people at random, then swap any two.' },
     order: { name: 'Order', title: 'Random order', blurb: 'Line names up in a random order.' },
     dice: { name: 'Dice', title: 'Dice roller', blurb: 'Roll up to six dice at once.' },
   },
@@ -76,6 +78,14 @@ export const en = {
     download: 'Download backup', restore: 'Restore from file', restored: 'Backup restored.', bad: 'That file is not a Kdmv backup.',
   },
   qr: { button: 'QR code', title: 'Scan to open this wheel', hint: 'Point a phone camera at the code.', save: 'Save image', close: 'Close', tooLong: 'This list is too long for a QR code. Use “Share link” instead.' },
+  bracket: {
+    make: 'Draw bracket', round: (n: number) => `Round ${n}`, roundHeader: 'Round', final: 'Final', bye: 'Bye', champion: 'Champion',
+    empty: 'Add at least two names, then draw the bracket.', tooMany: (n: number) => `Only ${n} names can play, picked at random.`, replaced: 'Previous bracket replaced.',
+  },
+  seating: {
+    make: 'Seat everyone', across: 'Seats in each row', front: 'Front of the room', tip: 'Tap one seat, then another, to swap them.',
+    empty: 'Add at least two names, then seat everyone.', replaced: 'Previous seating replaced.', seat: (n: number) => `Seat ${n}`,
+  },
   palettes: { Fiesta: 'Fiesta', Sorbet: 'Sorbet', Forest: 'Forest', Mono: 'Mono', Custom: 'My colours' } as Record<string, string>,
   order: { shuffle: 'Make an order' },
   saved: {

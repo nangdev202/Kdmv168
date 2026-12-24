@@ -13,6 +13,8 @@ export const TOOLS: { path: string; key: keyof Messages['tools'] }[] = [
   { path: '/order', key: 'order' },
   { path: '/draw', key: 'draw' },
   { path: '/timer', key: 'timer' },
+  { path: '/bracket', key: 'bracket' },
+  { path: '/seating', key: 'seating' },
   { path: '/score', key: 'score' },
   { path: '/random', key: 'random' },
   { path: '/password', key: 'password' },

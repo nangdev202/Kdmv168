@@ -12,6 +12,8 @@ const PATHS = {
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 8h.01',
   order: 'M10 6h10M10 12h10M10 18h10M4 5l1.5-1v5M4 14h2.5L4 19h3',
   bookmark: 'M7 4h10v16l-5-4-5 4Z',
+  bracket: 'M3 5h6v6H3M9 8h5v8H9M3 13h6v6H3M14 12h7',
+  seating: 'M7 3h10M4 8h6v5H4ZM14 8h6v5h-6ZM4 16h6v5H4ZM14 16h6v5h-6Z',
   speaker: 'M4 9h4l5-4v14l-5-4H4ZM17 9a4 4 0 0 1 0 6M19.5 6.5a8 8 0 0 1 0 11',
   mute: 'M4 9h4l5-4v14l-5-4H4ZM17 9.5l5 5M22 9.5l-5 5',
   draw: 'M8 4h8v5a4 4 0 0 1-8 0ZM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4v3h-4Z',
