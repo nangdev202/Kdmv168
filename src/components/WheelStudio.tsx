@@ -146,7 +146,7 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
           </EntriesPanel>
         )}
 
-        <div className="card grid gap-3 text-sm">
+        <div className="card grid gap-3 text-base">
           <h3 className="font-bold">{generated ? t.data.exportTitle : t.data.title}</h3>
           {!generated && <ImportPanel id={id} disabled={spinning} onImport={importLines} />}
           <ExportButtons fileName={`kdmv-${id.replace(':', '-')}`} tables={tables} />

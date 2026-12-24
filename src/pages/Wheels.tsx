@@ -17,7 +17,7 @@ export function Home() {
         {TOOLS.slice(1).map(({ path, key }) => (
           <Link key={path} to={path} className="card transition hover:-translate-y-1 hover:border-tangerine">
             <h2 className="text-xl font-bold">{t.tools[key].title}</h2>
-            <p className="mt-1 text-sm opacity-70">{t.tools[key].blurb}</p>
+            <p className="mt-1 text-base opacity-80">{t.tools[key].blurb}</p>
           </Link>
         ))}
       </section>
@@ -54,7 +54,7 @@ export function Numbers() {
             <input type="number" className="field" value={range[key]} onChange={(e) => setRange({ ...range, [key]: Number(e.target.value) })} />
           </label>
         ))}
-        <p className="text-xs opacity-60 sm:col-span-3">{t.numbers.limit}</p>
+        <p className="text-sm opacity-80 sm:col-span-3">{t.numbers.limit}</p>
       </div>
       <WheelStudio id="numbers" defaults={items} generated />
     </Page>
@@ -87,7 +87,7 @@ export function Templates() {
         {TEMPLATE_IDS.map((id) => (
           <Link key={id} to={`/templates/${id}`} className="card transition hover:-translate-y-1 hover:border-tangerine">
             <h2 className="text-xl font-bold">{t.templates.list[id].name}</h2>
-            <p className="mt-1 text-sm opacity-70">{t.templates.list[id].items.join(' · ')}</p>
+            <p className="mt-1 text-base opacity-80">{t.templates.list[id].items.join(' · ')}</p>
           </Link>
         ))}
       </div>

@@ -77,7 +77,7 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
         <input type="url" className="field min-w-0 flex-1" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={t.data.linkPlaceholder} aria-label={t.data.linkPlaceholder} />
         <button className="btn gap-2" disabled={off || !url.trim()}>{busy && <Spinner />}{busy ? t.data.loading : t.data.fetch}</button>
       </form>
-      <p className="text-xs opacity-60">{t.data.shareHint}</p>
+      <p className="text-sm opacity-80">{t.data.shareHint}</p>
 
       {connection && (
         <div className="grid gap-2 rounded-2xl border-2 border-lagoon/40 p-3">
@@ -89,7 +89,7 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
         </div>
       )}
 
-      {message && <p role="status" className={message.error ? 'font-semibold text-tangerine' : 'opacity-70'}>{message.text}</p>}
+      {message && <p role="status" className={message.error ? 'font-semibold text-tangerine' : 'opacity-80'}>{message.text}</p>}
 
       {preview && <ImportDialog preview={preview} onChange={setPreview} onCancel={() => setPreview(null)} onConfirm={confirm} />}
     </div>

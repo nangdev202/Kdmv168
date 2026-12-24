@@ -40,8 +40,8 @@ export function MyWheels() {
           return (
             <article key={wheel.id} className="card flex flex-col gap-3">
               <h2 className="truncate text-xl font-bold">{wheel.name}</h2>
-              <p className="line-clamp-2 text-sm opacity-70">{entries.map((e) => e.label).join(' · ')}</p>
-              <p className="text-xs opacity-50">{t.studio.entries}: {entries.length}</p>
+              <p className="line-clamp-2 text-base opacity-80">{entries.map((e) => e.label).join(' · ')}</p>
+              <p className="text-sm opacity-80">{t.studio.entries}: {entries.length}</p>
               <div className="mt-auto flex flex-wrap gap-2">
                 <Link to={`/my-wheels/${wheel.id}`} className="btn btn-primary">{t.saved.open}</Link>
                 <button className="btn" onClick={() => rename(wheel)}>{t.saved.rename}</button>

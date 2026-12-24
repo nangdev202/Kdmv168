@@ -36,7 +36,7 @@ export default function Scoreboard() {
               <button className="btn px-6 text-2xl" aria-label={`${player.name} −1`} onClick={() => update(player.id, { score: player.score - 1 })}>−</button>
               <button className="btn btn-primary px-6 text-2xl" aria-label={`${player.name} +1`} onClick={() => { sfx.pop(); update(player.id, { score: player.score + 1 }) }}>+</button>
             </div>
-            <button className="text-sm underline opacity-60" onClick={() => setStored(players.filter((p) => p.id !== player.id))}>{t.saved.remove}</button>
+            <button className="text-base underline opacity-80" onClick={() => setStored(players.filter((p) => p.id !== player.id))}>{t.saved.remove}</button>
           </div>
         ))}
       </div>

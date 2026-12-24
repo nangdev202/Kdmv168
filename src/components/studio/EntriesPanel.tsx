@@ -33,11 +33,11 @@ export default function EntriesPanel({ id, text, count, disabled, onEdit, onRese
   return (
     <div className="card flex flex-col gap-3">
       <label className="flex justify-between font-display font-bold" htmlFor={`${id}-entries`}>
-        {t.studio.entries} <span className="opacity-60">{count}</span>
+        {t.studio.entries} <span className="opacity-80">{count}</span>
       </label>
       <textarea id={`${id}-entries`} className="field h-56 resize-y" value={text} disabled={disabled}
         onChange={(e) => onEdit(e.target.value)} placeholder={t.studio.placeholder} />
-      <p className="text-xs opacity-60">{t.studio.tip}</p>
+      <p className="text-sm opacity-80">{t.studio.tip}</p>
       <div className="flex flex-wrap gap-2">
         <button className="btn" disabled={disabled} onClick={() => onEdit(shuffle(lines()).join('\n'))}>{t.studio.shuffle}</button>
         <button className="btn" disabled={disabled} onClick={() => onEdit(lines().sort((a, b) => a.localeCompare(b, lang, { numeric: true })).join('\n'))}>{t.studio.sort}</button>

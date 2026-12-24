@@ -5,8 +5,8 @@ export default function Page({ title, blurb, children }: { title: string; blurb?
   return (
     <>
       <div className="py-6 text-center">
-        <h1 className="text-4xl font-extrabold sm:text-5xl">{title}</h1>
-        {blurb && <p className="mx-auto mt-2 max-w-xl opacity-70">{blurb}</p>}
+        <h1 className="text-4xl font-extrabold text-balance sm:text-5xl lg:text-6xl">{title}</h1>
+        {blurb && <p className="mx-auto mt-3 max-w-2xl text-lg text-balance opacity-80 sm:text-xl">{blurb}</p>}
       </div>
       {children}
     </>

@@ -31,7 +31,7 @@ export default function RemoveList({ labels, disabled, onRemove }: Props) {
   const all = labels.length > 0 && ticked.size === labels.length
 
   return (
-    <div className="grid gap-2 text-sm">
+    <div className="grid gap-2 text-base">
       <details className="group rounded-2xl border-2 border-ink/10 dark:border-cream/15">
         <summary className="cursor-pointer px-3 py-2 font-semibold">{t.remove.title}</summary>
         <div className="grid gap-2 border-t-2 border-ink/10 p-3 dark:border-cream/15">
@@ -45,7 +45,7 @@ export default function RemoveList({ labels, disabled, onRemove }: Props) {
               <li key={i}>
                 <label className="flex cursor-pointer items-center gap-2 rounded-lg px-1 py-1 hover:bg-ink/5 dark:hover:bg-cream/10">
                   <input type="checkbox" className="size-4 shrink-0 accent-tangerine" checked={ticked.has(i)} disabled={disabled} onChange={() => toggle(i)} />
-                  <span className={`min-w-0 break-words ${ticked.has(i) ? 'line-through opacity-50' : ''}`}>{label}</span>
+                  <span className={`min-w-0 break-words ${ticked.has(i) ? 'line-through opacity-80' : ''}`}>{label}</span>
                 </label>
               </li>
             ))}

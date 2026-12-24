@@ -30,7 +30,7 @@ export default function RandomNumbers() {
           <label className="flex items-center gap-2 font-semibold sm:col-span-3">
             <input type="checkbox" className="size-4 accent-tangerine" checked={form.unique} onChange={(e) => setForm({ ...form, unique: e.target.checked })} /> {t.random.unique}
           </label>
-          {form.unique && form.count > size && <p role="status" className="text-sm font-semibold text-tangerine sm:col-span-3">{t.random.short(size)}</p>}
+          {form.unique && form.count > size && <p role="status" className="text-base font-semibold text-tangerine sm:col-span-3">{t.random.short(size)}</p>}
           <button className="btn btn-primary sm:col-span-3">{t.random.generate}</button>
         </form>
         {numbers.length > 0 && (

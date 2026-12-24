@@ -6,7 +6,7 @@ export default function HistoryPanel({ history, tally, onClear }: { history: str
   const wins = history.reduce<Record<string, number>>((acc, label) => ({ ...acc, [label]: (acc[label] ?? 0) + 1 }), {})
 
   return (
-    <div className="card text-sm">
+    <div className="card text-base">
       <div className="mb-2 flex items-center justify-between">
         <h3 className="font-bold">{tally ? t.studio.scoreboard : t.studio.history}</h3>
         <button className="btn" onClick={onClear}>{t.studio.clear}</button>

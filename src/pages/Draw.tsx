@@ -49,8 +49,8 @@ export default function Draw() {
           <label className="grid gap-1 font-semibold">{t.draw.prizes(prizes.length)}
             <textarea className="field h-28" value={prizeText} disabled={drawing} onChange={(e) => setPrizes(e.target.value)} />
           </label>
-          <p className="text-xs opacity-60">{t.draw.hint}</p>
-          {prizes.length > people && <p role="status" className="text-sm font-semibold text-tangerine">{t.draw.short(people)}</p>}
+          <p className="text-sm opacity-80">{t.draw.hint}</p>
+          {prizes.length > people && <p role="status" className="text-base font-semibold text-tangerine">{t.draw.short(people)}</p>}
           <button className="btn btn-primary" disabled={drawing || !people || !prizes.length} onClick={draw}>{t.draw.button}</button>
         </NameListPanel>
 
@@ -59,7 +59,7 @@ export default function Draw() {
             <ol aria-live="polite" className="grid gap-3">
               {results.map((result, i) => (
                 <li key={i} className="rounded-2xl border-2 border-ink/10 p-4 text-center dark:border-cream/10">
-                  <p className="font-semibold opacity-60">{result.prize}</p>
+                  <p className="font-semibold opacity-80">{result.prize}</p>
                   {i < hidden
                     ? <p className="animate-pulse font-display text-4xl font-extrabold opacity-30">?</p>
                     : <p className="result-pop font-display text-4xl leading-[1.3] font-extrabold break-words sm:text-5xl">{result.winner}</p>}

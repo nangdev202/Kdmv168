@@ -42,7 +42,7 @@ function MenuLink({ item, index }: { item: Item; index: number }) {
       <span className={`grid size-9 place-items-center rounded-xl ${TINTS[index % TINTS.length]}`}><Icon name={item.icon} /></span>
       <span className="min-w-0">
         <span className="block text-base font-bold">{item.label}</span>
-        {item.hint && <span className="line-clamp-2 block text-sm opacity-60">{item.hint}</span>}
+        {item.hint && <span className="line-clamp-2 block text-base opacity-80">{item.hint}</span>}
       </span>
     </NavLink>
   )

@@ -29,7 +29,7 @@ export default function ExportButtons({ fileName, tables }: { fileName: string; 
         <button className="btn" disabled={empty} onClick={() => run(() => downloadCsv(fileName, tables[0].rows))}>CSV</button>
         <button className="btn" disabled={empty} onClick={() => run(() => navigator.clipboard.writeText(toTsv(tables[0].rows)), t.data.pasteHint)}>{t.data.copy}</button>
       </div>
-      {status && <p role="status" className="text-xs opacity-70">{status}</p>}
+      {status && <p role="status" className="text-sm opacity-80">{status}</p>}
     </div>
   )
 }

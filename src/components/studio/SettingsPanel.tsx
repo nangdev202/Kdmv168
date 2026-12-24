@@ -26,7 +26,7 @@ export default function SettingsPanel(props: Props) {
   const { disabled, mode, palette, custom, seconds, removed } = props
 
   return (
-    <div className="card grid gap-3 text-sm">
+    <div className="card grid gap-3 text-base">
       <label className="grid gap-1 font-semibold">{t.studio.mode}
         <select className="field" value={mode} disabled={disabled} onChange={(e) => props.onMode(e.target.value as Mode)}>
           <option value="normal">{t.studio.normal}</option>
