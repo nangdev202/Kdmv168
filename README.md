@@ -2,6 +2,8 @@
 
 Spin-the-wheel and chance tools in English and Khmer. Vite, React, TypeScript, Tailwind CSS.
 
+Live: https://kdmv168.vercel.app
+
     npm install
     npm run dev      # local server
     npm test         # unit tests
