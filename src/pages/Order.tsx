@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import ExportButtons from '../components/ExportButtons'
 import NameListPanel, { useNames } from '../components/NameListPanel'
+import Loader from '../components/Loader'
+import Spinner from '../components/Spinner'
+import { useSuspense } from '../hooks/useSuspense'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
 import { shuffle } from '../lib/wheel'
@@ -10,14 +13,21 @@ export default function Order() {
   const { t } = useI18n()
   const source = useNames('order')
   const [order, setOrder] = useState<string[]>([])
+  const { busy, run, cancel } = useSuspense()
+  const make = () => {
+    sfx.shuffle()
+    setOrder([])
+    run(() => setOrder(shuffle(source.list)))
+  }
   const tables = [{ name: t.tools.order.name, rows: [['#', t.data.nameHeader], ...order.map((name, i) => [String(i + 1), name])] }]
 
   return (
     <Page {...t.tools.order}>
       <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
-        <NameListPanel source={source} onListChange={() => setOrder([])}>
-          <button className="btn btn-primary" disabled={source.list.length < 2} onClick={() => { sfx.shuffle(); setOrder(shuffle(source.list)) }}>{t.order.shuffle}</button>
+        <NameListPanel source={source} onListChange={() => { cancel(); setOrder([]) }}>
+          <button className="btn btn-primary" disabled={busy || source.list.length < 2} onClick={make}>{busy && <Spinner className="mr-2 size-4" />}{t.order.shuffle}</button>
         </NameListPanel>
+        {busy && <Loader />}
         {order.length > 0 && (
           <div className="card flex flex-col gap-4">
             <ol aria-live="polite" className="grid gap-2">

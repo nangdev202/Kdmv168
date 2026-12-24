@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import Loader from './Loader'
+import Spinner from './Spinner'
 import { useI18n } from '../i18n'
 import { DataError, fetchSheet, readFile, type NamedTable } from '../lib/files'
 import { useStored } from '../lib/store'
@@ -59,7 +61,9 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
 
   return (
     <div className="grid gap-2">
+      {busy && <Loader />}
       <label className={`btn ${off ? 'pointer-events-none opacity-40' : ''} focus-within:border-tangerine`}>
+        {busy && <Spinner className="mr-2 size-4" />}
         {t.data.file}
         <input type="file" accept=".xlsx,.csv,.tsv,.txt" className="sr-only" disabled={off}
           onChange={(e) => {
@@ -71,7 +75,7 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
 
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); run(async () => open([await fetchSheet(url)], url.trim())) }}>
         <input type="url" className="field min-w-0 flex-1" value={url} onChange={(e) => setUrl(e.target.value)} placeholder={t.data.linkPlaceholder} aria-label={t.data.linkPlaceholder} />
-        <button className="btn" disabled={off || !url.trim()}>{busy ? t.data.loading : t.data.fetch}</button>
+        <button className="btn gap-2" disabled={off || !url.trim()}>{busy && <Spinner />}{busy ? t.data.loading : t.data.fetch}</button>
       </form>
       <p className="text-xs opacity-60">{t.data.shareHint}</p>
 
@@ -79,7 +83,7 @@ export default function ImportPanel({ id, disabled, onImport }: Props) {
         <div className="grid gap-2 rounded-2xl border-2 border-lagoon/40 p-3">
           <a href={connection.url} target="_blank" rel="noreferrer" className="truncate font-semibold underline">{t.data.connected}</a>
           <div className="flex gap-2">
-            <button className="btn" disabled={off} onClick={sync}>{t.data.sync}</button>
+            <button className="btn gap-2" disabled={off} onClick={sync}>{busy && <Spinner />}{t.data.sync}</button>
             <button className="btn" disabled={off} onClick={() => setConnection(null)}>{t.data.disconnect}</button>
           </div>
         </div>

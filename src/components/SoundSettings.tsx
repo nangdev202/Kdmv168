@@ -15,7 +15,7 @@ export default function SoundSettings() {
   )
 
   return (
-    <div className="grid gap-3 p-2 text-sm">
+    <div className="grid gap-3 p-2 text-base">
       <label className="flex items-center justify-between font-bold">{s.sound}
         <input type="checkbox" checked={fx.on} onChange={(e) => setFx({ on: e.target.checked })} className="size-5 accent-tangerine" />
       </label>

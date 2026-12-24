@@ -41,8 +41,8 @@ function MenuLink({ item, index }: { item: Item; index: number }) {
       `flex items-center gap-3 rounded-2xl p-2 transition hover:bg-ink/5 dark:hover:bg-cream/10 ${isActive ? 'bg-ink/10 dark:bg-cream/15' : ''}`}>
       <span className={`grid size-9 place-items-center rounded-xl ${TINTS[index % TINTS.length]}`}><Icon name={item.icon} /></span>
       <span className="min-w-0">
-        <span className="block text-sm font-bold">{item.label}</span>
-        {item.hint && <span className="line-clamp-2 block text-xs opacity-60">{item.hint}</span>}
+        <span className="block text-base font-bold">{item.label}</span>
+        {item.hint && <span className="line-clamp-2 block text-sm opacity-60">{item.hint}</span>}
       </span>
     </NavLink>
   )
@@ -89,9 +89,9 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
   return (
     <header ref={ref} className="sticky top-0 z-30 border-b-2 border-ink/5 bg-cream/90 backdrop-blur dark:border-cream/5 dark:bg-night/90">
-      <div className="mx-auto flex max-w-6xl items-center gap-1.5 px-3 py-3 sm:gap-2 sm:px-4">
+      <div className="mx-auto flex max-w-6xl items-center gap-1 px-3 py-3 sm:gap-2 sm:px-4">
         <Link to="/" className="mr-auto flex items-center lg:mr-4" onClick={() => setOpen(null)}>
-          <Logo className="h-8 w-auto sm:h-9" />
+          <Logo className="h-7 w-auto sm:h-9" />
         </Link>
 
         <nav className="mr-auto hidden gap-1 lg:flex">
@@ -100,7 +100,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
               {dropdown(
                 <>
                   <button aria-expanded={open === group.id} onClick={(e) => toggle(group.id, e.currentTarget)}
-                    className={`flex cursor-pointer items-center gap-1 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    className={`flex cursor-pointer items-center gap-1 rounded-full px-3 py-2 text-base font-semibold transition xl:px-4 xl:text-lg ${
                       open === group.id || isActive(group) ? 'bg-ink text-cream dark:bg-cream dark:text-ink' : 'hover:bg-ink/10 dark:hover:bg-cream/10'}`}>
                     {group.label}
                     <Icon name="chevron" className={`size-4 transition ${open === group.id ? 'rotate-180' : ''}`} />
@@ -118,7 +118,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
         {dropdown(
           <>
-            <button className="btn px-2.5" aria-label={t.sound.sound} title={t.sound.sound} aria-expanded={open === 'sound'} onClick={(e) => toggle('sound', e.currentTarget)}>
+            <button className="btn px-2.5 max-sm:px-2" aria-label={t.sound.sound} title={t.sound.sound} aria-expanded={open === 'sound'} onClick={(e) => toggle('sound', e.currentTarget)}>
               <Icon name={fx.on && fx.volume > 0 ? 'speaker' : 'mute'} />
             </button>
             {open === 'sound' && (
@@ -132,7 +132,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
         {dropdown(
           <>
-            <button className="btn gap-1.5" aria-label={t.nav.language} aria-expanded={open === 'lang'} onClick={(e) => toggle('lang', e.currentTarget)}>
+            <button className="btn gap-1.5 text-base max-sm:px-2" aria-label={t.nav.language} aria-expanded={open === 'lang'} onClick={(e) => toggle('lang', e.currentTarget)}>
               <Icon name="globe" className="size-4" />
               <span className="hidden sm:inline">{LANGUAGES.find(([code]) => code === lang)![1]}</span>
               <Icon name="chevron" className="hidden size-4 sm:block" />
@@ -141,7 +141,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
               <div className={`${PANEL} right-0 w-44`}>
                 {LANGUAGES.map(([code, name]) => (
                   <button key={code} lang={code} aria-pressed={lang === code} onClick={() => { setLang(code); setOpen(null) }}
-                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-3 py-2 text-sm font-bold hover:bg-ink/5 dark:hover:bg-cream/10">
+                    className="flex w-full cursor-pointer items-center justify-between rounded-2xl px-3 py-2 text-base font-bold hover:bg-ink/5 dark:hover:bg-cream/10">
                     {name}
                     {lang === code && <Icon name="check" className="size-4 text-tangerine" />}
                   </button>
@@ -151,10 +151,10 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
           </>,
         )}
 
-        <button className="btn px-2.5" aria-label={dark ? t.nav.light : t.nav.dark} title={dark ? t.nav.light : t.nav.dark} onClick={onToggleDark}>
+        <button className="btn px-2.5 max-sm:px-2" aria-label={dark ? t.nav.light : t.nav.dark} title={dark ? t.nav.light : t.nav.dark} onClick={onToggleDark}>
           <Icon name={dark ? 'sun' : 'moon'} />
         </button>
-        <button className="btn px-2.5 lg:hidden" aria-label={t.nav.menu} aria-expanded={open === 'mobile'} onClick={(e) => toggle('mobile', e.currentTarget)}>
+        <button className="btn px-2.5 lg:hidden max-sm:px-2" aria-label={t.nav.menu} aria-expanded={open === 'mobile'} onClick={(e) => toggle('mobile', e.currentTarget)}>
           <Icon name={open === 'mobile' ? 'close' : 'menu'} />
         </button>
       </div>

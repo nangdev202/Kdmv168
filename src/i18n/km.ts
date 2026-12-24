@@ -26,7 +26,7 @@ export const km: Messages = {
     scoreboard: 'តារាងពិន្ទុ', history: 'ប្រវត្តិ', wheelLabel: (n) => `កង់ដែលមាន ${n} ជម្រើស`,
   },
   data: {
-    title: 'នាំចូល និងនាំចេញ', exportTitle: 'នាំចេញ', file: 'នាំចូលឯកសារ Excel ឬ CSV', linkPlaceholder: 'តំណ Google Sheets', fetch: 'ទាញយក', loading: 'កំពុងទាញ…',
+    title: 'នាំចូល និងនាំចេញ', exportTitle: 'នាំចេញ', file: 'នាំចូលឯកសារ Excel ឬ CSV', linkPlaceholder: 'តំណ Google Sheets', fetch: 'ទាញយក', loading: 'កំពុងផ្ទុក…',
     shareHint: 'ចែករំលែកសន្លឹកកិច្ចការជា «អ្នកណាមានតំណអាចមើលបាន»។', connected: 'Google Sheet ដែលបានភ្ជាប់', sync: 'ធ្វើសមកាលកម្ម', disconnect: 'ផ្តាច់',
     preview: 'នាំចូលជម្រើស', tab: 'ផ្ទាំងសន្លឹក', labelColumn: 'ជួរឈរឈ្មោះ', weightColumn: 'ជួរឈរទម្ងន់', noWeight: 'គ្មានទម្ងន់', header: 'ជួរដំបូងជាចំណងជើង',
     column: (n) => `ជួរឈរទី ${n}`, found: (n) => `រកឃើញ ${n} ជម្រើស`, imported: (n) => `បាននាំចូល ${n} ជម្រើស។`,

@@ -36,9 +36,9 @@ export default function ResultDialog({ title, label, eliminating, autoClose, onC
         {pieces.map((style, i) => <span key={i} className={`confetti ${celebration}`} style={style} />)}
       </div>
       <div className="grid size-full place-items-center p-4">
-        <div className="card result-pop relative w-full max-w-md bg-cream text-center text-ink dark:bg-night dark:text-cream">
-          <p className="font-semibold opacity-60">{title || t.result.says}</p>
-          <p className="my-4 font-display text-4xl font-extrabold break-words">{label}</p>
+        <div className="card result-pop relative max-h-full w-full max-w-3xl overflow-auto py-8 bg-cream text-center text-ink dark:bg-night dark:text-cream">
+          <p className="text-xl font-semibold opacity-60 sm:text-2xl">{title || t.result.says}</p>
+          <p className={`winner my-6 font-display leading-[1.3] font-extrabold break-words ${label.length > 18 ? 'text-5xl sm:text-6xl' : 'text-7xl sm:text-9xl'}`}>{label}</p>
           <div className="flex flex-wrap justify-center gap-2">
             <button autoFocus className="btn btn-primary" onClick={() => ref.current?.close()}>
               {eliminating ? t.result.remove : t.result.ok}

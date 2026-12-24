@@ -9,8 +9,8 @@ export default function Coin() {
   const [flip, setFlip] = useState({ turns: 0, heads: true })
   const [score, setScore] = useState({ heads: 0, tails: 0 })
   const toss = () => {
-    const heads = random() < 0.5
     sfx.coin()
+    const heads = random() < 0.5
     setFlip((f) => ({ heads, turns: f.turns + 1 }))
     setScore((s) => (heads ? { ...s, heads: s.heads + 1 } : { ...s, tails: s.tails + 1 }))
   }

@@ -12,6 +12,7 @@
   --color-night: #140d26;
 }
 
+html { font-size: 112.5%; }
 body { @apply bg-cream text-ink font-sans antialiased dark:bg-night dark:text-cream; }
 h1, h2, h3 { @apply font-display tracking-tight; }
 
@@ -47,3 +48,19 @@ html:lang(km) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.6; }
 .result-pop { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes pop { from { opacity: 0; transform: scale(.7); } }
 @media (prefers-reduced-motion: reduce) { .result-pop { animation: none; } }
+
+.loader { animation: loader-in .15s ease-out; }
+/* A colour sweep, cut into a ring by the mask. */
+.loader-ring {
+  background: conic-gradient(transparent 8%, var(--color-lagoon), var(--color-sun), var(--color-tangerine));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 16px), #000 calc(100% - 15px));
+  animation: loader-turn .9s linear infinite;
+}
+.loader-mark { animation: loader-pulse .9s ease-in-out infinite alternate; }
+@keyframes loader-in { from { opacity: 0; } }
+@keyframes loader-turn { to { rotate: 1turn; } }
+@keyframes loader-pulse { to { scale: 1.12; } }
+@media (prefers-reduced-motion: reduce) {
+  .loader-ring { animation-duration: 3s; }
+  .loader-mark { animation: none; }
+}

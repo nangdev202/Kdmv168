@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import Loader from './Loader'
+import Spinner from './Spinner'
 import { useI18n } from '../i18n'
 import { downloadCsv, downloadXlsx, type NamedTable } from '../lib/files'
 import { toTsv } from '../lib/table'
@@ -7,6 +9,7 @@ import { toTsv } from '../lib/table'
 export default function ExportButtons({ fileName, tables }: { fileName: string; tables: NamedTable[] }) {
   const { t } = useI18n()
   const [status, setStatus] = useState('')
+  const [busy, setBusy] = useState(false)
   const empty = tables[0].rows.length < 2
 
   const run = async (task: () => unknown, done = '') => {
@@ -20,8 +23,9 @@ export default function ExportButtons({ fileName, tables }: { fileName: string; 
 
   return (
     <div className="grid gap-2">
+      {busy && <Loader />}
       <div className="flex flex-wrap gap-2">
-        <button className="btn" disabled={empty} onClick={() => run(() => downloadXlsx(fileName, tables))}>{t.data.excel}</button>
+        <button className="btn gap-2" disabled={empty || busy} onClick={async () => { setBusy(true); await run(() => downloadXlsx(fileName, tables)); setBusy(false) }}>{busy && <Spinner />}{t.data.excel}</button>
         <button className="btn" disabled={empty} onClick={() => run(() => downloadCsv(fileName, tables[0].rows))}>CSV</button>
         <button className="btn" disabled={empty} onClick={() => run(() => navigator.clipboard.writeText(toTsv(tables[0].rows)), t.data.pasteHint)}>{t.data.copy}</button>
       </div>

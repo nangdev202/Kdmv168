@@ -46,7 +46,7 @@ export default function Wheel({ entries, colors, fills, rotation, label: ariaLab
       ctx.translate(c, c)
       ctx.rotate(rad(start + span / 2))
       ctx.fillStyle = textColor(fill)
-      const size = Math.max(12, Math.min(36, span * 2.4)) * scale
+      const size = Math.max(14, Math.min(44, span * 2.8)) * scale
       ctx.font = `700 ${size}px ${lang === 'km' ? '' : '"DM Sans Variable", '}"Kantumruy Pro Variable", sans-serif`
       ctx.textAlign = 'right'
       ctx.textBaseline = 'middle'
