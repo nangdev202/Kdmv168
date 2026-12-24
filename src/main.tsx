@@ -1,27 +1,36 @@
 import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/kantumruy-pro'
-import { StrictMode } from 'react'
+import { lazy, StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { I18nProvider } from './i18n'
 import './index.css'
-import Password from './pages/Password'
-import RandomNumbers from './pages/RandomNumbers'
-import Scoreboard from './pages/Scoreboard'
-import Timer from './pages/Timer'
-import Order from './pages/Order'
-import { MyWheel, MyWheels } from './pages/Saved'
-import Coin from './pages/Coin'
-import Draw from './pages/Draw'
-import Dice from './pages/Dice'
-import Teams from './pages/Teams'
-import Bracket from './pages/Bracket'
-import Seating from './pages/Seating'
-import { About, Faq, HowTo, Privacy, Terms } from './pages/Info'
 import NotFound from './pages/NotFound'
 import { Colors, Dates, Home, Letters, Numbers, Template, Templates, YesNo } from './pages/Wheels'
+
+// The wheel pages load at once; the rest download the first time they are opened.
+const AllTools = lazy(() => import('./pages/AllTools'))
+const Bracket = lazy(() => import('./pages/Bracket'))
+const Coin = lazy(() => import('./pages/Coin'))
+const Dice = lazy(() => import('./pages/Dice'))
+const Draw = lazy(() => import('./pages/Draw'))
+const Order = lazy(() => import('./pages/Order'))
+const Password = lazy(() => import('./pages/Password'))
+const QrCode = lazy(() => import('./pages/QrCode'))
+const RandomNumbers = lazy(() => import('./pages/RandomNumbers'))
+const Scoreboard = lazy(() => import('./pages/Scoreboard'))
+const Seating = lazy(() => import('./pages/Seating'))
+const Teams = lazy(() => import('./pages/Teams'))
+const Timer = lazy(() => import('./pages/Timer'))
+const MyWheel = lazy(() => import('./pages/Saved').then((m) => ({ default: m.MyWheel })))
+const MyWheels = lazy(() => import('./pages/Saved').then((m) => ({ default: m.MyWheels })))
+const About = lazy(() => import('./pages/Info').then((m) => ({ default: m.About })))
+const Faq = lazy(() => import('./pages/Info').then((m) => ({ default: m.Faq })))
+const HowTo = lazy(() => import('./pages/Info').then((m) => ({ default: m.HowTo })))
+const Privacy = lazy(() => import('./pages/Info').then((m) => ({ default: m.Privacy })))
+const Terms = lazy(() => import('./pages/Info').then((m) => ({ default: m.Terms })))
 
 // Only the built app is cached, so development always shows the latest code.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
@@ -40,6 +49,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="letters" element={<Letters />} />
           <Route path="dates" element={<Dates />} />
           <Route path="colors" element={<Colors />} />
+          <Route path="tools" element={<AllTools />} />
           <Route path="teams" element={<Teams />} />
           <Route path="coin" element={<Coin />} />
           <Route path="dice" element={<Dice />} />
@@ -51,6 +61,7 @@ createRoot(document.getElementById('root')!).render(
           <Route path="bracket" element={<Bracket />} />
           <Route path="seating" element={<Seating />} />
           <Route path="score" element={<Scoreboard />} />
+          <Route path="qr" element={<QrCode />} />
           <Route path="random" element={<RandomNumbers />} />
           <Route path="password" element={<Password />} />
           <Route path="templates" element={<Templates />} />

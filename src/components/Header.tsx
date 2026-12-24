@@ -20,7 +20,7 @@ function useGroups(): Group[] {
   const tools = TOOLS.map(({ path, key }) => ({ to: path, label: t.tools[key].name, hint: t.tools[key].blurb, icon: key }))
   return [
     { id: 'wheels', label: t.nav.wheels, wide: true, items: [...tools.slice(0, 6), { to: '/my-wheels', label: t.saved.title, hint: t.saved.blurb, icon: 'bookmark' }] },
-    { id: 'tools', label: t.nav.more, wide: true, items: tools.slice(6) },
+    { id: 'tools', label: t.nav.more, wide: true, items: [...tools.slice(6), { to: '/tools', label: t.nav.allTools, icon: 'templates' }] },
     {
       id: 'templates', label: t.nav.templates,
       items: [

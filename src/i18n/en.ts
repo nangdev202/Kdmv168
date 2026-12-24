@@ -18,10 +18,11 @@ export const en = {
     password: { name: 'Password', title: 'Password generator', blurb: 'Make a strong password on your device.' },
     bracket: { name: 'Bracket', title: 'Tournament bracket', blurb: 'Draw a knockout tournament and tap the winners.' },
     seating: { name: 'Seating', title: 'Seating chart', blurb: 'Seat people at random, then swap any two.' },
+    qr: { name: 'QR code', title: 'QR code generator', blurb: 'Turn a link, Wi-Fi password or contact into a code to scan.' },
     order: { name: 'Order', title: 'Random order', blurb: 'Line names up in a random order.' },
     dice: { name: 'Dice', title: 'Dice roller', blurb: 'Roll up to six dice at once.' },
   },
-  nav: { templates: 'Templates', wheels: 'Wheels', more: 'Tools', help: 'Help', allTemplates: 'All templates', language: 'Language', menu: 'Menu', light: 'Light', dark: 'Dark', howTo: 'How to use', faq: 'FAQ', about: 'About', privacy: 'Privacy', terms: 'Terms' },
+  nav: { templates: 'Templates', wheels: 'Wheels', more: 'Tools', help: 'Help', allTools: 'All tools', allTemplates: 'All templates', language: 'Language', menu: 'Menu', light: 'Light', dark: 'Dark', howTo: 'How to use', faq: 'FAQ', about: 'About', privacy: 'Privacy', terms: 'Terms' },
   footer: 'Your entries stay in your browser.',
   studio: {
     spin: 'SPIN', needTwo: 'Add at least two entries to spin.', hint: 'Press SPIN or Ctrl/⌘ + Enter.',
@@ -85,6 +86,15 @@ export const en = {
   seating: {
     make: 'Seat everyone', across: 'Seats in each row', front: 'Front of the room', tip: 'Tap one seat, then another, to swap them.',
     empty: 'Add at least two names, then seat everyone.', replaced: 'Previous seating replaced.', seat: (n: number) => `Seat ${n}`,
+  },
+  directory: { title: 'All tools', blurb: 'Everything Kdmv can do, in one place.', search: 'Search tools…', none: 'No tool matches that search.' },
+  crash: { title: 'Something went wrong', blurb: 'This page couldn’t be shown. Check your connection and reload.', reload: 'Reload' },
+  qrTool: {
+    kind: 'What to put in the code', kinds: { link: 'Link', text: 'Text', wifi: 'Wi-Fi', phone: 'Phone', email: 'Email', contact: 'Contact' },
+    fields: { link: 'Web address', text: 'Text', ssid: 'Network name', password: 'Password', security: 'Security', phone: 'Phone number', email: 'Email address', subject: 'Subject', message: 'Message', name: 'Name', org: 'Organisation' },
+    noPassword: 'No password', dark: 'Code colour', light: 'Background', size: 'Image size', lowContrast: 'Phones may not read these colours. Use a dark code on a light background.',
+    private: 'The code is made on your device. What you type is not saved or sent anywhere.', empty: 'Fill in the form to see your code.',
+    tooLong: 'That is too long for a QR code. Try shortening it.', copy: 'Copy image', copied: 'Image copied.', copyFailed: 'This browser could not copy the image. Download it instead.',
   },
   palettes: { Fiesta: 'Fiesta', Sorbet: 'Sorbet', Forest: 'Forest', Mono: 'Mono', Custom: 'My colours' } as Record<string, string>,
   order: { shuffle: 'Make an order' },

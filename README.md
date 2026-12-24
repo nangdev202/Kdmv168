@@ -15,6 +15,8 @@ Live: https://kdmv168.vercel.app
 - Team splitter, random order, prize draw, coin flip and dice
 - Timer and stopwatch, scoreboard, random numbers and passwords
 - Tournament bracket and seating chart
+- A searchable page of all tools
+- QR code generator for links, text, Wi-Fi, phone, email and contacts
 - Works offline after the first visit (built app only) and can be installed
 - Saved wheels, share links and picture download
 - Excel/CSV import and export, and syncing from a link-shared Google Sheet
