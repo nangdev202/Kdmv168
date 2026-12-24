@@ -7,6 +7,10 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import { I18nProvider } from './i18n'
 import './index.css'
+import Password from './pages/Password'
+import RandomNumbers from './pages/RandomNumbers'
+import Scoreboard from './pages/Scoreboard'
+import Timer from './pages/Timer'
 import Order from './pages/Order'
 import { MyWheel, MyWheels } from './pages/Saved'
 import Coin from './pages/Coin'
@@ -41,6 +45,10 @@ createRoot(document.getElementById('root')!).render(
           <Route path="my-wheels" element={<MyWheels />} />
           <Route path="my-wheels/:id" element={<MyWheel />} />
           <Route path="draw" element={<Draw />} />
+          <Route path="timer" element={<Timer />} />
+          <Route path="score" element={<Scoreboard />} />
+          <Route path="random" element={<RandomNumbers />} />
+          <Route path="password" element={<Password />} />
           <Route path="templates" element={<Templates />} />
           <Route path="templates/:id" element={<Template />} />
           <Route path="how-to-use" element={<HowTo />} />
