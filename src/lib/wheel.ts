@@ -106,3 +106,13 @@ export function dateRange(from: string, to: string, skipWeekends: boolean, limit
   }
   return out
 }
+
+/** Keeps the first line for each name, ignoring capitals and any “*3” weight. */
+export function dedupeLines(text: string): string {
+  const seen = new Set<string>()
+  return text.split('\n').filter((line) => {
+    const name = parseEntries(line)[0]?.label.toLocaleLowerCase()
+    if (name === undefined) return false
+    return !seen.has(name) && !!seen.add(name)
+  }).join('\n')
+}

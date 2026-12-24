@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import BackupPanel from '../components/BackupPanel'
 import WheelStudio from '../components/WheelStudio'
 import { useI18n } from '../i18n'
 import { SAVED_KEY, findByName, saveWheel, type SavedWheel } from '../lib/saved'
@@ -58,6 +59,7 @@ export function MyWheels() {
           )
         })}
       </div>
+      <BackupPanel />
     </Page>
   )
 }

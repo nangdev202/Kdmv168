@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dateRange, numberRange, parseEntries, pickIndex, removeEntries, slices, splitTeams, spinTarget, targetRotation, truncate, ticketPool } from './wheel'
+import { dateRange, numberRange, parseEntries, pickIndex, removeEntries, slices, splitTeams, spinTarget, targetRotation, truncate, ticketPool, dedupeLines } from './wheel'
 
 const entries = parseEntries('a\nb *3\n\n  c  ')
 
@@ -48,5 +48,11 @@ describe('wheel', () => {
     expect(numberRange(5, 1, 1)).toEqual([])
     expect(dateRange('2026-12-24', '2026-12-28', true)).toEqual(['2026-12-24', '2026-12-25', '2026-12-28'])
     expect(splitTeams([1, 2, 3, 4, 5], 2).map((t) => t.length)).toEqual([3, 2])
+  })
+})
+
+describe('dedupeLines', () => {
+  it('keeps the first of each name and drops blank lines', () => {
+    expect(dedupeLines('Ann *2\n\nbo\nann\nBo\nCy')).toBe('Ann *2\nbo\nCy')
   })
 })

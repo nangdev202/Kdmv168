@@ -24,7 +24,7 @@ export const en = {
   studio: {
     spin: 'SPIN', needTwo: 'Add at least two entries to spin.', hint: 'Press SPIN or Ctrl/⌘ + Enter.',
     entries: 'Entries', placeholder: 'One per line. Add *3 to make a line three times as likely.', tip: 'Tip: “Pizza *3” triples its chance.',
-    shuffle: 'Shuffle', sort: 'Sort', reset: 'Reset', clear: 'Clear', share: 'Share link', copyPrompt: 'Copy this link',
+    shuffle: 'Shuffle', sort: 'Sort', reset: 'Reset', clear: 'Clear', share: 'Share link', dedupe: (n: number) => `Remove duplicates (${n})`, copyPrompt: 'Copy this link',
     mode: 'Mode', normal: 'Normal', elimination: 'Elimination: winners leave', tally: 'Tally: count the wins',
     colours: 'Colours', spinTime: (s: number) => `Spin time: ${s}s`, restore: (n: number) => `Restore ${n} removed`,
     titlePlaceholder: 'Add a question or title…', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen', picture: 'Save picture',
@@ -71,6 +71,11 @@ export const en = {
     drawReplaced: 'Previous draw replaced.', drawCleared: 'Results cleared.', removed: (name: string) => `Removed “${name}”.`,
     replaced: (name: string) => `Updated your saved wheel “${name}”.`, renamed: (name: string) => `Renamed to “${name}”.`,
   },
+  backup: {
+    title: 'Backup and restore', hint: 'Saves your wheels, lists and settings to a file, to keep them safe or move them to another device.',
+    download: 'Download backup', restore: 'Restore from file', restored: 'Backup restored.', bad: 'That file is not a Kdmv backup.',
+  },
+  qr: { button: 'QR code', title: 'Scan to open this wheel', hint: 'Point a phone camera at the code.', save: 'Save image', close: 'Close', tooLong: 'This list is too long for a QR code. Use “Share link” instead.' },
   palettes: { Fiesta: 'Fiesta', Sorbet: 'Sorbet', Forest: 'Forest', Mono: 'Mono', Custom: 'My colours' } as Record<string, string>,
   order: { shuffle: 'Make an order' },
   saved: {
