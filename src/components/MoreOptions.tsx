@@ -32,6 +32,11 @@ export default function MoreOptions({ value, disabled, onChange }: { value: Spin
             {[0, 3, 5, 10].map((s) => <option key={s} value={s}>{s ? o.seconds(s) : o.never}</option>)}
           </select>
         </label>
+        {(['mysteryWheel', 'mysteryResult', 'readAloud'] as const).map((key) => (
+          <label key={key} className="flex items-center gap-2 font-semibold">
+            <input type="checkbox" className="size-4 accent-tangerine" checked={value[key]} onChange={(e) => set({ [key]: e.target.checked })} /> {o[key]}
+          </label>
+        ))}
         <button type="button" className="btn" onClick={() => onChange(DEFAULT_OPTIONS)}>{o.reset}</button>
       </fieldset>
     </details>

@@ -5,6 +5,7 @@ export const en = {
   tools: {
     wheel: { name: 'Wheel', title: 'Spin to decide', blurb: 'Type your options, give the wheel a spin and let chance settle it.' },
     yesno: { name: 'Yes / No', title: 'Yes or no wheel', blurb: 'One question, one spin, one answer.' },
+    truthdare: { name: 'Truth or Dare', title: 'Truth or dare wheel', blurb: 'Spin for a question or a challenge at your next party.' },
     numbers: { name: 'Numbers', title: 'Number wheel', blurb: 'Draw a number from any range and step.' },
     letters: { name: 'Letters', title: 'Letter wheel', blurb: 'Pick a random letter for word games and classrooms.' },
     dates: { name: 'Dates', title: 'Date wheel', blurb: 'Choose a day between two dates, with or without weekends.' },
@@ -55,6 +56,7 @@ export const en = {
   remove: { title: 'Tick to remove', all: 'Tick all', button: (n: number) => `Remove ticked (${n})`, done: (n: number) => `Removed ${n}.`, undo: 'Undo' },
   options: {
     title: 'More options', direction: 'Spin direction', cw: 'Clockwise', ccw: 'Counter-clockwise', textSize: 'Label size', small: 'Small', medium: 'Medium', large: 'Large',
+    mysteryWheel: 'Mystery wheel: hide entries', mysteryResult: 'Mystery result: reveal on click', readAloud: 'Read the result aloud', 
     buttonText: 'Button text', popup: 'Show result popup', autoClose: 'Close popup automatically', never: 'Never', seconds: (n: number) => `After ${n} seconds`, reset: 'Reset options',
   },
   draw: {
@@ -103,15 +105,20 @@ export const en = {
     save: 'Save wheel', namePrompt: 'Name this wheel', nameTaken: 'You already have a wheel with that name.',
     done: (name: string) => `Saved “${name}”.`, open: 'Open', rename: 'Rename', duplicate: 'Duplicate', remove: 'Delete', autosave: 'Changes are saved as you type.',
   },
-  result: { says: 'The wheel says…', remove: 'Remove and continue', ok: 'Nice!', drop: 'Remove from wheel' },
-  numbers: { from: 'From', to: 'To', step: 'Step', limit: 'Up to 200 numbers per wheel.' },
+  result: { reveal: 'Reveal', says: 'The wheel says…', remove: 'Remove and continue', ok: 'Nice!', drop: 'Remove from wheel' },
+  numbers: { exclude: 'Leave out', from: 'From', to: 'To', step: 'Step', limit: 'Up to 200 numbers per wheel.' },
   dates: { from: 'From', to: 'To', skip: 'Skip weekends' },
-  teams: { names: (n: number) => `Names (${n})`, count: 'Number of teams', make: 'Make teams', team: (n: number) => `Team ${n}` },
+  teams: { by: 'Split by', size: 'People per team', custom: 'Team names (optional, one per line)', leader: 'Pick a ★ leader in each team', names: (n: number) => `Names (${n})`, count: 'Number of teams', make: 'Make teams', team: (n: number) => `Team ${n}` },
   coin: { heads: 'Heads', tails: 'Tails', flip: 'Flip coin' },
   dice: { die: (n: number) => `Die showing ${n}`, total: 'Total', count: (n: number) => `Dice: ${n}`, roll: 'Roll' },
+  yesno: { maybe: 'Add “Maybe”' },
+  truthdare: { truth: 'Truth', dare: 'Dare' },
   defaults: {
     names: ['Ari', 'Bea', 'Caz', 'Dot', 'Eli', 'Fen'],
     yes: 'Yes', no: 'No',
+    maybe: 'Maybe',
+    truths: ['What made you laugh recently?', 'What is your most embarrassing moment?', 'What is a fear you have?', 'Who here would you swap lives with for a day?', 'What is a habit you want to quit?', 'What was your favourite childhood game?'],
+    dares: ['Sing a chorus', 'Do your best animal impression', 'Dance for 20 seconds', 'Speak in a funny voice until your next turn', 'Give someone here a compliment', 'Balance on one foot for 30 seconds'],
     letters: [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'],
     /** Same order as COLOR_VALUES. */
     colors: ['Red', 'Orange', 'Yellow', 'Green', 'Teal', 'Blue', 'Purple', 'Pink', 'Brown', 'Black'],
@@ -124,6 +131,8 @@ export const en = {
       weekend: { name: 'Weekend plan', items: ['Park walk', 'Movie night', 'Board games', 'Bake something', 'Visit a museum', 'Bike ride'] },
       icebreaker: { name: 'Icebreakers', items: ['Favourite meal?', 'Dream trip?', 'First job?', 'Hidden talent?', 'Best gift ever?'] },
       workout: { name: 'Workout roulette', items: ['20 squats', '10 push-ups', '30s plank', '15 lunges', 'Jumping jacks', 'Rest'] },
+      animals: { name: 'Random animal', items: ['Elephant', 'Tiger', 'Monkey', 'Dolphin', 'Penguin', 'Rabbit', 'Crocodile', 'Owl', 'Giraffe', 'Panda'] },
+      countries: { name: 'Random country', items: ['Cambodia', 'Thailand', 'Vietnam', 'Laos', 'Japan', 'France', 'Brazil', 'Egypt', 'Canada', 'Australia'] },
       study: { name: 'Study break', items: ['Stretch', 'Drink water', 'Walk 5 min', 'One more page', 'Tidy desk'] },
     },
   },

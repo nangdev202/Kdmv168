@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import WheelStudio from '../components/WheelStudio'
 import { useI18n } from '../i18n'
 import { COLOR_VALUES, TEMPLATE_IDS } from '../lib/presets'
-import { dateRange, numberRange } from '../lib/wheel'
+import { useStored } from '../lib/store'
+import { dateRange, numberRange, parseNumbers } from '../lib/wheel'
 import { TOOLS } from '../tools'
 import NotFound from './NotFound'
 import Page from './Page'
@@ -27,8 +28,33 @@ export function Home() {
 
 export function YesNo() {
   const { t } = useI18n()
-  const { yes, no } = t.defaults
-  return <Page {...t.tools.yesno}><WheelStudio id="yesno" defaults={[yes, no, yes, no, yes, no]} /></Page>
+  const { yes, no, maybe } = t.defaults
+  const [withMaybe, setWithMaybe] = useStored('wp:yesno:withMaybe', false)
+  const set = withMaybe ? [yes, no, maybe] : [yes, no]
+  return (
+    <Page {...t.tools.yesno}>
+      <label className="mb-4 flex items-center justify-center gap-2 font-semibold">
+        <input type="checkbox" className="size-4 accent-tangerine" checked={withMaybe} onChange={(e) => setWithMaybe(e.target.checked)} /> {t.yesno.maybe}
+      </label>
+      {/* Each variant keeps its own list, so switching never overwrites an edited one. */}
+      <WheelStudio key={String(withMaybe)} id={withMaybe ? 'yesno:maybe' : 'yesno'} defaults={[...set, ...set, ...(withMaybe ? [] : set)]} />
+    </Page>
+  )
+}
+
+export function TruthOrDare({ kind }: { kind: 'truth' | 'dare' }) {
+  const { t } = useI18n()
+  return (
+    <Page {...t.tools.truthdare}>
+      <nav className="mb-4 flex justify-center gap-2">
+        {(['truth', 'dare'] as const).map((k) => (
+          <Link key={k} to={k === 'truth' ? '/truth-or-dare' : '/truth-or-dare/dare'} aria-current={k === kind ? 'page' : undefined}
+            className={`btn ${k === kind ? 'btn-primary' : ''}`}>{t.truthdare[k]}</Link>
+        ))}
+      </nav>
+      <WheelStudio key={kind} id={`tod:${kind}`} defaults={t.defaults[kind === 'truth' ? 'truths' : 'dares']} />
+    </Page>
+  )
 }
 
 export function Letters() {
@@ -45,7 +71,9 @@ export function Colors() {
 export function Numbers() {
   const { t } = useI18n()
   const [range, setRange] = useState({ from: 1, to: 20, step: 1 })
-  const items = numberRange(range.from, range.to, range.step)
+  const [exclude, setExclude] = useState('')
+  const excluded = parseNumbers(exclude)
+  const items = numberRange(range.from, range.to, range.step).filter((n) => !excluded.has(n))
   return (
     <Page {...t.tools.numbers}>
       <div className="card mb-6 grid gap-3 sm:grid-cols-3">
@@ -54,6 +82,9 @@ export function Numbers() {
             <input type="number" className="field" value={range[key]} onChange={(e) => setRange({ ...range, [key]: Number(e.target.value) })} />
           </label>
         ))}
+        <label className="grid gap-1 font-semibold sm:col-span-3">{t.numbers.exclude}
+          <input className="field" inputMode="decimal" value={exclude} placeholder="4, 13" onChange={(e) => setExclude(e.target.value)} />
+        </label>
         <p className="text-sm opacity-80 sm:col-span-3">{t.numbers.limit}</p>
       </div>
       <WheelStudio id="numbers" defaults={items} generated />

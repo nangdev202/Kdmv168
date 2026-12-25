@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useI18n } from '../i18n'
 import { slices, truncate, type Entry } from '../lib/wheel'
 
-interface Props { entries: Entry[]; colors: string[]; fills?: Record<string, string>; rotation: number; label: string; scale: number }
+interface Props { entries: Entry[]; colors: string[]; fills?: Record<string, string>; rotation: number; label: string; scale: number; mystery?: boolean }
 
 const SIZE = 800
 
@@ -11,7 +11,7 @@ function textColor(hex: string) {
   return r * 0.299 + g * 0.587 + b * 0.114 > 150 ? '#2b1b4d' : '#ffffff'
 }
 
-export default function Wheel({ entries, colors, fills, rotation, label: ariaLabel, scale }: Props) {
+export default function Wheel({ entries, colors, fills, rotation, label: ariaLabel, scale, mystery }: Props) {
   const { lang } = useI18n()
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -34,7 +34,7 @@ export default function Wheel({ entries, colors, fills, rotation, label: ariaLab
     parts.forEach(({ start, end }, i) => {
       // Avoid the first and last slice sharing a colour.
       const wrap = i === parts.length - 1 && i % colors.length === 0 && i > 0
-      const fill = fills?.[entries[i].label] ?? colors[(wrap ? 1 : i) % colors.length]
+      const fill = (mystery ? undefined : fills?.[entries[i].label]) ?? colors[(wrap ? 1 : i) % colors.length]
       ctx.beginPath()
       ctx.moveTo(c, c)
       ctx.arc(c, c, radius, rad(start), rad(end))
@@ -50,7 +50,7 @@ export default function Wheel({ entries, colors, fills, rotation, label: ariaLab
       ctx.font = `700 ${size}px ${lang === 'km' ? '' : '"DM Sans Variable", '}"Kantumruy Pro Variable", sans-serif`
       ctx.textAlign = 'right'
       ctx.textBaseline = 'middle'
-      const label = entries[i].label
+      const label = mystery ? '?' : entries[i].label
       ctx.fillText(truncate(label, 22), radius - 26, 0, radius - 130)
       ctx.restore()
     })
@@ -59,7 +59,7 @@ export default function Wheel({ entries, colors, fills, rotation, label: ariaLab
     ctx.lineWidth = 12
     ctx.strokeStyle = '#2b1b4d'
     ctx.stroke()
-  }, [entries, colors, fills, fontsLoaded, lang, scale])
+  }, [entries, colors, fills, fontsLoaded, lang, scale, mystery])
 
   return (
     <canvas ref={ref} width={SIZE} height={SIZE} className="size-full rounded-full"

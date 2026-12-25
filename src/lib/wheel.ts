@@ -96,6 +96,11 @@ export function numberRange(from: number, to: number, step: number, limit = 200)
   return Array.from({ length: count }, (_, i) => String(+(from + i * step).toFixed(6)))
 }
 
+/** The numbers typed into an “exclude” box, separated by spaces or commas. */
+export function parseNumbers(text: string): Set<string> {
+  return new Set(text.split(/[\s,;]+/).filter((part) => part && !Number.isNaN(Number(part))).map((part) => String(Number(part))))
+}
+
 export function dateRange(from: string, to: string, skipWeekends: boolean, limit = 200): string[] {
   const out: string[] = []
   const end = Date.parse(to)

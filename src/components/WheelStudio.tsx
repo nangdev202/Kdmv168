@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useSpin } from '../hooks/useSpin'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
+import { speak } from '../lib/speech'
 import { DEFAULT_OPTIONS, TEXT_SCALE, type SpinOptions } from '../lib/options'
 import { PALETTES, useStored } from '../lib/store'
 import { parseEntries, removeEntries, type Entry } from '../lib/wheel'
@@ -27,7 +28,7 @@ interface Props {
 
 /** Holds one wheel's state and connects the panels around it. */
 export default function WheelStudio({ id, defaults, fills, generated, saved }: Props) {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   // Read once: the address is cleared after the shared wheel is applied.
   const shared = useMemo(() => new URLSearchParams(location.search), [])
   // null means "not edited", so the default entries follow the chosen language.
@@ -43,6 +44,8 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   const [removed, setRemoved] = useState<string[]>([])
   const [winner, setWinner] = useState<Entry | null>(null)
   const [inline, setInline] = useState('')
+  // True from a mystery result landing until it is revealed.
+  const [hidden, setHidden] = useState(false)
 
   useEffect(() => {
     const items = shared.get('items')
@@ -78,16 +81,26 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
     onStart: () => {
       setWinner(null)
       setInline('')
+      setHidden(false)
     },
     onResult: ({ label, weight }) => {
       setHistory((h) => [label, ...h])
+      setHidden(options.mysteryResult)
+      if (options.readAloud && !options.mysteryResult) speak(label, lang)
       if (options.popup) return setWinner({ label, weight })
       setInline(label)
       if (mode === 'elimination') setRemoved((r) => [...r, label])
     },
   })
 
+  const reveal = () => {
+    setHidden(false)
+    const label = winner?.label ?? inline
+    if (options.readAloud) speak(label, lang)
+  }
+
   const closeResult = () => {
+    setHidden(false)
     if (mode === 'elimination' && winner) drop(winner.label)
     setWinner(null)
   }
@@ -123,18 +136,20 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
     return `${location.origin}${saved ? '/' : location.pathname}${query}`
   }
 
+  const shownHistory = hidden ? history.slice(1) : history
   const tables = [
     { name: t.data.entriesSheet, rows: [[t.data.entryHeader, t.data.weightHeader], ...parseEntries(text).map((e) => [e.label, String(e.weight)])] },
-    ...(history.length
-      ? [{ name: t.data.resultsSheet, rows: [['#', t.data.entryHeader], ...[...history].reverse().map((label, i) => [String(i + 1), label])] }]
+    ...(shownHistory.length
+      ? [{ name: t.data.resultsSheet, rows: [['#', t.data.entryHeader], ...[...shownHistory].reverse().map((label, i) => [String(i + 1), label])] }]
       : []),
   ]
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
       <WheelStage title={title} onTitle={setTitle} entries={entries} colors={colors} fills={fills}
-        textScale={TEXT_SCALE[options.textSize]} buttonText={options.buttonText} rotation={rotation} spinning={spinning}
-        onSpin={spin} pointer={pointer} inline={inline} saveText={saved ? undefined : text} />
+        textScale={TEXT_SCALE[options.textSize]} buttonText={options.buttonText} mystery={options.mysteryWheel}
+        onReveal={hidden && inline ? reveal : undefined} rotation={rotation} spinning={spinning}
+        onSpin={spin} pointer={pointer} inline={hidden && inline ? '?' : inline} saveText={saved ? undefined : text} />
 
       <aside className="flex flex-col gap-4">
         {generated ? (
@@ -158,11 +173,12 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
           seconds={seconds} onSeconds={setSeconds} options={options} onOptions={setOptions}
           removed={removed.length} onRestore={() => setRemoved([])} />
 
-        <HistoryPanel history={history} tally={mode === 'tally'} onClear={() => setHistory([])} />
+        <HistoryPanel history={shownHistory} tally={mode === 'tally'} onClear={() => setHistory([])} />
       </aside>
 
       {winner && (
         <ResultDialog title={title} label={winner.label} eliminating={mode === 'elimination'} autoClose={options.autoClose}
+          hidden={hidden} onReveal={reveal}
           onClose={closeResult} onRemove={mode === 'elimination' ? undefined : () => drop(winner.label)} />
       )}
     </div>

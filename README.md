@@ -12,6 +12,8 @@ Live: https://kdmv168.vercel.app
 ## Features
 
 - Wheels for custom entries, yes/no, numbers, letters, dates and colours, plus templates
+- Truth or dare, mystery wheel and result, and reading results aloud
+- Teams by number or size, with custom names and random leaders
 - Team splitter, random order, prize draw, coin flip and dice
 - Timer and stopwatch, scoreboard, random numbers and passwords
 - Tournament bracket and seating chart

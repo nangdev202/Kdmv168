@@ -16,6 +16,9 @@ interface Props {
   fills?: Record<string, string>
   textScale: number
   buttonText: string
+  mystery: boolean
+  /** Set while the winner under the wheel is still hidden. */
+  onReveal?: () => void
   rotation: number
   spinning: boolean
   onSpin: () => void
@@ -27,7 +30,7 @@ interface Props {
 }
 
 /** The wheel itself with its title, result line and the buttons under it. */
-export default function WheelStage({ title, onTitle, entries, colors, fills, textScale, buttonText, rotation, spinning, onSpin, pointer, inline, saveText }: Props) {
+export default function WheelStage({ title, onTitle, entries, colors, fills, textScale, buttonText, mystery, onReveal, rotation, spinning, onSpin, pointer, inline, saveText }: Props) {
   const { t } = useI18n()
   const navigate = useNavigate()
   const [fullscreen, setFullscreen] = useState(false)
@@ -64,12 +67,13 @@ export default function WheelStage({ title, onTitle, entries, colors, fills, tex
         value={title} maxLength={80} onChange={(e) => onTitle(e.target.value)} placeholder={t.studio.titlePlaceholder} aria-label={t.studio.titlePlaceholder} />
       <div className={`relative w-full ${fullscreen ? 'max-w-[72vmin]' : 'max-w-[clamp(18rem,calc(100dvh-17rem),36rem)]'}`}>
         <div className="aspect-square overflow-hidden rounded-full">
-          <Wheel scale={textScale} label={t.studio.wheelLabel(entries.length)} entries={entries} colors={colors} fills={fills} rotation={rotation} />
+          <Wheel mystery={mystery} scale={textScale} label={t.studio.wheelLabel(entries.length)} entries={entries} colors={colors} fills={fills} rotation={rotation} />
         </div>
         <div ref={pointer} aria-hidden className="absolute origin-top -top-2 left-1/2 h-12 w-9 -translate-x-1/2 bg-ink [clip-path:polygon(0_0,100%_0,50%_100%)] dark:bg-cream" />
         <SpinButton label={buttonText.trim() || t.studio.spin} disabled={spinning || entries.length < 2} onClick={onSpin} />
       </div>
       <p aria-live="polite" className={`winner max-w-full text-center font-display leading-[1.3] font-extrabold break-words empty:hidden ${inline.length > 18 ? 'text-4xl sm:text-5xl' : 'text-6xl sm:text-8xl'}`}>{inline}</p>
+      {onReveal && <button className="btn btn-primary" onClick={onReveal}>{t.result.reveal}</button>}
       <p className="text-base opacity-80">{entries.length < 2 ? t.studio.needTwo : t.studio.hint}</p>
       <div className="flex flex-wrap justify-center gap-2">
         {document.fullscreenEnabled && (

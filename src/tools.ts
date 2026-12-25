@@ -3,6 +3,7 @@ import type { Messages } from './i18n/en'
 export const TOOLS: { path: string; key: keyof Messages['tools'] }[] = [
   { path: '/', key: 'wheel' },
   { path: '/yes-no', key: 'yesno' },
+  { path: '/truth-or-dare', key: 'truthdare' },
   { path: '/numbers', key: 'numbers' },
   { path: '/letters', key: 'letters' },
   { path: '/dates', key: 'dates' },

@@ -8,7 +8,7 @@ import Layout from './components/Layout'
 import { I18nProvider } from './i18n'
 import './index.css'
 import NotFound from './pages/NotFound'
-import { Colors, Dates, Home, Letters, Numbers, Template, Templates, YesNo } from './pages/Wheels'
+import { Colors, Dates, Home, Letters, Numbers, Template, Templates, TruthOrDare, YesNo } from './pages/Wheels'
 
 // The wheel pages load at once; the rest download the first time they are opened.
 const AllTools = lazy(() => import('./pages/AllTools'))
@@ -45,6 +45,8 @@ createRoot(document.getElementById('root')!).render(
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="yes-no" element={<YesNo />} />
+          <Route path="truth-or-dare" element={<TruthOrDare kind="truth" />} />
+          <Route path="truth-or-dare/dare" element={<TruthOrDare kind="dare" />} />
           <Route path="numbers" element={<Numbers />} />
           <Route path="letters" element={<Letters />} />
           <Route path="dates" element={<Dates />} />

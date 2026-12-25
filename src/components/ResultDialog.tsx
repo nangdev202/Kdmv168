@@ -3,11 +3,13 @@ import { useI18n } from '../i18n'
 import { sfx, useFx } from '../lib/fx'
 import { PALETTES } from '../lib/store'
 
-export default function ResultDialog({ title, label, eliminating, autoClose, onClose, onRemove }: {
+export default function ResultDialog({ title, label, eliminating, autoClose, hidden, onReveal, onClose, onRemove }: {
   title: string
   label: string
   eliminating: boolean
   autoClose: number
+  hidden?: boolean
+  onReveal?: () => void
   onClose: () => void
   /** Offered outside elimination mode, to drop just this winner. */
   onRemove?: () => void
@@ -22,10 +24,10 @@ export default function ResultDialog({ title, label, eliminating, autoClose, onC
     return () => clearTimeout(timer)
   }, [])
   useEffect(() => {
-    if (!autoClose) return
+    if (!autoClose || hidden) return
     const timer = setTimeout(() => ref.current?.close(), autoClose * 1000)
     return () => clearTimeout(timer)
-  }, [autoClose])
+  }, [autoClose, hidden])
   const pieces = useMemo(
     () => Array.from({ length: celebration === 'none' ? 0 : celebration === 'balloons' ? 18 : 70 }, (_, i) => ({
       left: `${Math.random() * 100}%`,
@@ -43,9 +45,10 @@ export default function ResultDialog({ title, label, eliminating, autoClose, onC
       <div className="grid size-full place-items-center p-4">
         <div className="card result-pop relative max-h-full w-full max-w-3xl overflow-auto py-8 bg-cream text-center text-ink dark:bg-night dark:text-cream">
           <p className="text-xl font-semibold opacity-80 sm:text-2xl">{title || t.result.says}</p>
-          <p className={`winner my-6 font-display leading-[1.3] font-extrabold break-words ${label.length > 18 ? 'text-5xl sm:text-6xl' : 'text-7xl sm:text-9xl'}`}>{label}</p>
+          <p className={`winner my-6 font-display leading-[1.3] font-extrabold break-words ${!hidden && label.length > 18 ? 'text-5xl sm:text-6xl' : 'text-7xl sm:text-9xl'}`}>{hidden ? '?' : label}</p>
           <div className="flex flex-wrap justify-center gap-2">
-            <button autoFocus className="btn btn-primary" onClick={() => ref.current?.close()}>
+            {hidden && <button key="reveal" autoFocus className="btn btn-primary" onClick={onReveal}>{t.result.reveal}</button>}
+            <button autoFocus={!hidden} className={`btn ${hidden ? '' : 'btn-primary'}`} onClick={() => ref.current?.close()}>
               {eliminating ? t.result.remove : t.result.ok}
             </button>
             {onRemove && <button className="btn" onClick={() => { onRemove(); ref.current?.close() }}>{t.result.drop}</button>}
