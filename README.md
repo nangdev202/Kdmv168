@@ -2,7 +2,7 @@
 
 Nissay is a fast, browser-based collection of spin-the-wheel and randomization tools for English- and Khmer-speaking users.
 
-Live app: **[kdmv168.vercel.app](https://kdmv168.vercel.app)**
+Live app: **[nissay.vercel.app](https://nissay.vercel.app)**
 
 ## What you can do
 
