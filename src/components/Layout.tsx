@@ -6,6 +6,7 @@ import { useStored } from '../lib/store'
 import { HolidayBanner, Snow } from './Christmas'
 import ErrorBoundary from './ErrorBoundary'
 import Header from './Header'
+import Scenery from './Scenery'
 import Spinner from './Spinner'
 import { Toaster } from './ui/toast'
 
@@ -21,6 +22,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      {christmas && <Scenery />}
       <Header dark={dark} onToggleDark={() => setDark(!dark)} />
       {christmas && <HolidayBanner />}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16">
