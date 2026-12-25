@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n'
 import { findByName, readSaved, saveWheel, writeSaved, type SavedWheel } from '../../lib/saved'
 import { parseEntries } from '../../lib/wheel'
+import Icon, { type IconName } from '../Icon'
 import Modal from '../Modal'
 import { toast } from '../ui/toast'
 
@@ -74,13 +76,30 @@ export default function FileBar({ title, text, disabled, onNew, setList, onSetti
     return () => removeEventListener('keydown', onKey)
   })
 
+  // The header's File menu, which this wheel fills with its own actions.
+  const [slot, setSlot] = useState<HTMLElement | null>(null)
+  useEffect(() => setSlot(document.getElementById('file-slot')), [])
+
+  const actions: { icon: IconName; label: string; run: () => void; off?: boolean; hide?: boolean }[] = [
+    { icon: 'plus', label: t.file.new, run: clear, off: !text, hide: !onNew },
+    { icon: 'book', label: t.file.open, run: () => setOpening(readSaved()) },
+    { icon: 'bookmark', label: t.saved.save, run: () => save(false), off: empty, hide: autosaved },
+    { icon: 'copy', label: t.file.saveAs, run: () => save(true), off: empty },
+    { icon: 'settings', label: t.file.settings, run: onSettings },
+  ]
+  const shown = actions.filter((action) => !action.hide)
+
   return (
-    <div role="toolbar" aria-label={t.file.label} className="flex flex-wrap justify-center gap-2 lg:col-start-2 lg:gap-1">
-      {onNew && <button className="btn" disabled={disabled || !text} onClick={clear}>{t.file.new}</button>}
-      <button className="btn" disabled={disabled} onClick={() => setOpening(readSaved())}>{t.file.open}</button>
-      {!autosaved && <button className="btn" disabled={disabled || empty} onClick={() => save(false)}>{t.saved.save}</button>}
-      <button className="btn" disabled={disabled || empty} onClick={() => save(true)}>{t.file.saveAs}</button>
-      <button className="btn" disabled={disabled} onClick={onSettings}>{t.file.settings}</button>
+    <>
+      {slot && createPortal(shown.map(({ icon, label, run, off }) => (
+        <button key={label} type="button" className="menu-row" disabled={disabled || off} onClick={run}>
+          <Icon name={icon} className="size-5 text-tangerine" />{label}
+        </button>
+      )), slot)}
+      {/* Smaller screens have no header menu bar, so the same actions stay above the wheel. */}
+      <div role="toolbar" aria-label={t.file.label} className="flex flex-wrap justify-center gap-2 lg:hidden">
+        {shown.map(({ label, run, off }) => <button key={label} className="btn" disabled={disabled || off} onClick={run}>{label}</button>)}
+      </div>
       {opening && (
         <Modal title={t.saved.title} onClose={() => setOpening(null)}>
           {opening.length === 0 && <p>{t.saved.empty}</p>}
@@ -96,6 +115,6 @@ export default function FileBar({ title, text, disabled, onNew, setList, onSetti
           </ul>
         </Modal>
       )}
-    </div>
+    </>
   )
 }

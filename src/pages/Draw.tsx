@@ -171,12 +171,11 @@ export default function Draw() {
           <div className="card flex flex-col items-center gap-4">
             {method === 'wheel' && (
               <div className="relative w-full max-w-[clamp(18rem,calc(100dvh-17rem),36rem)]">
-                <div className="aspect-square overflow-hidden rounded-full">
+                <div className="aspect-square overflow-hidden rounded-full shadow-[0_8px_32px_rgb(0_0_0/0.18)]">
                   <Wheel entries={shown ?? pool} colors={PALETTES.Fiesta} rotation={rotation} scale={1} label={t.studio.wheelLabel((shown ?? pool).length)} />
                 </div>
-                <div ref={pointer} aria-hidden className="absolute origin-top -top-2 left-1/2 h-12 w-9 -translate-x-1/2 bg-ink [clip-path:polygon(0_0,100%_0,50%_100%)] dark:bg-cream" />
                 {/* Starts a new draw when no prize is waiting, otherwise spins for the next one. */}
-                <SpinButton label={t.studio.spin} disabled={busy || !people || !prizes.length} onClick={canDraw ? next : start} />
+                <SpinButton pointer={pointer} label={t.studio.spin} disabled={busy || !people || !prizes.length} onClick={canDraw ? next : start} />
               </div>
             )}
             {method === 'wheel' && canDraw && <p className="text-xl font-semibold">{t.draw.spinFor(results[pending].prize)}</p>}

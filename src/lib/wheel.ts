@@ -1,14 +1,24 @@
-export interface Entry { label: string; weight: number }
+export interface Entry { label: string; weight: number; color?: string }
 
-/** One entry per non-blank line. `Pizza *3` gives Pizza a weight of 3. */
+export interface Row extends Entry {
+  /** Kept in the list but left off the wheel. */
+  off?: boolean
+}
+
+/** A line such as `Pizza *3 #ff6b4a !off`: the label, then an optional weight, colour and hidden mark. */
+export function parseRow(line: string): Row {
+  const [, label, weight, color, off] = /^(.*?)(?:(?:^|\s+)\*(\d+(?:\.\d+)?))?(?:(?:^|\s+)(#[0-9a-fA-F]{6}))?(?:(?:^|\s+)(!off))?$/.exec(line)!
+  return { label, weight: weight === undefined ? 1 : Number(weight), ...(color && { color }), ...(off && { off: true }) }
+}
+
+export const formatRow = ({ label, weight, color, off }: Row) =>
+  [label, weight !== 1 && `*${weight}`, color, off && '!off'].filter((part) => part !== false && part !== undefined && part !== '').join(' ')
+
+/** The entries on the wheel: one per line that has a name, isn't hidden and has some weight. */
 export function parseEntries(text: string): Entry[] {
   return text.split('\n').flatMap((line) => {
-    const trimmed = line.trim()
-    if (!trimmed) return []
-    const match = /^(.*?)\s+\*(\d+(?:\.\d+)?)$/.exec(trimmed)
-    const weight = match ? Number(match[2]) : 1
-    const label = match ? match[1] : trimmed
-    return weight > 0 ? [{ label, weight }] : []
+    const { off, ...entry } = parseRow(line.trim())
+    return entry.label && !off && entry.weight > 0 ? [entry] : []
   })
 }
 
@@ -116,8 +126,8 @@ export function dateRange(from: string, to: string, skipWeekends: boolean, limit
 export function dedupeLines(text: string): string {
   const seen = new Set<string>()
   return text.split('\n').filter((line) => {
-    const name = parseEntries(line)[0]?.label.toLocaleLowerCase()
-    if (name === undefined) return false
+    const name = parseRow(line.trim()).label.toLocaleLowerCase()
+    if (!name) return false
     return !seen.has(name) && !!seen.add(name)
   }).join('\n')
 }

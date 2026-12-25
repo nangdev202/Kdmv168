@@ -23,7 +23,7 @@ export const km: Messages = {
     order: { name: 'លំដាប់', title: 'លំដាប់ចៃដន្យ', blurb: 'តម្រៀបឈ្មោះតាមលំដាប់ចៃដន្យ។' },
     dice: { name: 'គ្រាប់ឡុកឡាក់', title: 'ក្រឡុកគ្រាប់ឡុកឡាក់', blurb: 'ក្រឡុកបានរហូតដល់ប្រាំមួយគ្រាប់ក្នុងពេលតែមួយ។' },
   },
-  nav: { copySite: 'ចម្លងតំណគេហទំព័រ', embed: 'បង្កប់ទំព័រនេះ', embedCopied: 'បានចម្លងកូដបង្កប់។', toDark: 'ប្តូរទៅរបៀបងងឹត', toLight: 'ប្តូរទៅរបៀបភ្លឺ', templates: 'គំរូ', wheels: 'កង់', more: 'ឧបករណ៍', help: 'ជំនួយ', allTools: 'ឧបករណ៍ទាំងអស់', allTemplates: 'គំរូទាំងអស់', language: 'ភាសា', menu: 'ម៉ឺនុយ', light: 'ភ្លឺ', dark: 'ងងឹត', howTo: 'របៀបប្រើ', faq: 'សំណួរញឹកញាប់', about: 'អំពីយើង', privacy: 'ឯកជនភាព', terms: 'លក្ខខណ្ឌ' },
+  nav: { file: 'ឯកសារ', copySite: 'ចម្លងតំណគេហទំព័រ', embed: 'បង្កប់ទំព័រនេះ', embedCopied: 'បានចម្លងកូដបង្កប់។', toDark: 'ប្តូរទៅរបៀបងងឹត', toLight: 'ប្តូរទៅរបៀបភ្លឺ', templates: 'គំរូ', wheels: 'កង់', more: 'ឧបករណ៍', help: 'ជំនួយ', allTools: 'ឧបករណ៍ទាំងអស់', allTemplates: 'គំរូទាំងអស់', language: 'ភាសា', menu: 'ម៉ឺនុយ', light: 'ភ្លឺ', dark: 'ងងឹត', howTo: 'របៀបប្រើ', faq: 'សំណួរញឹកញាប់', about: 'អំពីយើង', privacy: 'ឯកជនភាព', terms: 'លក្ខខណ្ឌ' },
   footer: 'ទិន្នន័យដែលអ្នកបញ្ចូល ស្ថិតនៅក្នុងកម្មវិធីរុករករបស់អ្នក។',
   studio: {
     spin: 'បង្វិល', needTwo: 'សូមបញ្ចូលយ៉ាងហោចណាស់ពីរជម្រើស ដើម្បីបង្វិល។', hint: 'ចុច «បង្វិល» ឬ Ctrl/⌘ + Enter។',
@@ -33,6 +33,14 @@ export const km: Messages = {
     colours: 'ពណ៌', spinTime: (s) => `រយៈពេលបង្វិល៖ ${s} វិនាទី`, restore: (n) => `ដាក់ ${n} ដែលបានដកចេញ ត្រឡប់វិញ`,
     titlePlaceholder: 'បន្ថែមសំណួរ ឬចំណងជើង…', fullscreen: 'ពេញអេក្រង់', exitFullscreen: 'ចាកចេញពីពេញអេក្រង់', picture: 'រក្សាទុករូបភាព',
     scoreboard: 'តារាងពិន្ទុ', history: 'ប្រវត្តិ', wheelLabel: (n) => `កង់ដែលមាន ${n} ជម្រើស`,
+  },
+  inputs: {
+    show: 'បង្ហាញជម្រើស', hide: 'លាក់ជម្រើស',
+    add: 'វាយ ឬបិទភ្ជាប់ រួចចុច Enter', select: 'ជ្រើសរើស', more: 'បន្ថែម', search: 'ស្វែងរកជម្រើស', colour: 'ពណ៌',
+    textSize: (size) => `ទំហំអក្សរ៖ ${size}`, mysteryWheel: 'បើកកង់អាថ៌កំបាំង', mysteryWheelOff: 'បិទកង់អាថ៌កំបាំង',
+    mysteryResult: 'បើកលទ្ធផលអាថ៌កំបាំង', mysteryResultOff: 'បិទលទ្ធផលអាថ៌កំបាំង', sort: 'តម្រៀប ក ដល់ អ', asText: 'កែជាអត្ថបទ', asRows: 'កែជាជួរ',
+    deleteEmpty: (n) => `លុបជួរទទេ (${n})`, removeAll: 'លុបទាំងអស់', selected: (n) => `បានជ្រើស ${n}`, hideShow: 'បង្ហាញលើកង់',
+    entry: (n) => `ជម្រើសទី ${n}`, up: 'រំកិលឡើង', down: 'រំកិលចុះ',
   },
   data: {
     title: 'នាំចូល និងនាំចេញ', exportTitle: 'នាំចេញ', file: 'នាំចូលឯកសារ Excel ឬ CSV', linkPlaceholder: 'តំណ Google Sheets', fetch: 'ទាញយក', loading: 'កំពុងផ្ទុក…',
@@ -101,7 +109,7 @@ export const km: Messages = {
   palettes: { Fiesta: 'បុណ្យទាន', Sorbet: 'ផ្អែមស្រទន់', Forest: 'ព្រៃឈើ', Mono: 'ពណ៌តែមួយ', Custom: 'ពណ៌របស់ខ្ញុំ' },
   order: { shuffle: 'រៀបលំដាប់' },
   saved: {
-    title: 'កង់របស់ខ្ញុំ', blurb: 'កង់ដែលអ្នកបានរក្សាទុកលើឧបករណ៍នេះ។', empty: 'មិនទាន់មានកង់រក្សាទុកទេ។ ចុច «រក្សាទុកកង់» នៅខាងលើកង់ណាមួយ។',
+    title: 'កង់របស់ខ្ញុំ', blurb: 'កង់ដែលអ្នកបានរក្សាទុកលើឧបករណ៍នេះ។', empty: 'មិនទាន់មានកង់រក្សាទុកទេ។ ជ្រើស «រក្សាទុកកង់» លើកង់ណាមួយ។',
     save: 'រក្សាទុកកង់', namePrompt: 'ដាក់ឈ្មោះកង់នេះ', nameTaken: 'អ្នកមានកង់ដែលប្រើឈ្មោះនេះរួចហើយ។',
     done: (name) => `បានរក្សាទុក «${name}»។`, open: 'បើក', rename: 'ប្តូរឈ្មោះ', duplicate: 'ចម្លង', remove: 'លុប', autosave: 'ការកែប្រែត្រូវបានរក្សាទុកដោយស្វ័យប្រវត្តិ។',
   },

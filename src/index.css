@@ -10,6 +10,9 @@
   --color-sun: #ffc43d;
   --color-lagoon: #22b8a7;
   --color-night: #140d26;
+
+  /* Square corners on every page. */
+  --radius-xs: 0px; --radius-sm: 0px; --radius-md: 0px; --radius-lg: 0px; --radius-xl: 0px; --radius-2xl: 0px; --radius-3xl: 0px; --radius-4xl: 0px;
 }
 
 html { font-size: 112.5%; }
@@ -27,25 +30,34 @@ html:lang(km) body { line-height: 1.8; }
 html:lang(km) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.6; }
 
 @layer components {
-  .card { @apply rounded-3xl border-2 border-ink/10 bg-white p-3 sm:p-5 dark:border-cream/10 dark:bg-white/5; }
-  .btn { @apply inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-ink/15 px-4 py-2 text-base font-semibold transition hover:border-tangerine disabled:cursor-not-allowed disabled:opacity-40 dark:border-cream/20; }
+  .card { @apply border border-ink/10 bg-white p-3 sm:p-5 dark:border-cream/10 dark:bg-white/5; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center border border-ink/15 px-4 py-2 text-base font-semibold transition hover:border-tangerine disabled:cursor-not-allowed disabled:opacity-40 dark:border-cream/20; }
   .btn-primary { @apply border-tangerine bg-tangerine text-white hover:brightness-110; }
   /* The header's “New” button: the same size as the menu items, set apart by colour. */
-  .btn-new { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-linear-to-r from-tangerine to-[#ff4f87] py-1 pr-4 pl-2 text-base font-bold whitespace-nowrap text-white ring-1 ring-white/25 ring-inset shadow-md shadow-tangerine/25 transition hover:shadow-lg hover:shadow-tangerine/45 hover:brightness-110 active:scale-95; }
+  .btn-new { @apply inline-flex cursor-pointer items-center justify-center gap-2 bg-linear-to-r from-tangerine to-[#ff4f87] py-1 pr-4 pl-2 text-base font-bold whitespace-nowrap text-white ring-1 ring-white/25 ring-inset shadow-md shadow-tangerine/25 transition hover:shadow-lg hover:shadow-tangerine/45 hover:brightness-110 active:scale-95; }
   /* Header buttons: no outline, only a tint on hover or while their menu is open. */
-  .btn-bar { @apply inline-flex cursor-pointer items-center justify-center rounded-full px-4 py-2 text-base font-semibold transition hover:bg-ink/10 aria-expanded:bg-ink/10 dark:hover:bg-cream/10 dark:aria-expanded:bg-cream/15; }
+  .btn-bar { @apply inline-flex cursor-pointer items-center justify-center px-4 py-2 text-base font-semibold transition hover:bg-ink/10 aria-expanded:bg-ink/10 dark:hover:bg-cream/10 dark:aria-expanded:bg-cream/15; }
   .btn-lg { @apply px-12 py-3 text-xl; }
-  .field { @apply w-full rounded-2xl border-2 border-ink/10 bg-cream/60 px-3 py-2 outline-none focus:border-lagoon dark:border-cream/15 dark:bg-night; }
+  .field { @apply w-full border border-ink/10 bg-cream/60 px-3 py-2 outline-none focus:border-lagoon dark:border-cream/15 dark:bg-night; }
+  .btn-icon { @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-ink/10 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-cream/10; }
+  .menu-row { @apply flex w-full cursor-pointer items-center gap-3 px-4 py-2 text-left font-semibold hover:bg-ink/5 disabled:cursor-default disabled:opacity-40 dark:hover:bg-cream/10; }
 }
 
 /* Wheel screens use the whole window on wide screens: a slim heading, then the wheel beside its entries. */
 @media (width >= 64rem) {
-  main:has(.studio) { max-width: none; padding-bottom: 1rem; }
-  main:has(.studio) > .page-head { padding-block: .4rem; text-align: left; }
+  main:has(.studio) { max-width: none; padding: 0; }
+  main:has(.studio) > .page-head { padding: 1rem 1.25rem; text-align: left; }
   main:has(.studio) > .page-head h1 { font-size: 1.5rem; line-height: 1.4; }
   main:has(.studio) > .page-head p { display: none; }
-  .studio { height: calc(100dvh - 7rem); min-height: 30rem; }
-  .studio [role='toolbar'] .btn { padding-block: .2rem; }
+  main:has(.studio) > :not(.studio, .page-head) { margin: .75rem 1rem; }
+  .studio { height: calc(100dvh - 6.95rem); min-height: 30rem; gap: 0; }
+  /* Leave room for controls a page puts above its wheel. */
+  main:has(.studio) > :not(.page-head) ~ .studio { height: calc(100dvh - 11.3rem); }
+  .studio > section { border: 0; background: color-mix(in srgb, var(--color-ink) 7%, var(--color-cream)); }
+  .dark .studio > section { background: #1c1333; }
+  .studio > aside { gap: 0; background: white; }
+  .dark .studio > aside { background: #191129; }
+  .studio > aside > .card { border-width: 0 0 1px; background: transparent; }
 }
 
 .confetti { position: absolute; top: -20px; width: 10px; height: 16px; animation: fall linear forwards; }

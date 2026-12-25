@@ -45,7 +45,7 @@ export function useSpin({ entries, seconds, backwards, onStart, onResult }: Opti
         lastTick = now
         sfx.tick()
         vibrate(5)
-        if (duration > 300) pointer.current?.animate([{ rotate: backwards ? '18deg' : '-18deg' }, { rotate: '0deg' }], { duration: 120 })
+        if (duration > 300) pointer.current?.animate([{ rotate: backwards ? '-12deg' : '12deg' }, { rotate: '0deg' }], { duration: 120 })
       }
       last = current
       if (progress < 1) {

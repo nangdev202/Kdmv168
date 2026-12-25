@@ -57,7 +57,7 @@ export default function Seating() {
           <StartCard label={t.seating.make} disabled={source.list.length < 2} onClick={draw}>{t.seating.empty}</StartCard>
         ) : (
           <div className="card min-w-0 content-start">
-            <p className="mx-auto mb-4 max-w-xs rounded-full bg-ink/10 py-1 text-center text-base font-bold dark:bg-cream/10">{t.seating.front}</p>
+            <p className="mx-auto mb-4 max-w-xs bg-ink/10 py-1 text-center text-base font-bold dark:bg-cream/10">{t.seating.front}</p>
             <div className="overflow-x-auto">
               <ul className="grid gap-2" style={{ gridTemplateColumns: `repeat(${across}, minmax(4.5rem, 1fr))` }}>
                 {seats.map((name, i) => (

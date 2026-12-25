@@ -9,7 +9,7 @@ import Logo from './Logo'
 import SoundSettings from './SoundSettings'
 import { toast } from './ui/toast'
 
-interface Item { to: string; label: string; hint?: string; icon: IconName }
+interface Item { to: string; label: string; icon: IconName }
 interface Group { id: string; label: string; items: Item[]; wide?: boolean }
 
 const TINTS = ['bg-tangerine/15 text-tangerine', 'bg-sun/25 text-amber-700 dark:text-sun', 'bg-lagoon/15 text-teal-700 dark:text-lagoon']
@@ -18,9 +18,9 @@ const PANEL = 'menu-pop absolute top-full z-40 mt-2 rounded-3xl border-2 border-
 
 function useGroups(): Group[] {
   const { t } = useI18n()
-  const tools = TOOLS.map(({ path, key }) => ({ to: path, label: t.tools[key].name, hint: t.tools[key].blurb, icon: key }))
+  const tools = TOOLS.map(({ path, key }) => ({ to: path, label: t.tools[key].name, icon: key }))
   return [
-    { id: 'wheels', label: t.nav.wheels, wide: true, items: [...tools.slice(0, 7), { to: '/my-wheels', label: t.saved.title, hint: t.saved.blurb, icon: 'bookmark' }] },
+    { id: 'wheels', label: t.nav.wheels, wide: true, items: [...tools.slice(0, 7), { to: '/my-wheels', label: t.saved.title, icon: 'bookmark' }] },
     { id: 'tools', label: t.nav.more, wide: true, items: [...tools.slice(7), { to: '/tools', label: t.nav.allTools, icon: 'templates' }] },
     {
       id: 'templates', label: t.nav.templates,
@@ -41,10 +41,7 @@ function MenuLink({ item, index }: { item: Item; index: number }) {
     <NavLink to={item.to} end className={({ isActive }) =>
       `flex items-center gap-3 rounded-2xl p-2 transition hover:bg-ink/5 dark:hover:bg-cream/10 ${isActive ? 'bg-ink/10 dark:bg-cream/15' : ''}`}>
       <span className={`grid size-9 place-items-center rounded-xl ${TINTS[index % TINTS.length]}`}><Icon name={item.icon} /></span>
-      <span className="min-w-0">
-        <span className="block text-base font-bold">{item.label}</span>
-        {item.hint && <span className="line-clamp-2 block text-base opacity-80">{item.hint}</span>}
-      </span>
+      <span className="min-w-0 text-base font-bold">{item.label}</span>
     </NavLink>
   )
 }
@@ -75,6 +72,15 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
     }
   }, [open])
 
+  // A native listener, because clicks on the wheel's own buttons don't pass through this component in React.
+  const fileMenu = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const menu = fileMenu.current
+    const close = (e: Event) => { if ((e.target as Element).closest('a, button')) setOpen(null) }
+    menu?.addEventListener('click', close)
+    return () => menu?.removeEventListener('click', close)
+  }, [])
+
   const toggle = (id: string, button: HTMLButtonElement) => {
     trigger.current = button
     setOpen(open === id ? null : id)
@@ -104,28 +110,46 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
   return (
     <header ref={ref} className="sticky top-0 z-30 border-b-2 border-ink/5 bg-cream/90 backdrop-blur dark:border-cream/5 dark:bg-night/90">
-      <div className="mx-auto flex max-w-6xl items-center gap-1 px-3 py-1.5 sm:gap-2 sm:px-4">
+      <div className="flex items-center gap-1 py-1.5 pr-2 pl-3 sm:pl-4 lg:gap-0">
         <Link to="/" className="mr-auto flex items-center" onClick={() => setOpen(null)}>
           <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
-        <nav className="relative hidden gap-1 lg:flex">
+        <nav className="relative hidden lg:flex">
           <Link to="/" state={{ newWheel: true }} className="btn-new mr-1 self-center" onClick={() => setOpen(null)}>
-            <span className="grid size-5 place-items-center rounded-full bg-white text-tangerine"><Icon name="plus" className="size-3.5" /></span>{t.file.new}
+            <span className="grid size-5 place-items-center bg-white text-tangerine"><Icon name="plus" className="size-3.5" /></span>{t.file.new}
           </Link>
+          {dropdown(
+            <>
+              <button aria-expanded={open === 'file'} onClick={(e) => toggle('file', e.currentTarget)}
+                className={`flex cursor-pointer items-center gap-1 px-3 py-1 text-base font-semibold transition xl:px-4 ${
+                  open === 'file' ? 'bg-ink text-cream dark:bg-cream dark:text-ink' : 'hover:bg-ink/10 dark:hover:bg-cream/10'}`}>
+                {t.nav.file}
+                <Icon name="chevron" className={`size-4 transition ${open === 'file' ? 'rotate-180' : ''}`} />
+              </button>
+              {/* Always in the page so a wheel can put its actions here, even while closed. */}
+              <div ref={fileMenu} hidden={open !== 'file'} className={`${PANEL} left-0 w-56`}>
+                <div id="file-slot" className="peer" />
+                <div className="peer-[:not(:empty)]:hidden">
+                  <Link to="/" state={{ newWheel: true }} className="menu-row"><Icon name="plus" className="size-5 text-tangerine" />{t.file.new}</Link>
+                  <Link to="/my-wheels" className="menu-row"><Icon name="book" className="size-5 text-tangerine" />{t.saved.title}</Link>
+                </div>
+              </div>
+            </>,
+          )}
           {/* On wide screens Help lives in the ☰ menu at the end. */}
           {groups.filter((group) => group.id !== 'help').map((group) => (
             <div key={group.id}>
               {dropdown(
                 <>
                   <button aria-expanded={open === group.id} onClick={(e) => toggle(group.id, e.currentTarget)}
-                    className={`flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-base font-semibold transition xl:px-4 ${
+                    className={`flex cursor-pointer items-center gap-1 px-3 py-1 text-base font-semibold transition xl:px-4 ${
                       open === group.id || isActive(group) ? 'bg-ink text-cream dark:bg-cream dark:text-ink' : 'hover:bg-ink/10 dark:hover:bg-cream/10'}`}>
                     {group.label}
                     <Icon name="chevron" className={`size-4 transition ${open === group.id ? 'rotate-180' : ''}`} />
                   </button>
                   {open === group.id && (
-                    <div className={`${PANEL} right-0 ${group.wide ? 'grid w-[34rem] grid-cols-2' : 'w-72'}`} onClick={() => setOpen(null)}>
+                    <div className={`${PANEL} right-0 ${group.wide ? 'grid w-[26rem] grid-cols-2' : 'w-72'}`} onClick={() => setOpen(null)}>
                       {group.items.map((item, i) => <MenuLink key={item.to} item={item} index={i} />)}
                     </div>
                   )}
@@ -205,7 +229,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
       {open === 'mobile' && (
         <nav className="menu-pop max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t-2 border-ink/5 px-4 py-3 lg:hidden dark:border-cream/5" onClick={(e) => { if ((e.target as Element).closest('a')) setOpen(null) }}>
           <Link to="/" state={{ newWheel: true }} className="btn-new mb-2 w-full">
-            <span className="grid size-5 place-items-center rounded-full bg-white text-tangerine"><Icon name="plus" className="size-3.5" /></span>{t.file.new}
+            <span className="grid size-5 place-items-center bg-white text-tangerine"><Icon name="plus" className="size-3.5" /></span>{t.file.new}
           </Link>
           {groups.map((group) => (
             <details key={group.id} open={isActive(group) || group.id === 'wheels'} className="group border-b-2 border-ink/5 last:border-0 dark:border-cream/5">

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { dateRange, numberRange, parseEntries, pickIndex, removeEntries, slices, splitTeams, spinTarget, targetRotation, truncate, ticketPool, dedupeLines, parseNumbers } from './wheel'
+import { dateRange, numberRange, parseEntries, pickIndex, removeEntries, slices, splitTeams, spinTarget, targetRotation, truncate, ticketPool, dedupeLines, parseNumbers, parseRow, formatRow } from './wheel'
 
 const entries = parseEntries('a\nb *3\n\n  c  ')
 
@@ -48,6 +48,23 @@ describe('wheel', () => {
     expect(numberRange(5, 1, 1)).toEqual([])
     expect(dateRange('2026-12-24', '2026-12-28', true)).toEqual(['2026-12-24', '2026-12-25', '2026-12-28'])
     expect(splitTeams([1, 2, 3, 4, 5], 2).map((t) => t.length)).toEqual([3, 2])
+  })
+})
+
+describe('rows', () => {
+  it('reads and writes weight, colour and the hidden mark', () => {
+    const line = 'Ice cream *2 #ff6b4a !off'
+    expect(parseRow(line)).toEqual({ label: 'Ice cream', weight: 2, color: '#ff6b4a', off: true })
+    expect(formatRow(parseRow(line))).toBe(line)
+    expect(formatRow(parseRow('Item #1'))).toBe('Item #1')
+  })
+  it('keeps spaces while a name is being typed, and an unnamed row’s weight', () => {
+    expect(parseRow('New ').label).toBe('New ')
+    expect(parseRow(formatRow({ label: '', weight: 3 }))).toEqual({ label: '', weight: 3 })
+  })
+  it('leaves hidden rows off the wheel but not out of the list', () => {
+    expect(parseEntries('a !off\nb #000000')).toEqual([{ label: 'b', weight: 1, color: '#000000' }])
+    expect(dedupeLines('a !off\nb\nA')).toBe('a !off\nb')
   })
 })
 

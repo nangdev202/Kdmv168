@@ -38,7 +38,7 @@ export default function Order() {
             <ol aria-live="polite" className="grid gap-2">
               {order.map((name, i) => (
                 <li key={i} className="flex items-center gap-3">
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-sun font-bold text-ink">{i + 1}</span>
+                  <span className="grid size-8 shrink-0 place-items-center bg-sun font-bold text-ink">{i + 1}</span>
                   <span className="min-w-0 break-words font-semibold">{name}</span>
                 </li>
               ))}

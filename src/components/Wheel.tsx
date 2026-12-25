@@ -27,14 +27,14 @@ export default function Wheel({ entries, colors, fills, rotation, label: ariaLab
     const ctx = ref.current?.getContext('2d')
     if (!ctx) return
     const c = SIZE / 2
-    const radius = c - 14
+    const radius = c - 2
     const rad = (deg: number) => ((deg - 90) * Math.PI) / 180
     ctx.clearRect(0, 0, SIZE, SIZE)
     const parts = slices(entries)
     parts.forEach(({ start, end }, i) => {
       // Avoid the first and last slice sharing a colour.
       const wrap = i === parts.length - 1 && i % colors.length === 0 && i > 0
-      const fill = (mystery ? undefined : fills?.[entries[i].label]) ?? colors[(wrap ? 1 : i) % colors.length]
+      const fill = entries[i].color ?? (mystery ? undefined : fills?.[entries[i].label]) ?? colors[(wrap ? 1 : i) % colors.length]
       ctx.beginPath()
       ctx.moveTo(c, c)
       ctx.arc(c, c, radius, rad(start), rad(end))
@@ -46,19 +46,19 @@ export default function Wheel({ entries, colors, fills, rotation, label: ariaLab
       ctx.translate(c, c)
       ctx.rotate(rad(start + span / 2))
       ctx.fillStyle = textColor(fill)
-      const size = Math.max(14, Math.min(44, span * 2.8)) * scale
-      ctx.font = `700 ${size}px ${lang === 'km' ? '' : '"DM Sans Variable", '}"Kantumruy Pro Variable", sans-serif`
+      const size = Math.max(14, Math.min(60, span * 3.4)) * scale
+      const font = (px: number) => `700 ${px}px ${lang === 'km' ? '' : '"DM Sans Variable", '}"Kantumruy Pro Variable", sans-serif`
+      const text = truncate(mystery ? '?' : entries[i].label, 26)
+      const room = radius - 160
+      // A long label gets smaller letters instead of being squeezed sideways.
+      ctx.font = font(size)
+      const width = ctx.measureText(text).width
+      if (width > room) ctx.font = font(Math.max(18, (size * room) / width))
       ctx.textAlign = 'right'
       ctx.textBaseline = 'middle'
-      const label = mystery ? '?' : entries[i].label
-      ctx.fillText(truncate(label, 22), radius - 26, 0, radius - 130)
+      ctx.fillText(text, radius - 36, 0, room)
       ctx.restore()
     })
-    ctx.beginPath()
-    ctx.arc(c, c, radius + 5, 0, Math.PI * 2)
-    ctx.lineWidth = 12
-    ctx.strokeStyle = '#2b1b4d'
-    ctx.stroke()
   }, [entries, colors, fills, fontsLoaded, lang, scale, mystery])
 
   return (

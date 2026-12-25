@@ -1,9 +1,17 @@
-/** The round button in the middle of a wheel. */
-export default function SpinButton({ label, disabled, onClick }: { label: string; disabled: boolean; onClick: () => void }) {
+import type { RefObject } from 'react'
+
+/** The round button in the middle of a wheel, with the tip that points at the winner. */
+export default function SpinButton({ label, disabled, onClick, pointer }: { label: string; disabled: boolean; onClick: () => void; pointer: RefObject<HTMLDivElement | null> }) {
   return (
-    <button type="button" onClick={onClick} disabled={disabled}
-      className="absolute top-1/2 left-1/2 size-24 -translate-1/2 cursor-pointer rounded-full border-8 border-ink bg-cream font-display text-xl font-extrabold text-ink shadow-xl transition hover:scale-105 disabled:cursor-default disabled:hover:scale-100 sm:size-28">
-      {label}
-    </button>
+    <>
+      {/* A square with one corner on the centre, turned so the opposite corner points up. */}
+      <div ref={pointer} aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 size-0">
+        <div className="absolute bottom-0 left-0 size-12 origin-bottom-left -rotate-45 bg-ink sm:size-14 dark:bg-cream" />
+      </div>
+      <button type="button" onClick={onClick} disabled={disabled}
+        className="absolute top-1/2 left-1/2 size-24 -translate-1/2 cursor-pointer rounded-full bg-ink font-display text-xl font-extrabold tracking-wide text-cream transition hover:brightness-125 disabled:cursor-default disabled:hover:brightness-100 sm:size-28 dark:bg-cream dark:text-ink">
+        {label}
+      </button>
+    </>
   )
 }

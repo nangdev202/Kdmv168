@@ -7,7 +7,7 @@ import { speak } from '../lib/speech'
 import { DEFAULT_OPTIONS, TEXT_SCALE, type SpinOptions } from '../lib/options'
 import type { SavedWheel } from '../lib/saved'
 import { PALETTES, useStored } from '../lib/store'
-import { parseEntries, removeEntries, type Entry } from '../lib/wheel'
+import { parseEntries, type Entry } from '../lib/wheel'
 import ExportButtons from './ExportButtons'
 import ImportPanel from './ImportPanel'
 import Modal from './Modal'
@@ -54,6 +54,8 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   // True from a mystery result landing until it is revealed.
   const [hidden, setHidden] = useState(false)
   const [settings, setSettings] = useState(false)
+  // The entries column can be put away to give the wheel the whole width.
+  const [showInputs, setShowInputs] = useStored('wp:showInputs', true)
 
   useEffect(() => {
     const items = shared.get('items')
@@ -124,19 +126,13 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   const importLines = (incoming: string[], append: boolean) =>
     edit([...(append ? text.split('\n').filter((l) => l.trim()) : []), ...incoming].join('\n'))
 
-  // A typed list loses the ticked lines. A generated one can't be edited, so they're hidden.
-  const removable = generated ? entries : parseEntries(text)
+  // A generated list can't be edited, so ticked entries are only hidden.
   const removeTicked = (ticked: Set<number>) => {
-    if (generated) {
-      const before = removed
-      setRemoved([...before, ...removable.filter((_, i) => ticked.has(i)).map((e) => e.label)])
-      return () => setRemoved(before)
-    }
-    const before = text
-    write(removeEntries(text, ticked))
-    return () => write(before)
+    const before = removed
+    setRemoved([...before, ...entries.filter((_, i) => ticked.has(i)).map((e) => e.label)])
+    return () => setRemoved(before)
   }
-  const removeList = <RemoveList labels={removable.map((e) => e.label)} disabled={spinning} onRemove={removeTicked} />
+  const removeList = <RemoveList labels={entries.map((e) => e.label)} disabled={spinning} onRemove={removeTicked} />
 
   const shareUrl = () => {
     const query = `?items=${encodeURIComponent(text)}${title ? `&title=${encodeURIComponent(title)}` : ''}`
@@ -165,30 +161,31 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   ]
 
   return (
-    <div className="studio grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-4 lg:gap-y-2">
+    <div className={`studio grid gap-6 lg:grid-rows-[minmax(0,1fr)] lg:gap-x-4 ${showInputs ? 'lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem]' : 'lg:grid-cols-1'}`}>
       <FileBar title={title} text={text} disabled={spinning} onNew={generated || saved ? undefined : newWheel}
         setList={saved?.setList}
         // The header's New button leads to the main wheel and asks it to start over.
         requested={id === 'custom' && !!route.state?.newWheel}
         onRequestHandled={() => {
           navigate(route.pathname, { replace: true, state: null })
-          document.getElementById(`${id}-entries`)?.focus()
+          setShowInputs(true)
+          // After the panel is showing again, so it can take the cursor.
+          setTimeout(() => document.getElementById(`${id}-entries`)?.focus())
         }}
         onSettings={() => setSettings(true)} />
 
-      <WheelStage title={title} onTitle={setTitle} entries={entries} colors={colors} fills={fills}
+      <WheelStage showInputs={showInputs} onToggleInputs={() => setShowInputs(!showInputs)} title={title} onTitle={setTitle} entries={entries} colors={colors} fills={fills}
         textScale={TEXT_SCALE[options.textSize]} buttonText={options.buttonText} mystery={options.mysteryWheel}
         onReveal={hidden && inline ? reveal : undefined} rotation={rotation} spinning={spinning}
         onSpin={spin} pointer={pointer} inline={hidden && inline ? '?' : inline} />
 
-      <aside className="flex flex-col gap-4 lg:col-start-2 lg:min-h-0 lg:overflow-y-auto">
+      <aside className={`${showInputs ? 'flex' : 'hidden'} flex-col gap-4 lg:col-start-2 lg:row-start-1 lg:min-h-0 lg:overflow-y-auto`}>
         {generated ? (
           <div className="card">{removeList}</div>
         ) : (
           <EntriesPanel id={id} text={text} count={entries.length} disabled={spinning} onEdit={edit}
-            onReset={saved ? undefined : () => edit(generatedText)} shareUrl={shareUrl}>
-            {removeList}
-          </EntriesPanel>
+            onReset={saved ? undefined : () => edit(generatedText)} shareUrl={shareUrl}
+            colors={colors} options={options} onOptions={setOptions} />
         )}
 
         <div className="card grid gap-3 text-base">

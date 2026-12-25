@@ -20,11 +20,13 @@ export function downloadWheelPicture(wheel: HTMLCanvasElement, rotation: number,
   ctx.rotate((rotation * Math.PI) / 180)
   ctx.drawImage(wheel, -size / 2, -size / 2)
   ctx.restore()
+  // The centre button's circle and the tip above it.
+  ctx.translate(canvas.width / 2, top + size / 2)
   ctx.beginPath()
-  ctx.moveTo(canvas.width / 2 - 26, top - 8)
-  ctx.lineTo(canvas.width / 2 + 26, top - 8)
-  ctx.lineTo(canvas.width / 2, top + 62)
+  ctx.arc(0, 0, 66, 0, Math.PI * 2)
   ctx.fill()
+  ctx.rotate(-Math.PI / 4)
+  ctx.fillRect(0, -66, 66, 66)
   canvas.toBlob((blob) => {
     if (!blob) return
     const url = URL.createObjectURL(blob)

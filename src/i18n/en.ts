@@ -23,7 +23,7 @@ export const en = {
     order: { name: 'Order', title: 'Random order', blurb: 'Line names up in a random order.' },
     dice: { name: 'Dice', title: 'Dice roller', blurb: 'Roll up to six dice at once.' },
   },
-  nav: { copySite: 'Copy site link', embed: 'Embed this page', embedCopied: 'Embed code copied.', toDark: 'Switch to dark mode', toLight: 'Switch to light mode', templates: 'Templates', wheels: 'Wheels', more: 'Tools', help: 'Help', allTools: 'All tools', allTemplates: 'All templates', language: 'Language', menu: 'Menu', light: 'Light', dark: 'Dark', howTo: 'How to use', faq: 'FAQ', about: 'About', privacy: 'Privacy', terms: 'Terms' },
+  nav: { file: 'File', copySite: 'Copy site link', embed: 'Embed this page', embedCopied: 'Embed code copied.', toDark: 'Switch to dark mode', toLight: 'Switch to light mode', templates: 'Templates', wheels: 'Wheels', more: 'Tools', help: 'Help', allTools: 'All tools', allTemplates: 'All templates', language: 'Language', menu: 'Menu', light: 'Light', dark: 'Dark', howTo: 'How to use', faq: 'FAQ', about: 'About', privacy: 'Privacy', terms: 'Terms' },
   footer: 'Your entries stay in your browser.',
   studio: {
     spin: 'SPIN', needTwo: 'Add at least two entries to spin.', hint: 'Press SPIN or Ctrl/⌘ + Enter.',
@@ -33,6 +33,14 @@ export const en = {
     colours: 'Colours', spinTime: (s: number) => `Spin time: ${s}s`, restore: (n: number) => `Restore ${n} removed`,
     titlePlaceholder: 'Add a question or title…', fullscreen: 'Fullscreen', exitFullscreen: 'Exit fullscreen', picture: 'Save picture',
     scoreboard: 'Scoreboard', history: 'History', wheelLabel: (n: number) => `Wheel with ${n} entries`,
+  },
+  inputs: {
+    show: 'Show entries', hide: 'Hide entries',
+    add: 'Type or paste lines, then Enter', select: 'Select', more: 'More', search: 'Search entries', colour: 'Colour',
+    textSize: (size: string) => `Label size: ${size}`, mysteryWheel: 'Turn on mystery wheel', mysteryWheelOff: 'Turn off mystery wheel',
+    mysteryResult: 'Turn on mystery result', mysteryResultOff: 'Turn off mystery result', sort: 'A to Z sort', asText: 'Edit as text', asRows: 'Edit as rows',
+    deleteEmpty: (n: number) => `Delete empty rows (${n})`, removeAll: 'Remove all', selected: (n: number) => `${n} selected`, hideShow: 'Show on wheel',
+    entry: (n: number) => `Entry ${n}`, up: 'Move up', down: 'Move down',
   },
   data: {
     title: 'Import & export', exportTitle: 'Export', file: 'Import Excel or CSV file', linkPlaceholder: 'Google Sheets link', fetch: 'Fetch', loading: 'Loading…',
@@ -101,7 +109,7 @@ export const en = {
   palettes: { Fiesta: 'Fiesta', Sorbet: 'Sorbet', Forest: 'Forest', Mono: 'Mono', Custom: 'My colours' } as Record<string, string>,
   order: { shuffle: 'Make an order' },
   saved: {
-    title: 'My wheels', blurb: 'Wheels you have saved on this device.', empty: 'No saved wheels yet. Press “Save wheel” above any wheel.',
+    title: 'My wheels', blurb: 'Wheels you have saved on this device.', empty: 'No saved wheels yet. Choose “Save wheel” for any wheel.',
     save: 'Save wheel', namePrompt: 'Name this wheel', nameTaken: 'You already have a wheel with that name.',
     done: (name: string) => `Saved “${name}”.`, open: 'Open', rename: 'Rename', duplicate: 'Duplicate', remove: 'Delete', autosave: 'Changes are saved as you type.',
   },
