@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import ExportButtons from '../components/ExportButtons'
 import NameListPanel, { useNames } from '../components/NameListPanel'
 import Loader from '../components/Loader'
@@ -8,12 +7,13 @@ import { useSuspense } from '../hooks/useSuspense'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
 import { shuffle } from '../lib/wheel'
+import { useStored } from '../lib/store'
 import Page from './Page'
 
 export default function Order() {
   const { t } = useI18n()
   const source = useNames('order')
-  const [order, setOrder] = useState<string[]>([])
+  const [order, setOrder] = useStored<string[]>('wp:order:result', [])
   const { busy, run, cancel } = useSuspense()
   const make = () => {
     sfx.shuffle()

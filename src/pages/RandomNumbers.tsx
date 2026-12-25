@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import ExportButtons from '../components/ExportButtons'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
@@ -9,7 +8,7 @@ import Page from './Page'
 export default function RandomNumbers() {
   const { t } = useI18n()
   const [form, setForm] = useStored('wp:random', { min: 1, max: 100, count: 1, unique: true })
-  const [numbers, setNumbers] = useState<number[]>([])
+  const [numbers, setNumbers] = useStored<number[]>('wp:random:result', [])
   const size = Math.floor(Math.max(form.min, form.max)) - Math.ceil(Math.min(form.min, form.max)) + 1
   const tables = [{ name: t.tools.random.name, rows: [['#', t.random.number], ...numbers.map((n, i) => [String(i + 1), String(n)])] }]
 

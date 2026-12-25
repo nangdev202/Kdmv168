@@ -10,7 +10,7 @@ type Mode = 'countdown' | 'stopwatch'
 
 export default function Timer() {
   const { t } = useI18n()
-  const [mode, setMode] = useState<Mode>('countdown')
+  const [mode, setMode] = useStored<Mode>('wp:timer:mode', 'countdown')
   const [minutes, setMinutes] = useStored('wp:timer:minutes', 5)
   const [seconds, setSeconds] = useStored('wp:timer:seconds', 0)
   // Time is worked out from timestamps, so it stays right when the tab is in the background.

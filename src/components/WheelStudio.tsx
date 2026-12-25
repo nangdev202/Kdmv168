@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useSpin } from '../hooks/useSpin'
 import { useI18n } from '../i18n'
@@ -47,8 +47,8 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   const [seconds, setSeconds] = useStored('wp:seconds', 5)
   const [storedOptions, setOptions] = useStored<SpinOptions>('wp:options', DEFAULT_OPTIONS)
   const options = { ...DEFAULT_OPTIONS, ...storedOptions }
-  const [history, setHistory] = useState<string[]>([])
-  const [removed, setRemoved] = useState<string[]>([])
+  const [history, setHistory] = useStored<string[]>(`wp:${id}:history`, [])
+  const [removed, setRemoved] = useStored<string[]>(`wp:${id}:removed`, [])
   const [winner, setWinner] = useState<Entry | null>(null)
   const [inline, setInline] = useState('')
   // True from a mystery result landing until it is revealed.
@@ -66,7 +66,13 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   }, [shared, generated, setStored, setTitle])
 
   const generatedText = defaults.join('\n')
-  useEffect(() => setRemoved([]), [generatedText])
+  // A changed list brings the removed entries back, but opening the page must not.
+  const listed = useRef(generatedText)
+  useEffect(() => {
+    if (listed.current === generatedText) return
+    listed.current = generatedText
+    setRemoved([])
+  }, [generatedText, setRemoved])
 
   const text = saved ? saved.text : generated ? generatedText : (stored ?? generatedText)
   const entries = useMemo(() => {
@@ -94,7 +100,7 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
       setHidden(false)
     },
     onResult: ({ label, weight }) => {
-      setHistory((h) => [label, ...h])
+      setHistory((h) => [label, ...h].slice(0, 500))
       setHidden(options.mysteryResult)
       if (options.readAloud && !options.mysteryResult) speak(label, lang)
       if (options.popup) return setWinner({ label, weight })

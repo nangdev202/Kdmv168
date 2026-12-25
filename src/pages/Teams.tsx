@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import ExportButtons from '../components/ExportButtons'
 import NameListPanel, { useNames } from '../components/NameListPanel'
 import Loader from '../components/Loader'
@@ -15,7 +14,7 @@ export default function Teams() {
   const { t } = useI18n()
   const source = useNames('teams')
   const [form, setForm] = useStored('wp:teams:options', { by: 'count', value: 2, names: '', leader: false })
-  const [teams, setTeams] = useState<string[][]>([])
+  const [teams, setTeams] = useStored<string[][]>('wp:teams:result', [])
   const { busy, run, cancel } = useSuspense()
   const make = () => {
     sfx.shuffle()

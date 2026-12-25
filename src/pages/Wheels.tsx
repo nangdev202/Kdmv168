@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import WheelStudio from '../components/WheelStudio'
 import { useI18n } from '../i18n'
@@ -70,8 +69,8 @@ export function Colors() {
 
 export function Numbers() {
   const { t } = useI18n()
-  const [range, setRange] = useState({ from: 1, to: 20, step: 1 })
-  const [exclude, setExclude] = useState('')
+  const [range, setRange] = useStored('wp:numbers:range', { from: 1, to: 20, step: 1 })
+  const [exclude, setExclude] = useStored('wp:numbers:exclude', '')
   const excluded = parseNumbers(exclude)
   const items = numberRange(range.from, range.to, range.step).filter((n) => !excluded.has(n))
   return (
@@ -95,9 +94,12 @@ export function Numbers() {
 export function Dates() {
   const { t } = useI18n()
   const iso = (offset: number) => new Date(Date.now() + offset * 86_400_000).toISOString().slice(0, 10)
-  const [from, setFrom] = useState(() => iso(0))
-  const [to, setTo] = useState(() => iso(13))
-  const [skip, setSkip] = useState(false)
+  // Until a date is picked, the range keeps following today.
+  const [pickedFrom, setFrom] = useStored<string | null>('wp:dates:from', null)
+  const [pickedTo, setTo] = useStored<string | null>('wp:dates:to', null)
+  const from = pickedFrom ?? iso(0)
+  const to = pickedTo ?? iso(13)
+  const [skip, setSkip] = useStored('wp:dates:skip', false)
   return (
     <Page {...t.tools.dates}>
       <div className="card mb-6 grid items-end gap-3 sm:grid-cols-3">

@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
 import { random } from '../lib/wheel'
+import { useStored } from '../lib/store'
 import Page from './Page'
 
 const PIPS: Record<number, number[]> = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] }
 
 export default function Dice() {
   const { t } = useI18n()
-  const [count, setCount] = useState(2)
-  const [dice, setDice] = useState([1, 6])
+  const [count, setCount] = useStored('wp:dice:count', 2)
+  const [dice, setDice] = useStored('wp:dice:faces', [1, 6])
   const [rolls, setRolls] = useState(0)
   const roll = () => {
     sfx.dice()

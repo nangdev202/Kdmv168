@@ -170,7 +170,7 @@ export const en = {
   ] as Sections,
   privacy: [
     ['What we collect', 'Nothing. The app has no analytics, cookies or tracking.'],
-    ['What stays on your device', 'Entries and preferences are kept in local storage.'],
+    ['What stays on your device', 'Entries, results and preferences are saved automatically in local storage.'],
     ['Imports', 'Files are read on your device and are not uploaded. Fetching a Google Sheet makes your browser request it from Google, and the sheet link is saved in local storage.'],
     ['Shared links', 'A share link contains your entries in the address. Anyone with the link can read them, and the web host may log the address.'],
   ] as Sections,
