@@ -27,7 +27,7 @@ export default function Layout() {
       </main>
       <footer className="bg-ink px-4 py-8 text-cream">
         <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 text-base">
-          <p>Kdmv · {t.footer}</p>
+          <p>{t.appName} · {t.footer}</p>
           <nav className="flex flex-wrap gap-4">
             <Link to="/tools">{t.nav.allTools}</Link>
             <Link to="/how-to-use">{t.nav.howTo}</Link>

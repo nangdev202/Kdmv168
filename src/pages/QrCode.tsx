@@ -102,8 +102,8 @@ export default function QrCode() {
             <>
               <img src={code.png} alt={t.tools.qr.name} className="mx-auto w-full max-w-80 rounded-2xl" />
               <div className="flex flex-wrap justify-center gap-2">
-                <a className="btn btn-primary" href={code.png} download="kdmv-qr.png">PNG</a>
-                <a className="btn" href={code.svg} download="kdmv-qr.svg">SVG</a>
+                <a className="btn btn-primary" href={code.png} download="nissay-qr.png">PNG</a>
+                <a className="btn" href={code.svg} download="nissay-qr.svg">SVG</a>
                 <button type="button" className="btn" onClick={() => copy(code.png)}>{t.qrTool.copy}</button>
               </div>
             </>

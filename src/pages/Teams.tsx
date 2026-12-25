@@ -42,7 +42,7 @@ export default function Teams() {
     <Page {...t.tools.teams}>
       <div className="grid gap-6 lg:grid-cols-[22rem_1fr]">
         <NameListPanel source={source} onListChange={() => { cancel(); setTeams([]) }}
-          footer={teams.length > 0 && <ExportButtons fileName="kdmv-teams" tables={tables} />}>
+          footer={teams.length > 0 && <ExportButtons fileName="nissay-teams" tables={tables} />}>
           <label className="grid gap-1 font-semibold">{t.teams.by}
             <select className="field" value={form.by} onChange={(e) => reshape({ by: e.target.value })}>
               <option value="count">{t.teams.count}</option>

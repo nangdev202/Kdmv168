@@ -1,7 +1,7 @@
 import { createPortal } from 'react-dom'
 import { useI18n } from '../i18n'
 
-/** Full-screen wait screen: the Kdmv mark inside a turning ring. */
+/** Full-screen wait screen: the app’s mark inside a turning ring. */
 export default function Loader() {
   const { t } = useI18n()
   return createPortal(

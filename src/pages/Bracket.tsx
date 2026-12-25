@@ -45,7 +45,7 @@ export default function Bracket() {
     <Page {...t.tools.bracket}>
       <div className="grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <NameListPanel source={source} onListChange={() => {}}
-          footer={rounds.length > 0 && <ExportButtons fileName="kdmv-bracket" tables={tables} />}>
+          footer={rounds.length > 0 && <ExportButtons fileName="nissay-bracket" tables={tables} />}>
           {source.list.length > MAX_PLAYERS && <p role="status" className="text-base font-semibold text-tangerine">{t.bracket.tooMany(MAX_PLAYERS)}</p>}
           <button type="button" className="btn btn-primary" disabled={source.list.length < 2} onClick={draw}>{t.bracket.make}</button>
         </NameListPanel>

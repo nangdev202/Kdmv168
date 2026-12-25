@@ -30,7 +30,7 @@ export default function BackupPanel() {
     const url = URL.createObjectURL(new Blob([toBackup(takeSnapshot(localStorage))], { type: 'application/json' }))
     const link = document.createElement('a')
     link.href = url
-    link.download = `kdmv-backup-${new Date().toISOString().slice(0, 10)}.json`
+    link.download = `nissay-backup-${new Date().toISOString().slice(0, 10)}.json`
     link.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
     toast.add({ title: t.toast.downloaded, type: 'success' })

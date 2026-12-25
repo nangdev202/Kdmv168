@@ -171,7 +171,7 @@ export default function Draw() {
           <div className="card flex flex-col items-center gap-4">
             {method === 'wheel' && (
               <div className="relative w-full max-w-[clamp(18rem,calc(100dvh-17rem),36rem)]">
-                <div className="aspect-square overflow-hidden rounded-full shadow-[0_8px_32px_rgb(0_0_0/0.18)]">
+                <div className="aspect-square overflow-hidden rounded-full shadow-[0_8px_32px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_4px_rgb(255_247_236/0.12),0_10px_40px_rgb(0_0_0/0.55)]">
                   <Wheel entries={shown ?? pool} colors={PALETTES.Fiesta} rotation={rotation} scale={1} label={t.studio.wheelLabel((shown ?? pool).length)} />
                 </div>
                 {/* Starts a new draw when no prize is waiting, otherwise spins for the next one. */}
@@ -213,7 +213,7 @@ export default function Draw() {
               </ol>
               {drawn.length > 0 && !busy && (
                 <>
-                  <ExportButtons fileName="kdmv-draw" tables={tables} />
+                  <ExportButtons fileName="nissay-draw" tables={tables} />
                   <button className="btn" onClick={clear}>{t.studio.clear}</button>
                 </>
               )}

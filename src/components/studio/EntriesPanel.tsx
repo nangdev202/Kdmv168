@@ -216,7 +216,7 @@ export default function EntriesPanel({ id, text, count, disabled, onEdit, onRese
               if (query && !row.label.toLocaleLowerCase().includes(query)) return null
               const swatch = row.color ?? colors[Math.max(0, onWheel) % colors.length]
               return (
-                <li key={i} className="group mb-px flex items-center gap-1">
+                <li key={i} className="entry-row mb-px flex items-center gap-1">
                   {picked && <input type="checkbox" className="size-4 accent-tangerine" aria-label={row.label} checked={picked.has(i)} onChange={() => pick(i)} />}
                   <input className={`min-w-0 flex-1 bg-ink/5 px-3 py-1.5 outline-none focus:bg-ink/10 dark:bg-cream/5 dark:focus:bg-cream/10 ${row.off ? 'line-through opacity-50' : ''}`}
                     value={row.label} disabled={disabled} aria-label={s.entry(i + 1)} onChange={(e) => update(i, { label: e.target.value })} />

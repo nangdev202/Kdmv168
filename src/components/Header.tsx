@@ -96,7 +96,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
     }
   }
   const embed = () =>
-    copy(`<iframe src="${location.origin}${pathname}" title="Kdmv" width="100%" height="800"></iframe>`, t.nav.embedCopied)
+    copy(`<iframe src="${location.origin}${pathname}" title="${t.appName}" width="100%" height="800"></iframe>`, t.nav.embedCopied)
   const row = 'flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-left text-base font-semibold hover:bg-ink/5 dark:hover:bg-cream/10'
   const rowIcon = 'size-5 text-tangerine'
 
@@ -110,7 +110,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
   return (
     <header ref={ref} className="sticky top-0 z-30 border-b-2 border-ink/5 bg-cream/90 backdrop-blur dark:border-cream/5 dark:bg-night/90">
-      <div className="flex items-center gap-1 py-1.5 pr-2 pl-3 sm:pl-4 lg:gap-0">
+      <div className="flex items-center gap-1 py-1.5 pr-2 pl-5 lg:gap-0 lg:pl-8">
         <Link to="/" className="mr-auto flex items-center" onClick={() => setOpen(null)}>
           <Logo className="h-7 w-auto sm:h-8" />
         </Link>
@@ -122,7 +122,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
           {dropdown(
             <>
               <button aria-expanded={open === 'file'} onClick={(e) => toggle('file', e.currentTarget)}
-                className={`flex cursor-pointer items-center gap-1 px-3 py-1 text-base font-semibold transition xl:px-4 ${
+                className={`flex h-8 cursor-pointer items-center gap-1 px-3 text-base font-semibold transition xl:px-4 ${
                   open === 'file' ? 'bg-ink text-cream dark:bg-cream dark:text-ink' : 'hover:bg-ink/10 dark:hover:bg-cream/10'}`}>
                 {t.nav.file}
                 <Icon name="chevron" className={`size-4 transition ${open === 'file' ? 'rotate-180' : ''}`} />
@@ -143,7 +143,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
               {dropdown(
                 <>
                   <button aria-expanded={open === group.id} onClick={(e) => toggle(group.id, e.currentTarget)}
-                    className={`flex cursor-pointer items-center gap-1 px-3 py-1 text-base font-semibold transition xl:px-4 ${
+                    className={`flex h-8 cursor-pointer items-center gap-1 px-3 text-base font-semibold transition xl:px-4 ${
                       open === group.id || isActive(group) ? 'bg-ink text-cream dark:bg-cream dark:text-ink' : 'hover:bg-ink/10 dark:hover:bg-cream/10'}`}>
                     {group.label}
                     <Icon name="chevron" className={`size-4 transition ${open === group.id ? 'rotate-180' : ''}`} />

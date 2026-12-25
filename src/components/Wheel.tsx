@@ -62,7 +62,7 @@ export default function Wheel({ entries, colors, fills, rotation, label: ariaLab
   }, [entries, colors, fills, fontsLoaded, lang, scale, mystery])
 
   return (
-    <canvas ref={ref} width={SIZE} height={SIZE} className="size-full rounded-full"
+    <canvas ref={ref} width={SIZE} height={SIZE} className="size-full rounded-full dark:brightness-[.82] dark:saturate-[.9]"
       style={{ transform: `rotate(${rotation}deg)` }} role="img" aria-label={ariaLabel} />
   )
 }

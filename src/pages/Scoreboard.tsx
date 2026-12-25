@@ -56,7 +56,7 @@ export default function Scoreboard() {
           <button className="btn btn-primary">{t.score.add}</button>
           <button type="button" className="btn" onClick={() => undoable(players.map((p) => ({ ...p, score: 0 })), t.toast.scoresReset)}>{t.score.reset}</button>
         </form>
-        <ExportButtons fileName="kdmv-scores" tables={tables} />
+        <ExportButtons fileName="nissay-scores" tables={tables} />
       </div>
     </Page>
   )

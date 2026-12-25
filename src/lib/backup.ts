@@ -18,7 +18,7 @@ const kind = (value: unknown) => (Array.isArray(value) ? 'array' : value === nul
 const isWheel = (w: unknown) =>
   kind(w) === 'object' && ['id', 'name', 'text'].every((k) => typeof (w as Record<string, unknown>)[k] === 'string')
 
-/** Returns null unless the text is a Kdmv backup whose every value is usable. */
+/** Returns null unless the text is a backup from this app whose every value is usable. */
 export function readBackup(text: string): Snapshot | null {
   try {
     const file = JSON.parse(text)

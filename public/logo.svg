@@ -1,8 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 64" role="img" aria-label="Kdmv">
-<rect width="64" height="64" rx="16" fill="#2b1b4d"/>
-<rect x="13" y="12" width="10" height="40" rx="5" fill="#fff7ec"/>
-<path d="M27 32 37.8 11.7A23 23 0 0 1 49.9 29.6Z" fill="#ff6b4a"/>
-<path d="M27 32 49.9 34.4A23 23 0 0 1 37.8 52.3Z" fill="#22b8a7"/>
-<circle cx="28" cy="32" r="4.5" fill="#ffc43d"/>
-<path d="M80 14V50M102 14 80 36M88 29l16 21M136 14V50M136 38a11 12 0 1 0-22 0a11 12 0 1 0 22 0M150 50V27M150 36c0-13 17-13 17 0v14M167 36c0-13 17-13 17 0v14M196 27l11 23 11-23" stroke="#2b1b4d" fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 64" role="img" aria-label="Nissay"><path d="M32 32 L32.00 0.00 A32 32 0 0 1 59.71 16.00Z" fill="#ff6b4a"/><path d="M32 32 L59.71 16.00 A32 32 0 0 1 59.71 48.00Z" fill="#ffc43d"/><path d="M32 32 L59.71 48.00 A32 32 0 0 1 32.00 64.00Z" fill="#22b8a7"/><path d="M32 32 L32.00 64.00 A32 32 0 0 1 4.29 48.00Z" fill="#3a8dde"/><path d="M32 32 L4.29 48.00 A32 32 0 0 1 4.29 16.00Z" fill="#6c4cd1"/><path d="M32 32 L4.29 16.00 A32 32 0 0 1 32.00 0.00Z" fill="#ff8fb1"/><path d="M32 8 44.02 19.98A17 17 0 1 1 19.98 19.98Z" fill="#2b1b4d"/><path d="M24 41V23h5l7 10.600V23h4v18h-5l-7-10.600V41Z" fill="#fff7ec"/><text x="78" y="44" font-size="40" font-weight="800" font-family="'Kantumruy Pro', sans-serif" fill="#2b1b4d">និស្ស័យ</text></svg>

@@ -45,7 +45,7 @@ export default function WheelStage({ showInputs, onToggleInputs, title, onTitle,
 
   const picture = () => {
     const canvas = stage.current?.querySelector('canvas')
-    if (canvas) downloadWheelPicture(canvas, rotation, title, 'kdmv-wheel')
+    if (canvas) downloadWheelPicture(canvas, rotation, title, 'nissay-wheel')
   }
 
   return (
@@ -61,7 +61,7 @@ export default function WheelStage({ showInputs, onToggleInputs, title, onTitle,
       {/* On wide screens the wheel takes whatever height is left, so the page fits the window. */}
       <div className="w-full lg:grid lg:min-h-0 lg:flex-1 lg:place-items-center lg:[container-type:size]">
         <div className={`relative mx-auto w-full lg:w-[min(100cqw,100cqh)] lg:max-w-none ${fullscreen ? 'max-w-[72vmin]' : 'max-w-[36rem]'}`}>
-          <div className="aspect-square overflow-hidden rounded-full shadow-[0_8px_32px_rgb(0_0_0/0.18)]">
+          <div className="aspect-square overflow-hidden rounded-full shadow-[0_8px_32px_rgb(0_0_0/0.18)] dark:shadow-[0_0_0_4px_rgb(255_247_236/0.12),0_10px_40px_rgb(0_0_0/0.55)]">
             <Wheel mystery={mystery} scale={textScale} label={t.studio.wheelLabel(entries.length)} entries={entries} colors={colors} fills={fills} rotation={rotation} />
           </div>
           <SpinButton pointer={pointer} label={buttonText.trim() || t.studio.spin} disabled={spinning || entries.length < 2} onClick={onSpin} />

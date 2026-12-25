@@ -34,9 +34,9 @@ html:lang(km) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.6; }
   .btn { @apply inline-flex cursor-pointer items-center justify-center border border-ink/15 px-4 py-2 text-base font-semibold transition hover:border-tangerine disabled:cursor-not-allowed disabled:opacity-40 dark:border-cream/20; }
   .btn-primary { @apply border-tangerine bg-tangerine text-white hover:brightness-110; }
   /* The header's “New” button: the same size as the menu items, set apart by colour. */
-  .btn-new { @apply inline-flex cursor-pointer items-center justify-center gap-2 bg-linear-to-r from-tangerine to-[#ff4f87] py-1 pr-4 pl-2 text-base font-bold whitespace-nowrap text-white ring-1 ring-white/25 ring-inset shadow-md shadow-tangerine/25 transition hover:shadow-lg hover:shadow-tangerine/45 hover:brightness-110 active:scale-95; }
+  .btn-new { @apply inline-flex h-8 cursor-pointer items-center justify-center gap-2 bg-linear-to-r from-tangerine to-[#ff4f87] py-1 pr-4 pl-2 text-base font-bold whitespace-nowrap text-white ring-1 ring-white/25 ring-inset shadow-md shadow-tangerine/25 transition hover:shadow-lg hover:shadow-tangerine/45 hover:brightness-110 active:scale-95; }
   /* Header buttons: no outline, only a tint on hover or while their menu is open. */
-  .btn-bar { @apply inline-flex cursor-pointer items-center justify-center px-4 py-2 text-base font-semibold transition hover:bg-ink/10 aria-expanded:bg-ink/10 dark:hover:bg-cream/10 dark:aria-expanded:bg-cream/15; }
+  .btn-bar { @apply inline-flex h-8 cursor-pointer items-center justify-center px-4 py-2 text-base font-semibold transition hover:bg-ink/10 aria-expanded:bg-ink/10 dark:hover:bg-cream/10 dark:aria-expanded:bg-cream/15; }
   .btn-lg { @apply px-12 py-3 text-xl; }
   .field { @apply w-full border border-ink/10 bg-cream/60 px-3 py-2 outline-none focus:border-lagoon dark:border-cream/15 dark:bg-night; }
   .btn-icon { @apply inline-flex size-9 shrink-0 cursor-pointer items-center justify-center hover:bg-ink/10 disabled:cursor-not-allowed disabled:opacity-30 dark:hover:bg-cream/10; }
@@ -46,7 +46,7 @@ html:lang(km) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.6; }
 /* Wheel screens use the whole window on wide screens: a slim heading, then the wheel beside its entries. */
 @media (width >= 64rem) {
   main:has(.studio) { max-width: none; padding: 0; }
-  main:has(.studio) > .page-head { padding: 1rem 1.25rem; text-align: left; }
+  main:has(.studio) > .page-head { padding: 1rem 2rem; text-align: left; }
   main:has(.studio) > .page-head h1 { font-size: 1.5rem; line-height: 1.4; }
   main:has(.studio) > .page-head p { display: none; }
   main:has(.studio) > :not(.studio, .page-head) { margin: .75rem 1rem; }
@@ -58,6 +58,41 @@ html:lang(km) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.6; }
   .studio > aside { gap: 0; background: white; }
   .dark .studio > aside { background: #191129; }
   .studio > aside > .card { border-width: 0 0 1px; background: transparent; }
+}
+
+/* Mouse feedback for everything that can be clicked. Touch screens have no hover, so none of it sticks there. */
+@media (hover: hover) {
+  .btn, .btn-new, .btn-bar, .btn-icon, .menu-row, .menu-pop a, .menu-pop button, header nav button, a.card, .spin-btn,
+  .field, .entry-row input, input[type='checkbox'], input[type='color'], input[type='range'], select, summary {
+    transition: background-color .15s, border-color .15s, color .15s, box-shadow .15s, translate .15s, scale .15s, filter .15s;
+  }
+  input[type='checkbox'], input[type='color'], input[type='range'], select, summary { cursor: pointer; }
+
+  .btn:not(:disabled, .btn-primary):hover { background-color: color-mix(in srgb, var(--color-tangerine) 12%, transparent); border-color: var(--color-tangerine); }
+  .btn:not(:disabled):hover { translate: 0 -1px; box-shadow: 0 4px 12px rgb(0 0 0 / .12); }
+  .btn-primary:not(:disabled):hover { box-shadow: 0 6px 16px color-mix(in srgb, var(--color-tangerine) 45%, transparent); }
+  .btn-new:hover { translate: 0 -1px; }
+
+  .btn-bar:hover, header nav button:not([aria-expanded='true']):hover { color: var(--color-tangerine); }
+  .btn-icon:not(:disabled):hover { color: var(--color-tangerine); background-color: color-mix(in srgb, var(--color-tangerine) 14%, transparent); }
+  .btn-icon:not(:disabled):hover svg { scale: 1.12; }
+
+  .menu-row:not(:disabled):hover, .menu-pop a:not(.btn):hover, .menu-pop button:not(.btn, :disabled):hover {
+    background-color: color-mix(in srgb, var(--color-tangerine) 12%, transparent);
+    box-shadow: inset 3px 0 0 var(--color-tangerine);
+  }
+
+  a.card:hover { box-shadow: 0 10px 24px rgb(0 0 0 / .12); }
+  .spin-btn:not(:disabled):hover { scale: 1.07; box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-tangerine) 45%, transparent); }
+
+  .field:not(:disabled):hover { border-color: color-mix(in srgb, var(--color-lagoon) 60%, transparent); }
+  .entry-row:hover input:not([type='checkbox'], [type='color'], :disabled) { background-color: color-mix(in srgb, var(--color-tangerine) 12%, transparent); }
+  input[type='checkbox']:not(:disabled):hover { scale: 1.2; }
+  input[type='color']:not(:disabled):hover { scale: 1.1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover, .btn-new:hover { translate: none !important; }
+  .btn-icon:hover svg, .spin-btn:hover, input:hover { scale: none !important; }
 }
 
 .confetti { position: absolute; top: -20px; width: 10px; height: 16px; animation: fall linear forwards; }

@@ -40,7 +40,7 @@ export default function RandomNumbers() {
                 <li key={i} className={`result-pop rounded-2xl bg-sun px-4 py-2 font-display font-extrabold text-ink ${numbers.length === 1 ? 'text-8xl' : 'text-3xl'}`}>{n}</li>
               ))}
             </ul>
-            <ExportButtons fileName="kdmv-numbers" tables={tables} />
+            <ExportButtons fileName="nissay-numbers" tables={tables} />
           </>
         )}
       </div>

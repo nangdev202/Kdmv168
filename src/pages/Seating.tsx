@@ -45,7 +45,7 @@ export default function Seating() {
     <Page {...t.tools.seating}>
       <div className="grid gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
         <NameListPanel source={source} onListChange={() => {}}
-          footer={seats.length > 0 && <ExportButtons fileName="kdmv-seating" tables={tables} />}>
+          footer={seats.length > 0 && <ExportButtons fileName="nissay-seating" tables={tables} />}>
           <label className="grid gap-1 font-semibold">{t.seating.across}
             <input type="number" min={1} max={10} className="field" value={across}
               onChange={(e) => setAcross(Math.min(10, Math.max(1, Math.floor(Number(e.target.value)) || 1)))} />

@@ -1,6 +1,7 @@
 type Sections = [heading: string, body: string][]
 
 export const en = {
+  appName: 'Nissay',
   tagline: 'Spin to decide',
   tools: {
     wheel: { name: 'Wheel', title: 'Spin to decide', blurb: 'Type your options, give the wheel a spin and let chance settle it.' },
@@ -86,7 +87,7 @@ export const en = {
   },
   backup: {
     title: 'Backup and restore', hint: 'Saves your wheels, lists and settings to a file, to keep them safe or move them to another device.',
-    download: 'Download backup', restore: 'Restore from file', restored: 'Backup restored.', bad: 'That file is not a Kdmv backup.',
+    download: 'Download backup', restore: 'Restore from file', restored: 'Backup restored.', bad: 'That file is not a Nissay backup.',
   },
   qr: { button: 'QR code', title: 'Scan to open this wheel', hint: 'Point a phone camera at the code.', save: 'Save image', close: 'Close', tooLong: 'This list is too long for a QR code. Use “Share link” instead.' },
   bracket: {
@@ -97,7 +98,7 @@ export const en = {
     make: 'Seat everyone', across: 'Seats in each row', front: 'Front of the room', tip: 'Tap one seat, then another, to swap them.',
     empty: 'Add at least two names, then seat everyone.', replaced: 'Previous seating replaced.', seat: (n: number) => `Seat ${n}`,
   },
-  directory: { title: 'All tools', blurb: 'Everything Kdmv can do, in one place.', search: 'Search tools…', none: 'No tool matches that search.' },
+  directory: { title: 'All tools', blurb: 'Everything Nissay can do, in one place.', search: 'Search tools…', none: 'No tool matches that search.' },
   crash: { title: 'Something went wrong', blurb: 'This page couldn’t be shown. Check your connection and reload.', reload: 'Reload' },
   qrTool: {
     kind: 'What to put in the code', kinds: { link: 'Link', text: 'Text', wifi: 'Wi-Fi', phone: 'Phone', email: 'Email', contact: 'Contact' },
@@ -160,7 +161,7 @@ export const en = {
     ['How many entries can I add?', 'As many as you like, though labels become hard to read after about a hundred.'],
   ] as Sections,
   about: [
-    ['What this is', 'Kdmv is a small set of chance tools for classrooms, game nights, meetings and everyday indecision.'],
+    ['What this is', 'Nissay is a small set of chance tools for classrooms, game nights, meetings and everyday indecision.'],
     ['How it works', 'Everything runs on your device. There is no account and no server holding your lists.'],
     ['Who made it', 'Sam Nang, a web and software developer in Cambodia, working on both frontend and backend.'],
     ['Education', 'Bachelor’s degree in Computer Science from Svay Rieng University (2014–2018).'],

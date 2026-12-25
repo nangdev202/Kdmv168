@@ -1,7 +1,9 @@
 import { useEffect, type ReactNode } from 'react'
+import { useI18n } from '../i18n'
 
 export default function Page({ title, blurb, children }: { title: string; blurb?: string; children: ReactNode }) {
-  useEffect(() => { document.title = `${title} · Kdmv` }, [title])
+  const { t } = useI18n()
+  useEffect(() => { document.title = `${title} · ${t.appName}` }, [title, t.appName])
   return (
     <>
       <div className="page-head py-6 text-center lg:py-3">
