@@ -73,7 +73,7 @@ export function MyWheel() {
   return (
     <Page title={wheel.name} blurb={t.saved.autosave}>
       <WheelStudio key={wheel.id} id={`saved:${wheel.id}`} defaults={[]}
-        saved={{ text: wheel.text, onText: (text) => setList((all) => all.map((w) => (w.id === wheel.id ? { ...w, text, updated: Date.now() } : w))) }} />
+        saved={{ text: wheel.text, setList, onText: (text) => setList((all) => all.map((w) => (w.id === wheel.id ? { ...w, text, updated: Date.now() } : w))) }} />
     </Page>
   )
 }

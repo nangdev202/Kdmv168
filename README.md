@@ -20,6 +20,7 @@ Live: https://kdmv168.vercel.app
 - A searchable page of all tools
 - QR code generator for links, text, Wi-Fi, phone, email and contacts
 - Works offline after the first visit (built app only) and can be installed
+- A toolbar with new, open, save, save as and settings
 - Saved wheels, share links and picture download
 - Excel/CSV import and export, and syncing from a link-shared Google Sheet
 - Sounds, celebrations, themes and light/dark mode

@@ -4,12 +4,16 @@ import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
 import { speak } from '../lib/speech'
 import { DEFAULT_OPTIONS, TEXT_SCALE, type SpinOptions } from '../lib/options'
+import type { SavedWheel } from '../lib/saved'
 import { PALETTES, useStored } from '../lib/store'
 import { parseEntries, removeEntries, type Entry } from '../lib/wheel'
 import ExportButtons from './ExportButtons'
 import ImportPanel from './ImportPanel'
+import Modal from './Modal'
 import RemoveList from './RemoveList'
 import ResultDialog from './ResultDialog'
+import SoundSettings from './SoundSettings'
+import FileBar from './studio/FileBar'
 import EntriesPanel from './studio/EntriesPanel'
 import HistoryPanel from './studio/HistoryPanel'
 import SettingsPanel, { type Mode } from './studio/SettingsPanel'
@@ -23,7 +27,7 @@ interface Props {
   /** When set, the list comes from the page's own controls and isn't typed. */
   generated?: boolean
   /** A wheel from “My wheels”: its text lives there and edits are saved back. */
-  saved?: { text: string; onText: (text: string) => void }
+  saved?: { text: string; onText: (text: string) => void; setList: (list: SavedWheel[]) => void }
 }
 
 /** Holds one wheel's state and connects the panels around it. */
@@ -46,6 +50,7 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   const [inline, setInline] = useState('')
   // True from a mystery result landing until it is revealed.
   const [hidden, setHidden] = useState(false)
+  const [settings, setSettings] = useState(false)
 
   useEffect(() => {
     const items = shared.get('items')
@@ -137,6 +142,18 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   }
 
   const shownHistory = hidden ? history.slice(1) : history
+  const newWheel = () => {
+    const before = { stored, title }
+    setStored('')
+    setTitle('')
+    setRemoved([])
+    setInline('')
+    return () => {
+      setStored(before.stored)
+      setTitle(before.title)
+    }
+  }
+
   const tables = [
     { name: t.data.entriesSheet, rows: [[t.data.entryHeader, t.data.weightHeader], ...parseEntries(text).map((e) => [e.label, String(e.weight)])] },
     ...(shownHistory.length
@@ -146,10 +163,13 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <FileBar title={title} text={text} disabled={spinning} onNew={generated || saved ? undefined : newWheel}
+        setList={saved?.setList} onSettings={() => setSettings(true)} />
+
       <WheelStage title={title} onTitle={setTitle} entries={entries} colors={colors} fills={fills}
         textScale={TEXT_SCALE[options.textSize]} buttonText={options.buttonText} mystery={options.mysteryWheel}
         onReveal={hidden && inline ? reveal : undefined} rotation={rotation} spinning={spinning}
-        onSpin={spin} pointer={pointer} inline={hidden && inline ? '?' : inline} saveText={saved ? undefined : text} />
+        onSpin={spin} pointer={pointer} inline={hidden && inline ? '?' : inline} />
 
       <aside className="flex flex-col gap-4">
         {generated ? (
@@ -167,14 +187,25 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
           <ExportButtons fileName={`kdmv-${id.replace(':', '-')}`} tables={tables} />
         </div>
 
-        <SettingsPanel disabled={spinning}
-          mode={mode} onMode={(next) => { setMode(next); setRemoved([]) }}
-          palette={palette} onPalette={setPalette} custom={custom} onCustom={setCustom}
-          seconds={seconds} onSeconds={setSeconds} options={options} onOptions={setOptions}
-          removed={removed.length} onRestore={() => setRemoved([])} />
+        {removed.length > 0 && <button className="btn" onClick={() => setRemoved([])}>{t.studio.restore(removed.length)}</button>}
 
         <HistoryPanel history={shownHistory} tally={mode === 'tally'} onClear={() => setHistory([])} />
       </aside>
+
+      {settings && (
+        <Modal title={t.file.settings} onClose={() => setSettings(false)}>
+          <div className="grid gap-3">
+            <SettingsPanel disabled={spinning}
+              mode={mode} onMode={(next) => { setMode(next); setRemoved([]) }}
+              palette={palette} onPalette={setPalette} custom={custom} onCustom={setCustom}
+              seconds={seconds} onSeconds={setSeconds} options={options} onOptions={setOptions}
+              />
+            <div className="card">
+              <SoundSettings />
+            </div>
+          </div>
+        </Modal>
+      )}
 
       {winner && (
         <ResultDialog title={title} label={winner.label} eliminating={mode === 'elimination'} autoClose={options.autoClose}

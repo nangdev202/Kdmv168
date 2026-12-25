@@ -101,10 +101,11 @@ export const en = {
   palettes: { Fiesta: 'Fiesta', Sorbet: 'Sorbet', Forest: 'Forest', Mono: 'Mono', Custom: 'My colours' } as Record<string, string>,
   order: { shuffle: 'Make an order' },
   saved: {
-    title: 'My wheels', blurb: 'Wheels you have saved on this device.', empty: 'No saved wheels yet. Press “Save wheel” under any wheel.',
+    title: 'My wheels', blurb: 'Wheels you have saved on this device.', empty: 'No saved wheels yet. Press “Save wheel” above any wheel.',
     save: 'Save wheel', namePrompt: 'Name this wheel', nameTaken: 'You already have a wheel with that name.',
     done: (name: string) => `Saved “${name}”.`, open: 'Open', rename: 'Rename', duplicate: 'Duplicate', remove: 'Delete', autosave: 'Changes are saved as you type.',
   },
+  file: { label: 'Wheel menu', new: 'New', open: 'Open', saveAs: 'Save as', settings: 'Settings', cleared: 'Started a new wheel.' },
   result: { reveal: 'Reveal', says: 'The wheel says…', remove: 'Remove and continue', ok: 'Nice!', drop: 'Remove from wheel' },
   numbers: { exclude: 'Leave out', from: 'From', to: 'To', step: 'Step', limit: 'Up to 200 numbers per wheel.' },
   dates: { from: 'From', to: 'To', skip: 'Skip weekends' },

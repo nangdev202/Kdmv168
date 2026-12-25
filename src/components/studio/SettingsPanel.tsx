@@ -17,13 +17,11 @@ interface Props {
   onSeconds: (seconds: number) => void
   options: SpinOptions
   onOptions: (options: SpinOptions) => void
-  removed: number
-  onRestore: () => void
 }
 
 export default function SettingsPanel(props: Props) {
   const { t } = useI18n()
-  const { disabled, mode, palette, custom, seconds, removed } = props
+  const { disabled, mode, palette, custom, seconds } = props
 
   return (
     <div className="card grid gap-3 text-base">
@@ -48,10 +46,9 @@ export default function SettingsPanel(props: Props) {
         </div>
       )}
       <label className="grid gap-1 font-semibold">{t.studio.spinTime(seconds)}
-        <input type="range" min={2} max={15} value={seconds} onChange={(e) => props.onSeconds(Number(e.target.value))} className="accent-tangerine" />
+        <input type="range" min={1} max={30} value={seconds} onChange={(e) => props.onSeconds(Number(e.target.value))} className="accent-tangerine" />
       </label>
       <MoreOptions value={props.options} disabled={disabled} onChange={props.onOptions} />
-      {removed > 0 && <button className="btn" onClick={props.onRestore}>{t.studio.restore(removed)}</button>}
     </div>
   )
 }
