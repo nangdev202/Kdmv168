@@ -13,6 +13,7 @@ import { Colors, Dates, Home, Letters, Numbers, Template, Templates, TruthOrDare
 // The wheel pages load at once; the rest download the first time they are opened.
 const AllTools = lazy(() => import('./pages/AllTools'))
 const Bracket = lazy(() => import('./pages/Bracket'))
+const Christmas = lazy(() => import('./pages/Christmas'))
 const Coin = lazy(() => import('./pages/Coin'))
 const Dice = lazy(() => import('./pages/Dice'))
 const Draw = lazy(() => import('./pages/Draw'))
@@ -21,6 +22,7 @@ const Password = lazy(() => import('./pages/Password'))
 const QrCode = lazy(() => import('./pages/QrCode'))
 const RandomNumbers = lazy(() => import('./pages/RandomNumbers'))
 const Scoreboard = lazy(() => import('./pages/Scoreboard'))
+const SecretSanta = lazy(() => import('./pages/SecretSanta'))
 const Seating = lazy(() => import('./pages/Seating'))
 const Teams = lazy(() => import('./pages/Teams'))
 const Timer = lazy(() => import('./pages/Timer'))
@@ -53,6 +55,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="colors" element={<Colors />} />
           <Route path="tools" element={<AllTools />} />
           <Route path="teams" element={<Teams />} />
+          <Route path="christmas" element={<Christmas />} />
+          <Route path="secret-santa" element={<SecretSanta />} />
           <Route path="coin" element={<Coin />} />
           <Route path="dice" element={<Dice />} />
           <Route path="order" element={<Order />} />

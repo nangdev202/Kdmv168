@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useI18n, type Lang } from '../i18n'
 import { useFx } from '../lib/fx'
+import { setChristmas, useChristmas } from '../lib/season'
 import { TEMPLATE_IDS } from '../lib/presets'
 import { TOOLS } from '../tools'
 import Icon, { type IconName } from './Icon'
@@ -51,6 +52,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
   const groups = useGroups()
   const { pathname } = useLocation()
   const fx = useFx()
+  const christmas = useChristmas()
   const [open, setOpen] = useState<string | null>(null)
   const ref = useRef<HTMLElement>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
@@ -160,6 +162,10 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
           ))}
         </nav>
 
+        <button className={`btn-bar px-2.5 max-sm:px-2 py-1 ${christmas ? 'text-tangerine' : ''}`} aria-label={t.xmas.toggle} title={t.xmas.toggle} aria-pressed={christmas} onClick={() => setChristmas(!christmas)}>
+          <Icon name="tree" />
+        </button>
+
         {dropdown(
           <>
             <button className="btn-bar px-2.5 max-sm:px-2 py-1" aria-label={t.sound.sound} title={t.sound.sound} aria-expanded={open === 'sound'} onClick={(e) => toggle('sound', e.currentTarget)}>
@@ -225,6 +231,8 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
           <Icon name={open === 'mobile' ? 'close' : 'menu'} />
         </button>
       </div>
+
+      {christmas && <div aria-hidden className="lights" />}
 
       {open === 'mobile' && (
         <nav className="menu-pop max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t-2 border-ink/5 px-4 py-3 lg:hidden dark:border-cream/5" onClick={(e) => { if ((e.target as Element).closest('a')) setOpen(null) }}>

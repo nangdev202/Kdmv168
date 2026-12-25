@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { christmasOn } from './season'
 
 export const TICKS = ['beep', 'click', 'wood'] as const
 export const WINS = ['fanfare', 'chime', 'drum', 'applause', 'whistle', 'horn'] as const
@@ -118,6 +119,9 @@ function noise(duration: number, options: { delay?: number; frequency?: number; 
 
 const many = (count: number, play: (i: number) => void) => Array.from({ length: count }, (_, i) => play(i))
 
+/** Sleigh bells: quick shakes of high, slightly clashing notes. */
+const sleighBells = () => many(6, (i) => [2637, 3322, 4186].forEach((f) => tone(f, 0.12, { delay: 0.35 + i * 0.13, type: 'sine', level: 0.05 })))
+
 /** One pair of hands: two quick slaps and a short tail. */
 function clap(delay: number, level: number) {
   const frequency = 900 + Math.random() * 1400
@@ -163,7 +167,10 @@ const WIN_SOUNDS: Record<FxSettings['win'], () => void> = {
 
 export const sfx = {
   tick: () => TICK_SOUNDS[current().tick](),
-  win: () => WIN_SOUNDS[current().win](),
+  win: () => {
+    WIN_SOUNDS[current().win]()
+    if (christmasOn()) sleighBells()
+  },
   /** Applause over the win sound, unless the win sound already claps. */
   cheer: () => {
     if (!['applause', 'whistle'].includes(current().win)) applause()

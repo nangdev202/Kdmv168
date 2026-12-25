@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useI18n } from '../i18n'
 import { sfx, useFx } from '../lib/fx'
+import { useChristmas } from '../lib/season'
 import { PALETTES } from '../lib/store'
 
 export default function ResultDialog({ title, label, eliminating, autoClose, hidden, onReveal, onClose, onRemove }: {
@@ -16,6 +17,7 @@ export default function ResultDialog({ title, label, eliminating, autoClose, hid
 }) {
   const { t } = useI18n()
   const { celebration } = useFx()
+  const palette = useChristmas() ? PALETTES.Christmas : PALETTES.Fiesta
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => ref.current?.showModal(), [])
   // Delayed so the win sound is heard first, and cancelled if the popup is already gone.
@@ -31,11 +33,11 @@ export default function ResultDialog({ title, label, eliminating, autoClose, hid
   const pieces = useMemo(
     () => Array.from({ length: celebration === 'none' ? 0 : celebration === 'balloons' ? 18 : 70 }, (_, i) => ({
       left: `${Math.random() * 100}%`,
-      background: PALETTES.Fiesta[i % PALETTES.Fiesta.length],
+      background: palette[i % palette.length],
       animationDelay: `${Math.random() * 0.6}s`,
       animationDuration: `${(celebration === 'balloons' ? 3 : 1.8) + Math.random() * 1.6}s`,
     })),
-    [celebration],
+    [celebration, palette],
   )
   return (
     <dialog ref={ref} onClose={onClose} className="m-0 size-full max-h-none max-w-none bg-transparent backdrop:bg-night/70">

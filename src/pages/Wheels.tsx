@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import WheelStudio from '../components/WheelStudio'
 import { useI18n } from '../i18n'
-import { COLOR_VALUES, TEMPLATE_IDS } from '../lib/presets'
+import { COLOR_VALUES, TEMPLATE_IDS, XMAS_TEMPLATE_IDS } from '../lib/presets'
 import { useStored } from '../lib/store'
 import { dateRange, numberRange, parseNumbers } from '../lib/wheel'
 import { TOOLS } from '../tools'
@@ -131,7 +131,7 @@ export function Templates() {
 export function Template() {
   const { t } = useI18n()
   const { id } = useParams()
-  const known = TEMPLATE_IDS.find((templateId) => templateId === id)
+  const known = [...TEMPLATE_IDS, ...XMAS_TEMPLATE_IDS].find((templateId) => templateId === id)
   if (!known) return <NotFound />
   const template = t.templates.list[known]
   return (

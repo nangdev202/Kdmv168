@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { useSpin } from '../hooks/useSpin'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
+import { useChristmas } from '../lib/season'
 import { speak } from '../lib/speech'
 import { DEFAULT_OPTIONS, TEXT_SCALE, type SpinOptions } from '../lib/options'
 import type { SavedWheel } from '../lib/saved'
@@ -42,7 +43,11 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   const [stored, setStored] = useStored<string | null>(`wp:${id}:text`, null)
   const [title, setTitle] = useStored(`wp:${id}:title`, '')
   const [mode, setMode] = useStored<Mode>(`wp:${id}:mode`, 'normal')
-  const [palette, setPalette] = useStored('wp:palette', 'Fiesta')
+  // The holidays keep their own choice of colours, so the usual one comes back afterwards.
+  const christmas = useChristmas()
+  const usual = useStored('wp:palette', 'Fiesta')
+  const festive = useStored('wp:palette:xmas', 'Christmas')
+  const [palette, setPalette] = christmas ? festive : usual
   const [custom, setCustom] = useStored('wp:custom', PALETTES.Fiesta)
   const [seconds, setSeconds] = useStored('wp:seconds', 5)
   const [storedOptions, setOptions] = useStored<SpinOptions>('wp:options', DEFAULT_OPTIONS)
