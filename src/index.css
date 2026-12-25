@@ -172,16 +172,16 @@ html.xmas.dark :is(.spin-btn, .spin-tip) { background-color: var(--color-cream);
 /* The team gallops, the sleigh rocks, Santa waves and stardust falls behind. */
 /* A gallop: the hind legs land one after the other, then the forelegs, then all four leave the ground.
    */
-.gallop { --stride: .75s; transform-box: fill-box; transform-origin: 50% 60%; animation: bound var(--stride) ease-in-out var(--beat) infinite; }
+.gallop { --stride: .7s; transform-box: fill-box; transform-origin: 50% 60%; animation: bound var(--stride) ease-in-out var(--beat) infinite; }
 /* The legs are moved from Scenery.tsx. These angles are how they stand when motion is reduced. */
 .hip { rotate: -28deg; }
 .knee { rotate: 18deg; }
 .hip.hind { rotate: 32deg; }
 .knee.hind { rotate: -14deg; }
-/* Body: rears as the hind legs push, floats, dips onto the forelegs, floats again. */
+/* Body: pushes off the hind legs, rolls down onto the forelegs, then lifts while the legs gather under it. */
 @keyframes bound {
-  0%, 100% { translate: 0 0; rotate: -1deg; } 20% { translate: 0 1px; rotate: -6deg; } 42% { translate: 0 -5px; rotate: -1deg; }
-  65% { translate: 0 2px; rotate: 4deg; } 85% { translate: 0 -5px; rotate: 1deg; }
+  0%, 100% { translate: 0 0; rotate: -1deg; } 20% { translate: 0 1px; rotate: -4deg; } 40% { translate: 0 -1px; rotate: 0deg; }
+  60% { translate: 0 2px; rotate: 3deg; } 83% { translate: 0 -5px; rotate: 0deg; }
 }
 .head { transform-origin: 62px 24px; animation: nod var(--stride) ease-in-out var(--beat) infinite; }
 @keyframes nod { 0%, 100% { rotate: 0deg; } 20% { rotate: 7deg; } 45% { rotate: -2deg; } 65% { rotate: -7deg; } 85% { rotate: 1deg; } }

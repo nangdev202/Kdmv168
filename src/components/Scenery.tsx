@@ -5,7 +5,7 @@ import { angle, POSES, type Joint, type Limb } from '../lib/gait'
 import { paintLights, paintWinter } from '../lib/winter'
 
 /** Seconds for one stride; the body and head movements in index.css use the same. */
-const STRIDE = 0.75
+const STRIDE = 0.7
 
 /** A canvas context sized to the window and sharp on high-density screens. */
 export function fitCanvas(canvas: HTMLCanvasElement) {
@@ -92,8 +92,8 @@ function Sleigh() {
       const limb = part.dataset.limb as Limb
       const far = part.dataset.far !== undefined
       const beat = Number(part.closest<SVGGElement>('[data-beat]')!.dataset.beat)
-      // Hind legs land first, one just after the other, then the forelegs.
-      const lag = limb === 'hind' ? (far ? 0 : 0.09) : far ? 0.34 : 0.43
+      // A horse's footfall: one hind leg, the other, one foreleg, the other, then all four are off the ground.
+      const lag = STRIDE * (limb === 'hind' ? (far ? 0 : 0.12) : far ? 0.34 : 0.47)
       const poses = POSES[limb][part.dataset.joint as Joint]
       const frames = Array.from({ length: 33 }, (_, i) => ({ rotate: `${angle(poses, i / 32)}deg` }))
       return part.animate(frames, { duration: STRIDE * 1000, iterations: Infinity, delay: (beat + lag - STRIDE) * 1000 })

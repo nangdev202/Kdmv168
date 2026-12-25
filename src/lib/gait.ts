@@ -1,16 +1,19 @@
-// The reindeer's gallop. Angles are in degrees, clockwise, each measured from the segment above.
+// The reindeer's gallop, modelled on a horse's. Angles are in degrees, clockwise, each measured from the segment above.
 
-/** Eight evenly spaced poses of one stride: touch down, carry, push off, fold, swing forward, reach. */
+/**
+ * Eight evenly spaced poses of one leg's stride. It is on the ground for the first quarter (touch down, carry,
+ * push off), then in the air: trail behind, fold up, swing forward and reach out again.
+ */
 export const POSES = {
   fore: {
-    hip: [-40, -18, 4, 28, 36, 8, -28, -50],
-    knee: [0, 0, 0, 10, 52, 105, 88, 20],
-    hoof: [-12, -22, -6, 24, 54, 60, 22, -14],
+    hip: [-30, 0, 26, 34, 12, -18, -42, -44],
+    knee: [0, 0, 5, 60, 112, 100, 40, 4],
+    hoof: [-15, -35, 10, 55, 65, 45, 5, -12],
   },
   hind: {
-    hip: [-34, -12, 14, 38, 48, 28, -8, -40],
-    knee: [-14, -4, 4, 10, -22, -70, -76, -42],
-    hoof: [-10, -20, -2, 28, 56, 46, 12, -14],
+    hip: [-28, -4, 22, 40, 24, -6, -36, -40],
+    knee: [-8, -6, 2, -12, -55, -72, -38, -8],
+    hoof: [-18, -34, 8, 50, 60, 42, 6, -14],
   },
 }
 
