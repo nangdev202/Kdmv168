@@ -91,7 +91,7 @@ export default function Timer() {
         )}
 
         <div className="flex flex-wrap justify-center gap-2">
-          <button className="btn btn-primary px-10" disabled={mode === 'countdown' && total === 0} onClick={toggle}>{running ? t.timer.pause : t.timer.start}</button>
+          <button className="btn btn-primary btn-lg" disabled={mode === 'countdown' && total === 0} onClick={toggle}>{running ? t.timer.pause : t.timer.start}</button>
           {mode === 'stopwatch' && <button className="btn" disabled={!running} onClick={() => setLaps([Date.now() - startedAt! + before, ...laps])}>{t.timer.lap}</button>}
           <button className="btn" onClick={reset}>{t.studio.reset}</button>
         </div>

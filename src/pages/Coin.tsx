@@ -16,11 +16,11 @@ export default function Coin() {
   }
   return (
     <Page {...t.tools.coin}>
-      <div className="card flex flex-col items-center gap-6">
+      <div className="card mx-auto flex max-w-2xl flex-col items-center gap-6">
         <div key={flip.turns} className={`grid size-48 place-items-center rounded-full border-8 border-ink font-display text-3xl font-extrabold text-ink ${flip.heads ? 'bg-sun' : 'bg-lagoon'} ${flip.turns ? 'animate-flip' : ''}`}>
           {flip.heads ? t.coin.heads : t.coin.tails}
         </div>
-        <button className="btn btn-primary" onClick={toss}>{t.coin.flip}</button>
+        <button className="btn btn-primary btn-lg" onClick={toss}>{t.coin.flip}</button>
         <p aria-live="polite">{t.coin.heads}: <b>{score.heads}</b> · {t.coin.tails}: <b>{score.tails}</b></p>
       </div>
     </Page>

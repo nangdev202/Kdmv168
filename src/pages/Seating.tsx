@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import ExportButtons from '../components/ExportButtons'
 import NameListPanel, { useNames } from '../components/NameListPanel'
+import StartCard from '../components/StartCard'
 import { toast } from '../components/ui/toast'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
@@ -52,28 +53,26 @@ export default function Seating() {
           <button type="button" className="btn btn-primary" disabled={source.list.length < 2} onClick={draw}>{t.seating.make}</button>
         </NameListPanel>
 
-        <div className="card min-w-0 content-start">
-          {seats.length === 0 ? (
-            <p className="text-center opacity-80">{t.seating.empty}</p>
-          ) : (
-            <>
-              <p className="mx-auto mb-4 max-w-xs rounded-full bg-ink/10 py-1 text-center text-base font-bold dark:bg-cream/10">{t.seating.front}</p>
-              <div className="overflow-x-auto">
-                <ul className="grid gap-2" style={{ gridTemplateColumns: `repeat(${across}, minmax(4.5rem, 1fr))` }}>
-                  {seats.map((name, i) => (
-                    <li key={i} className="grid">
-                      <button type="button" aria-pressed={chosen === i} onClick={() => press(i)}
-                        className={`min-h-16 cursor-pointer rounded-2xl border-2 p-2 text-base font-semibold break-words ${chosen === i ? 'border-tangerine bg-tangerine/20' : 'border-ink/10 hover:bg-ink/5 dark:border-cream/15 dark:hover:bg-cream/10'}`}>
-                        {name}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="mt-3 text-center text-sm opacity-80">{t.seating.tip}</p>
-            </>
-          )}
-        </div>
+        {seats.length === 0 ? (
+          <StartCard label={t.seating.make} disabled={source.list.length < 2} onClick={draw}>{t.seating.empty}</StartCard>
+        ) : (
+          <div className="card min-w-0 content-start">
+            <p className="mx-auto mb-4 max-w-xs rounded-full bg-ink/10 py-1 text-center text-base font-bold dark:bg-cream/10">{t.seating.front}</p>
+            <div className="overflow-x-auto">
+              <ul className="grid gap-2" style={{ gridTemplateColumns: `repeat(${across}, minmax(4.5rem, 1fr))` }}>
+                {seats.map((name, i) => (
+                  <li key={i} className="grid">
+                    <button type="button" aria-pressed={chosen === i} onClick={() => press(i)}
+                      className={`min-h-16 cursor-pointer rounded-2xl border-2 p-2 text-base font-semibold break-words ${chosen === i ? 'border-tangerine bg-tangerine/20' : 'border-ink/10 hover:bg-ink/5 dark:border-cream/15 dark:hover:bg-cream/10'}`}>
+                      {name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="mt-3 text-center text-sm opacity-80">{t.seating.tip}</p>
+          </div>
+        )}
       </div>
     </Page>
   )

@@ -44,7 +44,7 @@ export default function Password() {
           ))}
         </div>
         <div className="flex flex-wrap justify-center gap-2">
-          <button className="btn btn-primary" disabled={!sets.length} onClick={() => make()}>{t.password.generate}</button>
+          <button className="btn btn-primary btn-lg" disabled={!sets.length} onClick={() => make()}>{t.password.generate}</button>
           <button className="btn" disabled={!value} onClick={copy}>{t.password.copy}</button>
         </div>
       </div>

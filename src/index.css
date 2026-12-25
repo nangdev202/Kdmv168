@@ -30,6 +30,7 @@ html:lang(km) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.6; }
   .card { @apply rounded-3xl border-2 border-ink/10 bg-white p-3 sm:p-5 dark:border-cream/10 dark:bg-white/5; }
   .btn { @apply inline-flex cursor-pointer items-center justify-center rounded-full border-2 border-ink/15 px-4 py-2 text-base font-semibold transition hover:border-tangerine disabled:cursor-not-allowed disabled:opacity-40 dark:border-cream/20; }
   .btn-primary { @apply border-tangerine bg-tangerine text-white hover:brightness-110; }
+  .btn-lg { @apply px-12 py-3 text-xl; }
   .field { @apply w-full rounded-2xl border-2 border-ink/10 bg-cream/60 px-3 py-2 outline-none focus:border-lagoon dark:border-cream/15 dark:bg-night; }
 }
 

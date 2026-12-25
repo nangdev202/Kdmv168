@@ -1,5 +1,6 @@
 import ExportButtons from '../components/ExportButtons'
 import NameListPanel, { useNames } from '../components/NameListPanel'
+import StartCard from '../components/StartCard'
 import { toast } from '../components/ui/toast'
 import { useI18n } from '../i18n'
 import { MAX_PLAYERS, makeSlots, playBracket } from '../lib/bracket'
@@ -57,7 +58,7 @@ export default function Bracket() {
             </div>
           )}
           {rounds.length === 0 ? (
-            <p className="card text-center opacity-80">{t.bracket.empty}</p>
+            <StartCard label={t.bracket.make} disabled={source.list.length < 2} onClick={draw}>{t.bracket.empty}</StartCard>
           ) : (
             <div className="card flex gap-4 overflow-x-auto">
               {rounds.map((round, r) => (

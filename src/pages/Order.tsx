@@ -3,6 +3,7 @@ import ExportButtons from '../components/ExportButtons'
 import NameListPanel, { useNames } from '../components/NameListPanel'
 import Loader from '../components/Loader'
 import Spinner from '../components/Spinner'
+import StartCard from '../components/StartCard'
 import { useSuspense } from '../hooks/useSuspense'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
@@ -17,7 +18,10 @@ export default function Order() {
   const make = () => {
     sfx.shuffle()
     setOrder([])
-    run(() => setOrder(shuffle(source.list)))
+    run(() => {
+      setOrder(shuffle(source.list))
+      sfx.win()
+    })
   }
   const tables = [{ name: t.tools.order.name, rows: [['#', t.data.nameHeader], ...order.map((name, i) => [String(i + 1), name])] }]
 
@@ -28,6 +32,7 @@ export default function Order() {
           <button className="btn btn-primary" disabled={busy || source.list.length < 2} onClick={make}>{busy && <Spinner className="mr-2 size-4" />}{t.order.shuffle}</button>
         </NameListPanel>
         {busy && <Loader />}
+        {!busy && !order.length && <StartCard label={t.order.shuffle} disabled={source.list.length < 2} onClick={make} />}
         {order.length > 0 && (
           <div className="card flex flex-col gap-4">
             <ol aria-live="polite" className="grid gap-2">

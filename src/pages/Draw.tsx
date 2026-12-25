@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import ExportButtons from '../components/ExportButtons'
+import ResultDialog from '../components/ResultDialog'
 import NameListPanel, { useNames } from '../components/NameListPanel'
+import SpinButton from '../components/SpinButton'
 import Wheel from '../components/Wheel'
 import { useSpin } from '../hooks/useSpin'
 import { useI18n } from '../i18n'
@@ -35,6 +37,8 @@ export default function Draw() {
   // What the wheel showed for the latest spin, so it doesn't rearrange under the pointer.
   const [shown, setShown] = useState<Entry[] | null>(null)
   const [latest, setLatest] = useState<number | null>(null)
+  // The prize whose winner is being celebrated in the popup.
+  const [popup, setPopup] = useState<number | null>(null)
 
   const options = { ...DEFAULTS, ...storedOptions }
   const { method } = options
@@ -57,6 +61,7 @@ export default function Draw() {
     // Ignored if the draw was replaced or undone while this spin was running.
     setResults((all) => (all !== results ? all : all.map((r, i) => (i === pending ? { ...r, winner } : r))))
     setLatest(pending)
+    setPopup(pending)
   }
 
   const { rotation, spinning, spin, pointer } = useSpin({
@@ -73,8 +78,7 @@ export default function Draw() {
     if (method === 'wheel' && pool.length > 1) return spin()
     award(pool[pickIndex(pool)].label)
     setShown(pool)
-    if (waiting.length === 1) sfx.win()
-    else sfx.pop()
+    sfx.win()
   }
 
   // Runs the queued draw, and keeps going when the method is automatic.
@@ -118,6 +122,7 @@ export default function Draw() {
 
   const busy = spinning || running
   const announced = latest !== null && !spinning ? results[latest] : undefined
+  const celebrated = popup !== null && !spinning ? results[popup] : undefined
   const tables = [{ name: t.tools.draw.name, rows: [[t.draw.prize, t.draw.winner], ...drawn.map((r) => [r.prize, r.winner!])] }]
 
   return (
@@ -163,32 +168,37 @@ export default function Draw() {
         </NameListPanel>
 
         <div className="flex flex-col gap-6">
-          {method === 'wheel' && (
-            <div className="card flex flex-col items-center gap-4">
-              <div className="relative w-full max-w-lg">
+          <div className="card flex flex-col items-center gap-4">
+            {method === 'wheel' && (
+              <div className="relative w-full max-w-[clamp(18rem,calc(100dvh-17rem),36rem)]">
                 <div className="aspect-square overflow-hidden rounded-full">
                   <Wheel entries={shown ?? pool} colors={PALETTES.Fiesta} rotation={rotation} scale={1} label={t.studio.wheelLabel((shown ?? pool).length)} />
                 </div>
                 <div ref={pointer} aria-hidden className="absolute origin-top -top-2 left-1/2 h-12 w-9 -translate-x-1/2 bg-ink [clip-path:polygon(0_0,100%_0,50%_100%)] dark:bg-cream" />
+                {/* Starts a new draw when no prize is waiting, otherwise spins for the next one. */}
+                <SpinButton label={t.studio.spin} disabled={busy || !people || !prizes.length} onClick={canDraw ? next : start} />
               </div>
-              <p aria-live="polite" className="text-center empty:hidden">
-                {announced?.winner && (
-                  <>
-                    <span className="block text-xl font-semibold opacity-80">{announced.prize}</span>
-                    <span className="result-pop block font-display text-5xl leading-[1.3] font-extrabold break-words sm:text-7xl">{announced.winner}</span>
-                  </>
-                )}
-              </p>
-            </div>
-          )}
-
-          {method !== 'auto' && canDraw && (
-            <button className="btn btn-primary py-4 text-xl" disabled={busy} onClick={next}>
-              {method === 'wheel' ? t.draw.spinFor(results[pending].prize) : t.draw.drawFor(results[pending].prize)}
-            </button>
-          )}
-          {method === 'auto' && canDraw && !running && <button className="btn btn-primary" onClick={() => setRunning(true)}>{t.draw.resume}</button>}
-          {running && method !== 'step' && (method === 'auto' || options.keepSpinning) && <button className="btn" onClick={() => setRunning(false)}>{t.timer.pause}</button>}
+            )}
+            {method === 'wheel' && canDraw && <p className="text-xl font-semibold">{t.draw.spinFor(results[pending].prize)}</p>}
+            {method !== 'wheel' && !canDraw && !busy && (
+              <button className="btn btn-primary btn-lg" disabled={!people || !prizes.length} onClick={start}>{t.draw.button}</button>
+            )}
+            {method === 'step' && canDraw && (
+              <button className="btn btn-primary btn-lg" disabled={busy} onClick={next}>
+                {t.draw.drawFor(results[pending].prize)}
+              </button>
+            )}
+            {method === 'auto' && canDraw && !running && <button className="btn btn-primary btn-lg" onClick={() => setRunning(true)}>{t.draw.resume}</button>}
+            {running && method !== 'step' && (method === 'auto' || options.keepSpinning) && <button className="btn" onClick={() => setRunning(false)}>{t.timer.pause}</button>}
+            <p aria-live="polite" className="text-center empty:hidden">
+              {method === 'wheel' && announced?.winner && (
+                <>
+                  <span className="block text-xl font-semibold opacity-80">{announced.prize}</span>
+                  <span className="result-pop block font-display text-5xl leading-[1.3] font-extrabold break-words sm:text-7xl">{announced.winner}</span>
+                </>
+              )}
+            </p>
+          </div>
 
           {results.length > 0 && (
             <div className="card flex flex-col gap-4">
@@ -212,6 +222,11 @@ export default function Draw() {
           )}
         </div>
       </div>
+      {celebrated?.winner && (
+        // Closes by itself only while more winners are on the way, ahead of the next one.
+        <ResultDialog key={popup} title={celebrated.prize} label={celebrated.winner} eliminating={false}
+          autoClose={running ? 1.5 : 0} onClose={() => setPopup(null)} />
+      )}
     </Page>
   )
 }

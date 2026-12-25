@@ -50,7 +50,7 @@ export const en = {
   },
   sound: {
     sound: 'Sound', volume: 'Volume', tick: 'Spin tick', win: 'Winner sound', test: 'Play winner sound', celebration: 'Celebration', vibrate: 'Vibration',
-    options: { beep: 'Beep', click: 'Click', wood: 'Wood block', fanfare: 'Fanfare', chime: 'Chime', drum: 'Drum roll', applause: 'Applause', confetti: 'Confetti', stars: 'Stars', balloons: 'Balloons', none: 'None' },
+    options: { beep: 'Beep', click: 'Click', wood: 'Wood block', fanfare: 'Fanfare', chime: 'Chime', drum: 'Drum roll', applause: 'Clapping', whistle: 'Clapping and whistles', horn: 'Party horn', confetti: 'Confetti', stars: 'Stars', balloons: 'Balloons', none: 'None' },
   },
   remove: { title: 'Tick to remove', all: 'Tick all', button: (n: number) => `Remove ticked (${n})`, done: (n: number) => `Removed ${n}.`, undo: 'Undo' },
   options: {

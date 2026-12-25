@@ -50,7 +50,7 @@ export const km: Messages = {
   },
   sound: {
     sound: 'សំឡេង', volume: 'កម្រិតសំឡេង', tick: 'សំឡេងពេលវិល', win: 'សំឡេងអ្នកឈ្នះ', test: 'សាកសំឡេងអ្នកឈ្នះ', celebration: 'ការអបអរ', vibrate: 'ញ័រ',
-    options: { beep: 'ប៊ីប', click: 'ក្លិក', wood: 'គោះឈើ', fanfare: 'ត្រែជ័យ', chime: 'កណ្ដឹង', drum: 'ស្គរ', applause: 'ទះដៃ', confetti: 'ក្រដាសពណ៌', stars: 'ផ្កាយ', balloons: 'ប៉េងប៉ោង', none: 'គ្មាន' },
+    options: { beep: 'ប៊ីប', click: 'ក្លិក', wood: 'គោះឈើ', fanfare: 'ត្រែជ័យ', chime: 'កណ្ដឹង', drum: 'ស្គរ', applause: 'ទះដៃ', whistle: 'ទះដៃ និងហួច', horn: 'ត្រែជប់លៀង', confetti: 'ក្រដាសពណ៌', stars: 'ផ្កាយ', balloons: 'ប៉េងប៉ោង', none: 'គ្មាន' },
   },
   remove: { title: 'ធីកដើម្បីលុប', all: 'ធីកទាំងអស់', button: (n) => `លុបដែលបានធីក (${n})`, done: (n) => `បានលុប ${n}។`, undo: 'មិនធ្វើវិញ' },
   options: {

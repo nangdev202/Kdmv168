@@ -18,7 +18,7 @@ export default function Dice() {
   }
   return (
     <Page {...t.tools.dice}>
-      <div className="card flex flex-col items-center gap-6">
+      <div className="card mx-auto flex max-w-2xl flex-col items-center gap-6">
         <div className="flex min-h-24 flex-wrap items-center justify-center gap-4">
           {dice.map((value, i) => (
             <div key={`${rolls}-${i}`} role="img" aria-label={t.dice.die(value)} className={`grid size-24 grid-cols-3 gap-1 rounded-2xl border-4 border-ink bg-white p-3 ${rolls ? 'animate-flip' : ''}`}>
@@ -30,7 +30,7 @@ export default function Dice() {
         <label className="grid gap-1 text-center font-semibold">{t.dice.count(count)}
           <input type="range" min={1} max={6} value={count} onChange={(e) => setCount(Number(e.target.value))} className="accent-tangerine" />
         </label>
-        <button className="btn btn-primary" onClick={roll}>{t.dice.roll}</button>
+        <button className="btn btn-primary btn-lg" onClick={roll}>{t.dice.roll}</button>
       </div>
     </Page>
   )

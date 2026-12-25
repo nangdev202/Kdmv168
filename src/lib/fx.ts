@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from 'react'
 
 export const TICKS = ['beep', 'click', 'wood'] as const
-export const WINS = ['fanfare', 'chime', 'drum', 'applause'] as const
+export const WINS = ['fanfare', 'chime', 'drum', 'applause', 'whistle', 'horn'] as const
 export const CELEBRATIONS = ['confetti', 'stars', 'balloons', 'none'] as const
 
 export interface FxSettings {
@@ -118,6 +118,25 @@ function noise(duration: number, options: { delay?: number; frequency?: number; 
 
 const many = (count: number, play: (i: number) => void) => Array.from({ length: count }, (_, i) => play(i))
 
+/** One pair of hands: two quick slaps and a short tail. */
+function clap(delay: number, level: number) {
+  const frequency = 900 + Math.random() * 1400
+  noise(0.012, { delay, frequency, level, q: 0.9 })
+  noise(0.07, { delay: delay + 0.011, frequency, level: level * 0.8, q: 0.9 })
+}
+
+/** A crowd clapping: it swells quickly, then thins out. */
+const applause = () => many(170, (i) => {
+  const at = (i / 170) ** 1.3 * 2.6 + Math.random() * 0.08
+  clap(at, 0.45 * Math.min(1, 0.35 + at * 2) * (1 - at / 3.4))
+})
+
+/** A rising then falling finger whistle. */
+function whistle(delay: number) {
+  tone(1400, 0.22, { delay, type: 'sine', to: 2700, level: 0.12 })
+  tone(2700, 0.35, { delay: delay + 0.22, type: 'sine', to: 1700, level: 0.12 })
+}
+
 const TICK_SOUNDS: Record<FxSettings['tick'], () => void> = {
   beep: () => tone(520, 0.03),
   click: () => noise(0.025, { frequency: 3500, level: 0.5 }),
@@ -132,12 +151,23 @@ const WIN_SOUNDS: Record<FxSettings['win'], () => void> = {
     noise(0.9, { delay: 0.66, frequency: 6000, level: 0.35, q: 0.4 })
     tone(120, 0.4, { delay: 0.66, type: 'sine', to: 45, level: 0.5 })
   },
-  applause: () => many(90, () => noise(0.04, { delay: Math.random() * 1.6, frequency: 900 + Math.random() * 1800, level: 0.25 })),
+  applause,
+  whistle: () => {
+    applause()
+    ;[0.1, 0.9].forEach(whistle)
+  },
+  // A party horn: two short toots and a long one, each a pair of slightly clashing notes.
+  horn: () => [[0, 0.14], [0.2, 0.14], [0.4, 0.7]].forEach(([delay, length]) =>
+    [392, 497].forEach((f) => tone(f, length, { delay, type: 'sawtooth', level: 0.12 }))),
 }
 
 export const sfx = {
   tick: () => TICK_SOUNDS[current().tick](),
   win: () => WIN_SOUNDS[current().win](),
+  /** Applause over the win sound, unless the win sound already claps. */
+  cheer: () => {
+    if (!['applause', 'whistle'].includes(current().win)) applause()
+  },
   whoosh: () => noise(0.45, { frequency: 300, to: 2500, level: 0.25 }),
   pop: () => tone(600, 0.12, { type: 'sine', to: 120, level: 0.3 }),
   coin: () => {

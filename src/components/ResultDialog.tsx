@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useI18n } from '../i18n'
-import { useFx } from '../lib/fx'
+import { sfx, useFx } from '../lib/fx'
 import { PALETTES } from '../lib/store'
 
 export default function ResultDialog({ title, label, eliminating, autoClose, onClose, onRemove }: {
@@ -16,6 +16,11 @@ export default function ResultDialog({ title, label, eliminating, autoClose, onC
   const { celebration } = useFx()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => ref.current?.showModal(), [])
+  // Delayed so the win sound is heard first, and cancelled if the popup is already gone.
+  useEffect(() => {
+    const timer = setTimeout(sfx.cheer, 300)
+    return () => clearTimeout(timer)
+  }, [])
   useEffect(() => {
     if (!autoClose) return
     const timer = setTimeout(() => ref.current?.close(), autoClose * 1000)
