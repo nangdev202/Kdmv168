@@ -7,6 +7,7 @@ import { TOOLS } from '../tools'
 import Icon, { type IconName } from './Icon'
 import Logo from './Logo'
 import SoundSettings from './SoundSettings'
+import { toast } from './ui/toast'
 
 interface Item { to: string; label: string; hint?: string; icon: IconName }
 interface Group { id: string; label: string; items: Item[]; wide?: boolean }
@@ -30,7 +31,7 @@ function useGroups(): Group[] {
     },
     {
       id: 'help', label: t.nav.help,
-      items: (['howTo', 'faq', 'about'] as const).map((key) => ({ to: key === 'howTo' ? '/how-to-use' : `/${key}`, label: t.nav[key], icon: 'info' as const })),
+      items: (['howTo', 'faq', 'about'] as const).map((key) => ({ to: key === 'howTo' ? '/how-to-use' : `/${key}`, label: t.nav[key], icon: ({ howTo: 'book', faq: 'question', about: 'info' } as const)[key] })),
     },
   ]
 }
@@ -79,6 +80,20 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
     setOpen(open === id ? null : id)
   }
 
+  const copy = async (value: string, done: string) => {
+    setOpen(null)
+    try {
+      await navigator.clipboard.writeText(value)
+      toast.add({ title: done, type: 'success' })
+    } catch {
+      prompt(t.studio.copyPrompt, value)
+    }
+  }
+  const embed = () =>
+    copy(`<iframe src="${location.origin}${pathname}" title="Kdmv" width="100%" height="800"></iframe>`, t.nav.embedCopied)
+  const row = 'flex w-full cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-left text-base font-semibold hover:bg-ink/5 dark:hover:bg-cream/10'
+  const rowIcon = 'size-5 text-tangerine'
+
   /** Close when focus leaves a dropdown by keyboard. */
   const dropdown = (children: ReactNode, className = 'relative') => (
     <div className={className} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(null) }}>{children}</div>
@@ -89,28 +104,33 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
   return (
     <header ref={ref} className="sticky top-0 z-30 border-b-2 border-ink/5 bg-cream/90 backdrop-blur dark:border-cream/5 dark:bg-night/90">
-      <div className="mx-auto flex max-w-6xl items-center gap-1 px-3 py-3 sm:gap-2 sm:px-4">
-        <Link to="/" className="mr-auto flex items-center lg:mr-4" onClick={() => setOpen(null)}>
-          <Logo className="h-7 w-auto sm:h-9" />
+      <div className="mx-auto flex max-w-6xl items-center gap-1 px-3 py-1.5 sm:gap-2 sm:px-4">
+        <Link to="/" className="mr-auto flex items-center" onClick={() => setOpen(null)}>
+          <Logo className="h-7 w-auto sm:h-8" />
         </Link>
 
-        <nav className="mr-auto hidden gap-1 lg:flex">
-          {groups.map((group) => (
+        <nav className="relative hidden gap-1 lg:flex">
+          <Link to="/" state={{ newWheel: true }} className="btn-new mr-1 self-center" onClick={() => setOpen(null)}>
+            <span className="grid size-5 place-items-center rounded-full bg-white text-tangerine"><Icon name="plus" className="size-3.5" /></span>{t.file.new}
+          </Link>
+          {/* On wide screens Help lives in the ☰ menu at the end. */}
+          {groups.filter((group) => group.id !== 'help').map((group) => (
             <div key={group.id}>
               {dropdown(
                 <>
                   <button aria-expanded={open === group.id} onClick={(e) => toggle(group.id, e.currentTarget)}
-                    className={`flex cursor-pointer items-center gap-1 rounded-full px-3 py-2 text-base font-semibold transition xl:px-4 xl:text-lg ${
+                    className={`flex cursor-pointer items-center gap-1 rounded-full px-3 py-1 text-base font-semibold transition xl:px-4 ${
                       open === group.id || isActive(group) ? 'bg-ink text-cream dark:bg-cream dark:text-ink' : 'hover:bg-ink/10 dark:hover:bg-cream/10'}`}>
                     {group.label}
                     <Icon name="chevron" className={`size-4 transition ${open === group.id ? 'rotate-180' : ''}`} />
                   </button>
                   {open === group.id && (
-                    <div className={`${PANEL} left-0 ${group.wide ? 'grid w-[34rem] grid-cols-2' : 'w-72'}`} onClick={() => setOpen(null)}>
+                    <div className={`${PANEL} right-0 ${group.wide ? 'grid w-[34rem] grid-cols-2' : 'w-72'}`} onClick={() => setOpen(null)}>
                       {group.items.map((item, i) => <MenuLink key={item.to} item={item} index={i} />)}
                     </div>
                   )}
                 </>,
+                '',
               )}
             </div>
           ))}
@@ -118,7 +138,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
         {dropdown(
           <>
-            <button className="btn px-2.5 max-sm:px-2" aria-label={t.sound.sound} title={t.sound.sound} aria-expanded={open === 'sound'} onClick={(e) => toggle('sound', e.currentTarget)}>
+            <button className="btn-bar px-2.5 max-sm:px-2 py-1" aria-label={t.sound.sound} title={t.sound.sound} aria-expanded={open === 'sound'} onClick={(e) => toggle('sound', e.currentTarget)}>
               <Icon name={fx.on && fx.volume > 0 ? 'speaker' : 'mute'} />
             </button>
             {open === 'sound' && (
@@ -132,7 +152,7 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
 
         {dropdown(
           <>
-            <button className="btn gap-1.5 text-base max-sm:px-2" aria-label={t.nav.language} aria-expanded={open === 'lang'} onClick={(e) => toggle('lang', e.currentTarget)}>
+            <button className="btn-bar gap-1.5 text-base max-sm:px-2 py-1" aria-label={t.nav.language} aria-expanded={open === 'lang'} onClick={(e) => toggle('lang', e.currentTarget)}>
               <Icon name="globe" className="size-4" />
               <span className="hidden sm:inline">{LANGUAGES.find(([code]) => code === lang)![1]}</span>
               <Icon name="chevron" className="hidden size-4 sm:block" />
@@ -151,16 +171,42 @@ export default function Header({ dark, onToggleDark }: { dark: boolean; onToggle
           </>,
         )}
 
-        <button className="btn px-2.5 max-sm:px-2" aria-label={dark ? t.nav.light : t.nav.dark} title={dark ? t.nav.light : t.nav.dark} onClick={onToggleDark}>
+        <button className="btn-bar px-2.5 py-1 max-sm:px-2 lg:hidden" aria-label={dark ? t.nav.light : t.nav.dark} title={dark ? t.nav.light : t.nav.dark} onClick={onToggleDark}>
           <Icon name={dark ? 'sun' : 'moon'} />
         </button>
-        <button className="btn px-2.5 lg:hidden max-sm:px-2" aria-label={t.nav.menu} aria-expanded={open === 'mobile'} onClick={(e) => toggle('mobile', e.currentTarget)}>
+        {/* Smaller screens have the full menu below instead. */}
+        {dropdown(
+          <>
+            <button className="btn-bar px-2.5 py-1" aria-label={t.nav.menu} title={t.nav.menu} aria-expanded={open === 'extra'} onClick={(e) => toggle('extra', e.currentTarget)}>
+              <Icon name="menu" />
+            </button>
+            {open === 'extra' && (
+              <div className={`${PANEL} right-0 w-64`}>
+                <Link to="/my-wheels" className={row} onClick={() => setOpen(null)}><Icon name="bookmark" className={rowIcon} />{t.saved.title}</Link>
+                {groups.find((group) => group.id === 'help')!.items.map((item) => (
+                  <Link key={item.to} to={item.to} className={row} onClick={() => setOpen(null)}><Icon name={item.icon} className={rowIcon} />{item.label}</Link>
+                ))}
+                <button className={row} onClick={() => copy(location.origin, t.toast.linkCopied)}><Icon name="link" className={rowIcon} />{t.nav.copySite}</button>
+                <button className={row} onClick={embed}><Icon name="code" className={rowIcon} />{t.nav.embed}</button>
+                <Link to="/privacy" className={row} onClick={() => setOpen(null)}><Icon name="shield" className={rowIcon} />{t.nav.privacy}</Link>
+                <Link to="/terms" className={row} onClick={() => setOpen(null)}><Icon name="check" className={rowIcon} />{t.nav.terms}</Link>
+                <button className={row} onClick={() => { onToggleDark(); setOpen(null) }}><Icon name={dark ? 'sun' : 'moon'} className={rowIcon} />{dark ? t.nav.toLight : t.nav.toDark}</button>
+              </div>
+            )}
+          </>,
+          'relative max-lg:hidden',
+        )}
+
+        <button className="btn-bar px-2.5 lg:hidden max-sm:px-2 py-1" aria-label={t.nav.menu} aria-expanded={open === 'mobile'} onClick={(e) => toggle('mobile', e.currentTarget)}>
           <Icon name={open === 'mobile' ? 'close' : 'menu'} />
         </button>
       </div>
 
       {open === 'mobile' && (
         <nav className="menu-pop max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t-2 border-ink/5 px-4 py-3 lg:hidden dark:border-cream/5" onClick={(e) => { if ((e.target as Element).closest('a')) setOpen(null) }}>
+          <Link to="/" state={{ newWheel: true }} className="btn-new mb-2 w-full">
+            <span className="grid size-5 place-items-center rounded-full bg-white text-tangerine"><Icon name="plus" className="size-3.5" /></span>{t.file.new}
+          </Link>
           {groups.map((group) => (
             <details key={group.id} open={isActive(group) || group.id === 'wheels'} className="group border-b-2 border-ink/5 last:border-0 dark:border-cream/5">
               <summary className="flex cursor-pointer list-none items-center justify-between py-3 font-display text-lg font-bold">

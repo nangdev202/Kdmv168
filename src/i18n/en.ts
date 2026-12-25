@@ -23,7 +23,7 @@ export const en = {
     order: { name: 'Order', title: 'Random order', blurb: 'Line names up in a random order.' },
     dice: { name: 'Dice', title: 'Dice roller', blurb: 'Roll up to six dice at once.' },
   },
-  nav: { templates: 'Templates', wheels: 'Wheels', more: 'Tools', help: 'Help', allTools: 'All tools', allTemplates: 'All templates', language: 'Language', menu: 'Menu', light: 'Light', dark: 'Dark', howTo: 'How to use', faq: 'FAQ', about: 'About', privacy: 'Privacy', terms: 'Terms' },
+  nav: { copySite: 'Copy site link', embed: 'Embed this page', embedCopied: 'Embed code copied.', toDark: 'Switch to dark mode', toLight: 'Switch to light mode', templates: 'Templates', wheels: 'Wheels', more: 'Tools', help: 'Help', allTools: 'All tools', allTemplates: 'All templates', language: 'Language', menu: 'Menu', light: 'Light', dark: 'Dark', howTo: 'How to use', faq: 'FAQ', about: 'About', privacy: 'Privacy', terms: 'Terms' },
   footer: 'Your entries stay in your browser.',
   studio: {
     spin: 'SPIN', needTwo: 'Add at least two entries to spin.', hint: 'Press SPIN or Ctrl/⌘ + Enter.',
@@ -154,6 +154,10 @@ export const en = {
   about: [
     ['What this is', 'Kdmv is a small set of chance tools for classrooms, game nights, meetings and everyday indecision.'],
     ['How it works', 'Everything runs on your device. There is no account and no server holding your lists.'],
+    ['Who made it', 'Sam Nang, a web and software developer in Cambodia, working on both frontend and backend.'],
+    ['Education', 'Bachelor’s degree in Computer Science from Svay Rieng University (2014–2018).'],
+    ['Skills', 'TypeScript, JavaScript, Python, React, Vue, Express, Laravel, Tailwind CSS, PostgreSQL, MongoDB, MySQL and Docker.'],
+    ['Get in touch', 'Open to freelance and part-time remote work, and happy to hear questions or ideas.'],
   ] as Sections,
   privacy: [
     ['What we collect', 'Nothing. The app has no analytics, cookies or tracking.'],

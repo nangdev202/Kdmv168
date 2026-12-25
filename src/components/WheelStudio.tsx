@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useSpin } from '../hooks/useSpin'
 import { useI18n } from '../i18n'
 import { sfx } from '../lib/fx'
@@ -33,6 +34,8 @@ interface Props {
 /** Holds one wheel's state and connects the panels around it. */
 export default function WheelStudio({ id, defaults, fills, generated, saved }: Props) {
   const { t, lang } = useI18n()
+  const route = useLocation()
+  const navigate = useNavigate()
   // Read once: the address is cleared after the shared wheel is applied.
   const shared = useMemo(() => new URLSearchParams(location.search), [])
   // null means "not edited", so the default entries follow the chosen language.
@@ -162,16 +165,23 @@ export default function WheelStudio({ id, defaults, fills, generated, saved }: P
   ]
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div className="studio grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_24rem] lg:grid-rows-[auto_minmax(0,1fr)] lg:gap-x-4 lg:gap-y-2">
       <FileBar title={title} text={text} disabled={spinning} onNew={generated || saved ? undefined : newWheel}
-        setList={saved?.setList} onSettings={() => setSettings(true)} />
+        setList={saved?.setList}
+        // The header's New button leads to the main wheel and asks it to start over.
+        requested={id === 'custom' && !!route.state?.newWheel}
+        onRequestHandled={() => {
+          navigate(route.pathname, { replace: true, state: null })
+          document.getElementById(`${id}-entries`)?.focus()
+        }}
+        onSettings={() => setSettings(true)} />
 
       <WheelStage title={title} onTitle={setTitle} entries={entries} colors={colors} fills={fills}
         textScale={TEXT_SCALE[options.textSize]} buttonText={options.buttonText} mystery={options.mysteryWheel}
         onReveal={hidden && inline ? reveal : undefined} rotation={rotation} spinning={spinning}
         onSpin={spin} pointer={pointer} inline={hidden && inline ? '?' : inline} />
 
-      <aside className="flex flex-col gap-4">
+      <aside className="flex flex-col gap-4 lg:col-start-2 lg:min-h-0 lg:overflow-y-auto">
         {generated ? (
           <div className="card">{removeList}</div>
         ) : (

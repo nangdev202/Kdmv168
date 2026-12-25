@@ -15,10 +15,13 @@ interface Props {
   /** Set for a wheel that saves itself, so the page holding the list stays up to date. */
   setList?: (list: SavedWheel[]) => void
   onSettings: () => void
+  /** True when something outside the toolbar asked for a new wheel. */
+  requested: boolean
+  onRequestHandled: () => void
 }
 
 /** New, open, save and settings for one wheel. */
-export default function FileBar({ title, text, disabled, onNew, setList, onSettings }: Props) {
+export default function FileBar({ title, text, disabled, onNew, setList, onSettings, requested, onRequestHandled }: Props) {
   const { t } = useI18n()
   const [opening, setOpening] = useState<SavedWheel[] | null>(null)
   const empty = parseEntries(text).length === 0
@@ -31,11 +34,21 @@ export default function FileBar({ title, text, disabled, onNew, setList, onSetti
   }, [text])
 
   const clear = () => {
-    if (!onNew) return
+    if (!onNew || !text) return
     const undo = onNew()
     cleared.current = true
     toast.add({ id: 'new', title: t.file.cleared, type: 'success', timeout: 8000, actionProps: { children: t.remove.undo, onClick: undo } })
   }
+
+  useEffect(() => {
+    if (!requested) return
+    // Waits a tick so the toaster is listening when this page has only just opened.
+    const timer = setTimeout(() => {
+      if (!disabled) clear()
+      onRequestHandled()
+    })
+    return () => clearTimeout(timer)
+  }, [requested])
 
   const save = (ask: boolean) => {
     if (disabled || empty) return
@@ -62,7 +75,7 @@ export default function FileBar({ title, text, disabled, onNew, setList, onSetti
   })
 
   return (
-    <div role="toolbar" aria-label={t.file.label} className="flex flex-wrap justify-center gap-2 lg:col-span-2">
+    <div role="toolbar" aria-label={t.file.label} className="flex flex-wrap justify-center gap-2 lg:col-start-2 lg:gap-1">
       {onNew && <button className="btn" disabled={disabled || !text} onClick={clear}>{t.file.new}</button>}
       <button className="btn" disabled={disabled} onClick={() => setOpening(readSaved())}>{t.file.open}</button>
       {!autosaved && <button className="btn" disabled={disabled || empty} onClick={() => save(false)}>{t.saved.save}</button>}
